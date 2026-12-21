@@ -44,15 +44,15 @@ Chinese; code, tables and blockquotes are not counted.
 | [Chapter 28 — A Solved Count Cannot Tell You Why: Failure Classes](28-failure-classes/index.md) | M | draft | 2708 | ok |
 | [Chapter 29 — Whose Latency Is It?](29-whose-latency/index.md) | M | draft | 2340 | ok |
 | [Chapter 30 — Audit an Evaluation, and Refuse Three Sentences](30-audit-an-evaluation/index.md) | D | draft | 2405 | ok |
-| [Chapter 31 — When the Agent Is Not a Coding Agent](31-other-agent-shapes/index.md) | R | outline | 12 | LOW |
-| [Chapter 32 — Evaluation Is Read-Only; RL Changes the Weights](32-from-eval-to-rl/index.md) | R | outline | 11 | LOW |
-| [Appendix A — Glossary](appendix-a-terms/index.md) | D | outline | 5 | n/a |
-| [Appendix B — The Three Contracts](appendix-b-spec/index.md) | D | outline | 7 | n/a |
-| [Appendix C — Command Reference](appendix-c-commands/index.md) | D | outline | 6 | n/a |
-| [Appendix D — Literature Provenance](appendix-d-evidence/index.md) | R | outline | 6 | n/a |
-| [Appendix E — What This Book Does Not Measure](appendix-e-not-measured/index.md) | M | outline | 10 | n/a |
+| [Chapter 31 — When the Agent Is Not a Coding Agent](31-other-agent-shapes/index.md) | R | draft | 2594 | ok |
+| [Chapter 32 — Evaluation Is Read-Only; RL Changes the Weights](32-from-eval-to-rl/index.md) | R | draft | 2549 | ok |
+| [Appendix A — Glossary](appendix-a-terms/index.md) | D | draft | 153 | n/a |
+| [Appendix B — The Three Contracts](appendix-b-spec/index.md) | D | draft | 944 | n/a |
+| [Appendix C — Command Reference](appendix-c-commands/index.md) | D | draft | 494 | n/a |
+| [Appendix D — Literature Provenance](appendix-d-evidence/index.md) | R | draft | 626 | n/a |
+| [Appendix E — What This Book Does Not Measure](appendix-e-not-measured/index.md) | M | draft | 559 | n/a |
 
-38 pages · status: draft 31, outline 7 · evidence: D 9, M 15, M/D 2, M/R 3, R 7, R/M 1, — 1
+38 pages · status: draft 38 · evidence: D 9, M 15, M/D 2, M/R 3, R 7, R/M 1, — 1
 <!-- progress:end -->
 
 How to read the evidence column: `M` measured (a number from a committed report in the
