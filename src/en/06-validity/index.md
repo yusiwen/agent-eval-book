@@ -1,4 +1,4 @@
-<!-- status: draft -->
+<!-- status: review -->
 <!-- evidence: R/M -->
 <!-- lab: labs/06-validity/lab6_saturation.py -->
 
@@ -71,7 +71,7 @@ arm glm: solved 13/16 · pass rate 81% (13/16) · agreed 100% (16/16)
 verdict indistinguishable · p = 0.250 · difference +0.188 · interval [+0.000, +0.375] · discordant 3 (3 flash alone, 0 glm)
 ```
 
-Three things in that transcript want reading slowly. Both arms' agreement reads full: with one repetition per task, a task's repetitions agree unless its attempt failed, and none of `flash`'s did. The interval starts exactly at zero because a paired interval is built from the tasks the arms disagree on, and every one of those disagreements runs one way. And the difference is exactly the remaining headroom: the arms differ on the tasks `glm` did not solve and nowhere else.
+Three things in that transcript want reading slowly. Both arms' agreement reads full: with one repetition per task every task trivially agrees with itself — including `glm`'s three failed tasks — so the column cannot see repetition noise at all. The interval starts exactly at zero because a paired interval is built from the tasks the arms disagree on, and every one of those disagreements runs one way. And the difference is exactly the remaining headroom: the arms differ on the tasks `glm` did not solve and nowhere else.
 
 Now ask the second question — what the corpus had left to give:
 
@@ -112,7 +112,7 @@ lab6: ok
 
 ### Point 4 · Benchmarks decay, and agents find shortcuts
 
-A corpus is not a constant. Buchanan et al. (2026), in *Benchmarks as Software*, audit a benchmark that had been human-reviewed and red-teamed before release and find {{num:ev_tasks_defective}} of its tasks defective on later audit; repairing them moved accuracy by {{num:ev_accuracy_shift}}, shifted leaderboard positions by up to {{num:ev_ranks_shift}}, while the overall ranking stayed highly correlated (Spearman {{num:ev_spearman}}).
+A corpus is not a constant. Buchanan et al. (2026), in *Benchmarks as Software*, audit a benchmark that had been human-reviewed and red-teamed before release and find {{num:ev_tasks_defective}} of its tasks defective on later audit; repairing them moved accuracy by {{num:ev_accuracy_shift}}, shifted leaderboard positions by up to {{num:ev_ranks_shift}}, while the overall ranking stayed highly correlated (Spearman {{num:ev_spearman}}). Those magnitudes are statements about the benchmark they audited, not a defect rate or a rank shift to expect on another benchmark.
 
 Both halves of that finding have to be quoted together. The high correlation is the comforting half: the leaderboard, read whole, still orders the arms roughly as it did. The other half settles it: a leaderboard is used at the margin — this model against that one, one place apart — and a repair that moves a position by {{num:ev_ranks_shift}} has moved exactly the decision the benchmark exists to inform. A benchmark with {{num:ev_tasks_defective}} defective tasks and a correlation of {{num:ev_spearman}} is not a broken benchmark; it is a benchmark: software with versions, bugs and repair commits, whose scores are dated.
 
@@ -124,7 +124,7 @@ The shorter path is the sharper failure. Kapoor et al. (2024) document evaluatio
 
 ### Point 5 · Saturation in the companion's own baseline
 
-The companion's own baseline table records the build configuration solving {{num:m4_baseline_solved}} of {{num:m4_baseline_total}} tasks in every repetition. Do the subtraction this chapter has now done twice: the tasks left to separate two competent configurations are the complement of that solved set — one task. Both configurations solve the same ones every time and can disagree on the remaining task and nowhere else, so one discordant task gives p = 2 × (1/2)^1 = 1.0. The paired test is guaranteed to say indistinguishable before the first attempt is made.
+The companion's own baseline table records the build configuration solving {{num:m4_baseline_solved}} of {{num:m4_baseline_total}} tasks in every repetition. Do the subtraction this chapter has now done twice: the tasks left to separate two competent configurations are the complement of that solved set — one task. If both configurations solve at least the seventeen the baseline solves, they can disagree only on the remaining task, so one discordant task gives p = 2 × (1/2)^1 = 1.0. The paired test is guaranteed to say indistinguishable before the first attempt is made.
 
 The difference from point 3 is only where the ceiling comes from. There it belonged to an arm — `flash`, at {{num:m7_headroom_flash}} headroom — and produced a report that could not rank the two arms. Here it belongs to the corpus's reference configuration, which makes the ceiling a property of the task set and not of any arm: a corpus its own baseline fills cannot rank competent configurations, and it will not rank them better with more repetitions, more tokens, or a cleverer model. Chapter 23 turns this into arithmetic you can run on a candidate corpus before spending anything: given the gap you care about and the baseline's solved set, how many tasks does a paired test need? The answer is usually larger than the corpus.
 

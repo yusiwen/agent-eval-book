@@ -1,4 +1,4 @@
-<!-- status: draft -->
+<!-- status: review -->
 <!-- evidence: M -->
 <!-- lab: labs/27-three-kinds-of-flat/lab27_flat.py -->
 
@@ -6,7 +6,7 @@
 
 > **Thesis**: a flat table can mean that there is no difference, that the corpus could not have said otherwise, or that the configuration was broken — three findings with three different next actions — and a report that cannot tell them apart is wrong in both directions; the paired verdict prints both of the first two sentences because they are different claims.
 >
-> **Deliverable**: a three-row reading of any flat chart, the six fields a report must print for a reader to choose a row, and the two commands that print the first four beside a verdict and refuse a comparison that cannot be made.
+> **Deliverable**: a three-row reading of any flat chart, the six printed fields a report must carry for a reader to choose a row, and the margin it cannot print for you.
 
 ## What this chapter is about
 
@@ -74,7 +74,7 @@ The two sentences are printed together because both are true of one run and they
 
 ### Point 3 · The m4 flatness and the third meaning
 
-The same repository's earlier matrix is flat in a different shape — the extreme case of the second sentence. Paired by task over twelve tasks, `flash` against `local`: {{num:m4_paired_p}}, a pass-rate difference of {{num:m4_paired_diff}}, a 95% interval of {{num:m4_paired_interval}}. At that p the two-sided test found the most ordinary split available; read alone, it is the middle row of Point 1's table once more.
+The same repository's earlier matrix is flat in a different shape — the extreme case of the second sentence. Paired by task over {{num:m4_s1_tasks}} tasks, `flash` against `local`: {{num:m4_paired_p}}, a pass-rate difference of {{num:m4_paired_diff}}, a 95% interval of {{num:m4_paired_interval}}. At that p the two-sided test found the most ordinary split available; read alone, it is the middle row of Point 1's table once more.
 
 The third row came from the same project, one pass earlier: a grid that came back flat with both arms at the same solved count, and both arm files carrying a field the reference driver — the one the corpus was defined against — never sets: `max_steps: 40`. Under that budget the one task with headroom ended at `step_limit`; with the field removed, the same model finished the task and the attempt ended at `final`. No column of the report shows that field. It surfaced through the check chapter 9 makes you run: `heval repro` diffs a run's settings against a reference and prints the fields that differ before any outcome.
 
@@ -112,7 +112,7 @@ Each command answers one question and refuses the other two: `compare` requires 
 
 ### Point 5 · What a report must print
 
-A flat verdict needs six printed fields to place it in one of Point 1's rows: four a paired paragraph carries and two it does not.
+A flat verdict needs six printed fields to place it in one of Point 1's rows — four a paired paragraph carries, two it does not — and a seventh that is not a printed field at all: a margin declared before the data, which is what separates the first row from the second.
 
 | Finding | Fields a reader must see | What the row collapses into without them |
 |---|---|---|
@@ -120,7 +120,7 @@ A flat verdict needs six printed fields to place it in one of Point 1's rows: fo
 | The corpus could not have said otherwise | discordant tasks, the threshold, the interval, the task count | "no difference", because a p-value alone has neither a floor nor a width |
 | The configuration was broken | the settings diff against the reference, the stop class of every attempt | unreadable: the test computes a verdict from an input it cannot audit |
 
-The discordant count ({{num:m7_discordant}}) says how much room the test had: p is a function of that count alone, which is why chapter 10 lets you recompute it by hand from the two counts behind the split. The threshold ({{num:m7_needed}}) says what the count had to reach before the test could move, printed next to the verdict rather than looked up. The interval ({{num:m7_diff_interval}}) says which range of true differences the data admits. The task count ({{num:paired_m7_tasks}}) bounds the rest: an interval over that many tasks shrinks by buying tasks, never by adding repetitions.
+The discordant count ({{num:m7_discordant}}) says how much room the test had: p is a function of that count and of how the disagreements split between the two arms — all one way is the cheapest case — which is why chapter 10 lets you recompute it by hand from the two counts behind the split. The threshold ({{num:m7_needed}}) says what the count had to reach before the test could move, printed next to the verdict rather than looked up. The interval ({{num:m7_diff_interval}}) says which range of true differences the data admits. The task count ({{num:paired_m7_tasks}}) bounds the rest: an interval over that many tasks shrinks by buying tasks, never by adding repetitions.
 
 The settings diff puts a run in the third row: a report printing every setting that reached the agent, and every field differing from the reference, cannot be read as a flat result of an experiment it was not. The stop class per attempt is the second edge of the same defect: a task ending at `step_limit` and one ending at `final` with a failing suite both count as unsolved, and only the stop class says whether the budget was measured or the task. Neither belongs in the verdict paragraph, and no verdict paragraph replaces either.
 
@@ -130,11 +130,11 @@ That is the division of labour the lab reads: `paired` prints the first four in 
 
 ### Point 6 · Counter-example: the verdict that printed one sentence
 
-The counter-example is easy to state and was nearly this project's result: a flat chart called "no difference" without asking whether the test could speak. The m7 paragraph prints four of the six fields, in words and in a table; the m4 report prints its p, difference and interval with no verdict paragraph around them. A reader who keeps only *indistinguishable* has removed the fields saying which row of Point 1 the finding sits in, and the next reader supplies the subject from expectation.
+The counter-example is easy to state and was nearly this project's result: a flat chart called "no difference" without asking whether the test could speak. The m7 paragraph prints four of the six fields, in words and in a table; the m4 paired paragraph prints only the first sentence — {{num:m4_s1_tasks}} tasks, p = 1.000, `1 task(s) flash solved alone, 2 local` — with no threshold line and no "could not have said otherwise" beside it. A reader who keeps only *indistinguishable* has removed the fields saying which row of Point 1 the finding sits in, and the next reader supplies the subject from expectation.
 
 The misreadings run both ways. In one direction the middle finding is read as the first — the models are equal — promoting a statement about a design with a ceiling under 0.05 into a claim about the world. In the other the third is read as the middle: a broken configuration recorded as "too small a corpus" sends the next run to buy tasks for a setting bug, and an honest flat result recorded as "the run was broken" discards a measurement the corpus supports. Both mistakes are invisible in the chart, because the chart is flat either way.
 
-The m4 history is the cleanest small example: one project produced two of the three with one vocabulary. The first pass was flat, and a reader keeping only "indistinguishable" would have written "no difference" about twelve tasks whose arm files both carried `max_steps: 40`. The third meaning — and only the settings diff and the stop classes say so.
+The m4 history is the cleanest small example: one project produced two of the three with one vocabulary. The first pass was flat, and a reader keeping only "indistinguishable" would have written "no difference" about {{num:m4_s1_tasks}} tasks whose arm files both carried `max_steps: 40`. The third meaning — and only the settings diff and the stop classes say so.
 
 **Named failure mode — a flat verdict printing only one of its two sentences.** Symptom: the report says "indistinguishable" with no discordant count, no threshold and no interval beside it, so nothing tells a reader whether the corpus was unable to speak or the arms were in fact close. The fix is to print the discordant count, the threshold, the interval and the task count beside the verdict; a reader who can see the count against the threshold cannot mistake the finding for a tie.
 
@@ -155,6 +155,8 @@ lab27: ok
 ```
 
 It keeps the lines that carry the counts and exits non-zero if any is missing: the task count, the second bold sentence, the threshold, the p-value, the interval or the refusal. It reads no number as a finding; it checks that a report still prints the fields that let a reader pick a row.
+
+What this chapter does not prove: that the six fields make a flat verdict right, or that the three rows exhaust the readings — they let a reader name which row the report is in and refuse the fourth, unargued sentence.
 
 ## Self-check
 

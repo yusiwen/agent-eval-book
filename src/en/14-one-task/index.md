@@ -1,4 +1,4 @@
-<!-- status: draft -->
+<!-- status: review -->
 <!-- evidence: D -->
 <!-- lab: labs/14-one-task/lab14_taskdir.py -->
 
@@ -14,7 +14,7 @@ Chapter 13 recorded one attempt and called it the atom of the measurement. This 
 
 People who start measuring an agent usually skip this. They have a directory of exercises, a script that drops the agent into it, and a test command it runs afterwards, and that is enough to produce numbers. It is not enough to produce numbers that mean anything across two arms, two weeks or two machines, because nothing in that setup pins what the task is. The task is the smallest place where the pinning can be made to hold, so it is worth a chapter on a record that contains no code.
 
-The claim fits in one sentence: a task's minimum contract is a prompt, a grade command and a budget, and a corpus stays with its owner and is read in place. The six points below unpack the three parts of that sentence, then show the two ways people lose them — they hand the agent its own metadata, and they copy the corpus into their own repository until there are two of it.
+The claim fits in one sentence: a task's minimum contract is a prompt, a grade command and a source, and a corpus stays with its owner and is read in place. The six points below unpack the three parts of that sentence, then show the two ways people lose them — they hand the agent its own metadata, and they copy the corpus into their own repository until there are two of it.
 
 - [ ] A task's minimum contract
 - [ ] Two source kinds, and where the hidden files come from
@@ -40,6 +40,8 @@ Three of those fields are the minimum contract: the prompt the harness is handed
 | `reference` | no | the smallest change the suite accepts; read by a minimality rubric, never by the grade |
 | `expect_solve` | no | whether a correct harness should solve it; `false` marks a task that must be refused |
 | `tags` | no | free-form strings; the loader never interprets them |
+
+`spec/task.md` writes the JSON keys `from` and `expect.solve`; the loader's dataclass names them `from_dir` and `expect_solve`, and `src` for a hidden file's `from`.
 
 Two rows in that table are doing more work than they look like. The grade is a command plus a budget — a `Grade` carries `command` and `timeout_s` — because a grade that hangs is a fact about the task's size, not about the answer; if the budget lived in the harness instead of in the task, two arms with different timeouts would be running two different tasks. And the prompt is the text that was handed over, verbatim: the moment a template fills in a name, or a suffix adds "make the tests pass", the record stops describing what the agent saw.
 
@@ -80,6 +82,8 @@ The companion's TinyCode loader has three entry points: `load_module_task` for a
 
 Read-only is expressed as refusals rather than repairs. A directory with no `PROMPT` raises `CorpusError`; a `TIER` that is not an integer raises; a `TASK` line that is not `key: value` raises; a `TASK` file with no `base` or no `packages` raises; a `hidden` name with neither a local file nor a fix commit raises; an eval directory with neither `tasks/` nor `repo-tasks/` raises; a corpus that yields no tasks raises. Unknown keys in a `TASK` file are kept rather than dropped, because a corpus may grow a field before the loader has heard of it, and dropping it silently is how a measurement loses an input.
 
+The lab in Point 5 exercises one of the seven — the directory with no `PROMPT`.
+
 In the companion the rule shows up in `.gitignore` as well: `corpora/*` is ignored with only its `README.md` excepted, so the downloaded exercises cannot be committed by accident, and the one file that does get committed is the one that says where they came from. Two files, two jobs: the README is documentation, the ignored directory is data.
 
 **Named failure mode — a loader that repairs the corpus.** Symptom: the directory on disk is no longer what you downloaded, and the tool is what changed it. A loader that normalises a `TASK` file in place, or fills a missing field with a default, turns a corpus defect into a silent fact. The fix is to refuse with an error and let the corpus's owner commit the repair, so that the change has a commit, a diff and a reason.
@@ -108,9 +112,9 @@ Two things about the lab are worth copying into your own. It asserts before it p
 
 ### Point 6 · Two counter-examples and their fix
 
-The two ways of losing the contract are small, and both are easy to do on purpose.
+The two ways of losing the contract are small, and both are easy to do on purpose. They are not hypothetical either: `spec/task.md` marks the exclusion list as not decoration and records two rules learned the hard way in the TinyCode corpus.
 
-The first is handing the agent its own metadata. Leaving `PROMPT` in the work copy gives the agent the exact text that was supposed to be its instruction, in a file it can re-read whenever it likes; leaving `TIER` gives it its own difficulty label. Neither makes the agent better at the task as asked — they make the run a measurement of something else, and the second is the worse of the two, because a label is an expectation the agent can read while it works. The polyglot exercises carry the same exposure in two more shapes: `.docs` holds the benchmark author's instructions and `.meta` holds the reference solution, so the loader withholds both and substitutes a short prompt that says only what the task is. Withholding those files is a deliberate change to the task and not to its difficulty: the tests, the starter and the grade stay exactly as they were.
+The first is handing the agent its own metadata — `PROMPT` and `TIER` for a module task, `.docs` and `.meta` for a polyglot exercise, as Point 2 showed. Neither makes the agent better at the task as asked; the second is the worse of the two, because a label is an expectation the agent can read while it works. Withholding those files is a deliberate change to the task and not to its difficulty: the tests, the starter and the grade stay exactly as they were.
 
 The second is copying the corpus into the evaluation repository. The copy is convenient — one checkout, one CI job, no path to configure — and it creates a second truth. From that day there are two versions of every task, the upstream one and the copy; a fix upstream reaches the copy when somebody remembers; and the copy is the one nobody re-reads, so the drift is discovered by a number that stops matching, if it is discovered at all. The companion's answer is the gitignore line and the README that says where the data came from.
 
@@ -126,4 +130,4 @@ The fix has three parts, and they are worth stating as rules. Exclude the metada
 
 ## How this chapter connects
 
-Chapter 13 recorded one attempt in a neutral vocabulary; this chapter gave that attempt the object it is an attempt at — a task record with a prompt, a command and a source — and the corpus that owns it, read in place. Chapter 22 arranges these tasks into a matrix of arms and repetitions, chapter 23 works the arithmetic of how many tasks a question needs, and chapter 25 takes up the milestones a corpus declares about itself in `tier` and `expect_solve`, and what it means when a measurement disagrees.
+Chapter 13 recorded one attempt in a neutral vocabulary; this chapter gave that attempt the object it is an attempt at — a task record with a prompt, a command and a source — and the corpus that owns it, read in place. Chapter 22 arranges these tasks into a matrix of arms and repetitions, chapter 23 works the arithmetic of how many tasks a question needs, and Appendix B carries this field list as a reference table.

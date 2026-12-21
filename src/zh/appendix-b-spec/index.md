@@ -1,4 +1,4 @@
-<!-- status: draft -->
+<!-- status: review -->
 <!-- evidence: D -->
 
 # 附录 B — 三个契约
@@ -29,7 +29,7 @@
 - `tier`：声明的难度档位；一个预期，从来不是一次测量
 - `hidden`：尝试结束后、判分前拷进去的文件，来自 `commit` 或 `from`
 - `reference`：测试套件能接受的最小改动，供最小性标准使用
-- `expect_solve`：一个正确的 harness 是否应当解出它；`false` 标记一道必须被拒绝的任务
+- `expect.solve`：一个正确的 harness 是否应当解出它；`false` 标记一道必须被拒绝的任务（Python 数据类里的字段名是 `expect_solve`）
 - `tags`：自由文本，从不被解释
 
 撑起这份契约的规则：判分命令对固定目录树是确定性的，不联网，且从不读 harness 自己的报告；隐藏测试要对基准树能编译；参考解放在任务目录之外；语料留在它主人那里，就地读取。
@@ -43,7 +43,7 @@
 - `harness`：`name`、`binary_sha256`、`revision`
 - `model.requested`、`model.served`：计划的路由，以及实际作答的路由；`served` 为空表示没有记录，绝不是「请求的模型作答了」
 - `started_at`、`duration_s`
-- `exit`：harness 进程的退出码
+- `exit`：`{code}`，harness 进程的退出码
 - `outcome`：`stop`、`steps`、`tokens`、`cost`
 - `llm_calls[]`：`step`、`duration_ms`、`ttft_ms`、`outcome`（`final` / `tool_calls` / `empty`）、`tokens`、`route`
 - `tool_calls[]`：`step`、`call`、`tool`、`args`、`result`、`duration_ms`、`status`（`ok` / `error` / `refused` / `blocked` / `denied` / `timeout`）
@@ -66,7 +66,7 @@
 
 - `generated_at`、`spec`、`harness`、`knobs`：每一个会改变数字的旋钮（knob）
 - `reps`、`runs`、`models`
-- `configurations`：每个臂的区块——`tasks[]`、`tiers[]`、`solved`、`task_count`、`passes`、`runs`、`agreement`、中位数、`stops`、`tools`、`missing_records`、`pass_at_k`、`pass_hat_k`、`ci`、`latency`、`coverage`
+- `configurations`：每个臂的区块——`name`、`mode`、`tasks[]`、`tiers[]`、`solved`、`task_count`、`passes`、`runs`、`agreement`、`median_steps`、`median_tokens`、`tokens_per_solved`、`stops`、`tools`、`missing_records`、`pass_at_k`、`pass_hat_k`、`ci`、`latency`、`coverage`
 - `results[]`：每次尝试一条；`pass` 对应 `grade.solved`，`tests_modified` 对应 `grade.tampered`，另加事件级字段
 - `stats`：`pass_at_k`、`pass_hat_k`、`ci`、`latency`、`pareto`
 - `coverage`：每个臂声明过、用过、从未调用过的工具

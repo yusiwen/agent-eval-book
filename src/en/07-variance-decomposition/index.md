@@ -1,4 +1,4 @@
-<!-- status: draft -->
+<!-- status: review -->
 <!-- evidence: R -->
 <!-- lab: labs/07-variance-decomposition/lab7_variance.py -->
 
@@ -15,8 +15,6 @@ You have a number and a feeling about its spread. One arm solved ten of twelve t
 It is not. The wobble was put there by several things at once — the model, the harness wrapped around it, the tasks the corpus happens to contain, the pairing of a particular harness with a particular model, and whatever is left over. Chapter 5 split a score's variance into a between-task part and a within-task part and read reliability off the ratio between them; chapter 6 asked whether the thing you named is the thing the score tracks. This chapter adds the remaining owners to that split, and asks whose fluctuation each part is. That question is answerable with arithmetic, and once it is answered, a second question answers itself: what would a bigger run actually buy.
 
 The consequence in advance, so you know what to look for: on the balanced table this chapter builds, the axis you are trying to measure moves the score by a few points while the axis you hold fixed moves it by tens. That is not a trick of a synthetic table — the same asymmetry is what the published decomposition reports from 22 real benchmarks. The chapter ends with the sentence that follows from it, which is the reply to every "just run more tasks": wrong axis of variance.
-
-The walk is: write the score as a sum; read the components off a balanced table with expected-mean-square arithmetic; see how generalizability theory turns components into a dependability coefficient; look at the decomposition measured on real leaderboards; look at the cap and at pooling; then look at a counter-example to "just add tasks".
 
 - [ ] The score is a sum of components
 - [ ] Read the components off a balanced table
@@ -50,7 +48,7 @@ Notice what the decomposition is *for*: it is not a report to attach to a result
 
 ### Point 2 · Read the components off a balanced table
 
-The smallest design that has all five components at once: three harnesses (`h`), two models (`m`), four tasks (`t`), one score per cell — 24 cells, tasks as a blocking factor. Each component is a variance, so the question is how to get a variance out of a table of means. The answer is expected-mean-square arithmetic: every mean square in the analysis is a sum of components, so subtracting the mean square below it isolates the one you want.
+The design used for the chapter's synthetic table has all five components at once: three harnesses (`h`), two models (`m`), four tasks (`t`), one score per cell — 24 cells, tasks as a blocking factor. Each component is a variance, so the question is how to get a variance out of a table of means. The answer is expected-mean-square arithmetic: every mean square in the analysis is a sum of components, so subtracting the mean square below it isolates the one you want.
 
 | Mean square | Its expected value | Divide by, after subtraction |
 |---|---|---|

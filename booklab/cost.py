@@ -95,6 +95,12 @@ def main(argv: list[str] | None = None) -> int:
             hi = max(positive, key=lambda a: positive[a])
             lo = min(positive, key=lambda a: positive[a])
             print(f"ratio {hi}/{lo} median tokens: {positive[hi] / positive[lo]:.1f}x")
+        tps = {arm: r["tokens_per_solved"] for arm, r in
+               ((a, arm_cost(rows)) for a, rows in sorted(by_arm.items())) if r["tokens_per_solved"] > 0}
+        if len(tps) >= 2:
+            hi_t = max(tps, key=lambda a: tps[a])
+            lo_t = min(tps, key=lambda a: tps[a])
+            print(f"ratio {hi_t}/{lo_t} tokens/solved: {tps[hi_t] / tps[lo_t]:.1f}x")
         first_medians.extend(medians.values())
     return 0
 

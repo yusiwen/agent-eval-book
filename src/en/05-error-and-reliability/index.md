@@ -1,4 +1,4 @@
-<!-- status: draft -->
+<!-- status: review -->
 <!-- evidence: M/R -->
 <!-- lab: labs/05-error-and-reliability/lab5_reliability.py -->
 
@@ -71,7 +71,7 @@ The split into two parts is the law of total variance, Var(observed) = Var(E[obs
 
 The `local` column leaves between-task as a subtraction on purpose; the transcript at the end prints its value.
 
-Do the split once by hand, so that the table stops being a printout. Take `flash`. With two repetitions per task there are only two shapes a task can have: its two draws agree, in which case its own variance is zero, or they split one-and-one, in which case its own variance is (1/2)(1/2) = 1/4. So the within-task part is a quarter of the tasks that disagreed: (1 − {{num:m4_flash_agreed}}) × 1/4. Take the printed agreement as it stands and that product sits a hair above {{num:rel_flash_within}} — the gap is the rounding in an agreement printed as a whole percentage. The same arithmetic on `local` gives (1 − {{num:m4_local_agreed}}) × 1/4, which is {{num:rel_local_within}}. Then between is what is left: {{num:rel_flash_total_var}} − {{num:rel_flash_within}} = {{num:rel_flash_between}}. And the share is one division: {{num:rel_flash_within}} divided by {{num:rel_flash_total_var}} is {{num:rel_flash_within_share}}.
+Do the split once by hand, so that the table stops being a printout. Take `flash`. With two repetitions per task there are only two shapes a task can have: its two draws agree, in which case its own variance is zero, or they split one-and-one, in which case its own variance is (1/2)(1/2) = 1/4. So the within-task part is a quarter of the tasks that disagreed: (1 − {{num:m4_flash_agreed}}) × 1/4. Take the printed agreement as it stands and that product sits a hair above {{num:rel_flash_within}} — the gap is the rounding in an agreement printed as a whole percentage. The same arithmetic on `local` with the printed 92% gives (1 − 92%) × 1/4 = 0.0200 — a hair below 0.0208 for the same rounding reason; exact agreement 11/12 gives 0.0208. Then between is what is left: {{num:rel_flash_total_var}} − {{num:rel_flash_within}} = {{num:rel_flash_between}}. And the share is one division: {{num:rel_flash_within}} divided by {{num:rel_flash_total_var}} is {{num:rel_flash_within_share}}.
 
 The sentence to carry out of this section is the share. Slightly more than half of the pass/fail variance in both arms — {{num:rel_flash_within_share}} for `flash`, {{num:rel_local_within_share}} for `local` — is the repetition. If you re-ran every task twice and asked where the spread between 0 and 1 came from, more than half of it came from the urn, not from the tasks.
 
@@ -81,7 +81,7 @@ The sentence to carry out of this section is the share. Slightly more than half 
 
 The report does not print a variance column for this; it prints something shorter, in task units, where a reader can find it: repetitions agreed, the share of tasks whose draws all landed on the same side. On this report that is {{num:m4_flash_agreed}} for `flash` and {{num:m4_local_agreed}} for `local` — the same two facts as the table above, in the unit a person can say out loud.
 
-Keep it apart from the solved count sitting next to it. `flash` solved {{num:m4_s2_flash_solved}} and `local` solved {{num:m4_s2_local_solved}}; solved means a task passed in every repetition, while agreed means a task's repetitions agreed. The two numbers differ because a task that failed both times is agreed and not solved. That is why a report can show perfect agreement and a poor solved count at once. One column answers "how consistent are the draws"; the other answers "how much did this arm solve"; neither is the other's estimate.
+Keep it apart from the solved count sitting next to it. `flash` solved {{num:m4_s2_flash_solved}} and `local` solved {{num:m4_s2_local_solved}}; solved means a task passed in every repetition, while agreed means a task's repetitions agreed. In this report the two counts happen to coincide — every unsolved task was a split task, none failed both times — but they come apart in general: a task that failed both times is agreed and not solved. One column answers "how consistent are the draws"; the other answers "how much did this arm solve"; neither is the other's estimate.
 
 | Reading of the same fact | `flash` | `local` | Unit |
 |---|---|---|---|
@@ -125,7 +125,7 @@ arm local: pass 0.958 · total var 0.0399 · between-task 0.0191 · within-task 
   agreement 92% of 12 tasks · within-share 52.2%
 ```
 
-Read the second line of each arm aloud before reading anything else. The within-share is the number this chapter exists to put in front of you: {{num:rel_flash_within_share}} and {{num:rel_local_within_share}}. Everything else on those four lines is that number's arithmetic — the pass rate, the total it multiplies, the two parts that sum to it, and the agreement that says the same thing in task units. The `local` between-task figure printed there is the subtraction the table left open, and it is real output: the total minus the within-task part, with the two parts summing to the total, which the lab checks.
+Read the second line of each arm aloud first. The within-share is the number this chapter exists to put in front of you: {{num:rel_flash_within_share}} and {{num:rel_local_within_share}}. Everything else on those four lines is that number's arithmetic — the pass rate, the total it multiplies, the two parts that sum to it, and the agreement that says it in task units. The `local` between-task figure printed there is the subtraction the table left open, and it is real output: the total minus the within-task part, with the two parts summing to the total, which the lab checks.
 
 The chapter's program runs the same split and asserts it:
 

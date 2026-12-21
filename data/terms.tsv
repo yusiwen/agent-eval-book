@@ -2,12 +2,13 @@ zh	en	note
 测量设计	measurement design	先定对象、单位、预算、判据、统计量，再跑数据
 配置	configuration	模型 + harness + 任务 + 环境；分数属于它，不属于其中任何一个变量
 语料	corpus	被测量的任务集合；归它的主人，只读，不复制
-解出	solved	本书的操作定义：判分命令退出码为 0
+解出	solved	本书的操作定义：判分命令退出码为 0，且受保护的测试文件哈希前后未变
 判分	grading	把一次尝试定为解出或未解出；先测试，最后才请裁判
 通过率	pass rate	通过的尝试数 / 尝试总数，逐次计
 重复一致率	agreement	各次重复结果一致的题占全部题的比例
 余量	headroom	臂在重复中没有全部解出的题
 区间	interval	重采样任务得到的范围；重采样的单位是任务，不是尝试
 配对检验	paired test	按任务配对后比较两个臂，回答「这两个臂能否区分」
-失败分类	failure class	一次尝试结束的方式：final / step_limit / timeout / error / budget / blocked
+失败分类	failure class	未解出的题归入哪一类：答错，或被预算或执行壳击败
+结束分类	stop class	一次尝试结束的方式，七个值（如 final、step_limit、timeout、error）；它是过程，不是判定
 空转	override	变体文件里一个没人注意的字段，悄悄换掉了整个实验

@@ -1,4 +1,4 @@
-<!-- status: draft -->
+<!-- status: review -->
 <!-- evidence: R -->
 <!-- lab: none -->
 
@@ -79,23 +79,23 @@ For evaluation the remedy is the one chapter 8 built: an interval resampled over
 
 ### Point 5 · The boundary in this book
 
-This book's own corpora sit below the size at which a paired test can register a realistic gap between two competent models. A paired test needs about {{num:m4_twenty_tasks}} tasks; the companion's m4 corpus has twelve and its m7 corpus sixteen, and the paired test on the latter reports {{num:m7_p}}. That is why no chapter here claims a model ranking. The chapters claim corpus properties — how many tasks, how much headroom, what the interval says — and no more:
+This book's own corpora sit below the size at which a paired test can register a realistic gap between two competent models. A paired test needs about {{num:m4_twenty_tasks}} tasks; the companion's m4 corpus has {{num:m4_s1_tasks}} and its m7 corpus {{num:paired_m7_tasks}}, and the paired test on the latter reports {{num:m7_p}}. That is why no chapter here claims a model ranking. The chapters claim corpus properties — how many tasks, how much headroom, what the interval says — and no more:
 
 | Corpus | Tasks | What it can support |
 |---|---|---|
-| m4 | twelve | a description of this corpus, not a ranking: a one-way split at that size must be extreme |
-| m7 | sixteen | the same, with {{num:m7_p}} printed on its paired test |
+| m4 | {{num:m4_s1_tasks}} | a description of this corpus, not a ranking: a one-way split at that size must be extreme |
+| m7 | {{num:paired_m7_tasks}} | the same, with {{num:m7_p}} printed on its paired test |
 | the size a realistic gap needs | {{num:m4_twenty_tasks}} | a sentence about one model being better than another |
 
 The discipline RL evaluation needs is the same three rules, and the table above is why they are not negotiable at that size either. Hold the tasks out. Write the grader down before looking at a run, and register the version: a grader you tuned against becomes a reward you overfit, which is why the test file is written before the first attempt and pinned with the corpus. And add tasks where the variance actually sits — pooling heterogeneous benchmarks raises reliability to {{num:ev_pooling_high}} at a fixed budget, while when uncertainty is dominated by limited scaffold coverage, infinitely many similarly built tasks add at most {{num:ev_more_tasks_cap}} to a model ranking. More tasks is a right answer about one axis and a wrong answer about another; the number tells you which axis you are on.
 
-A corpus audit and a milestone plan belong in the same breath: the corpus is repaired on a schedule, and a training loop that keeps evaluating on it carries that schedule into its numbers. Chapter 25's milestone arc is where those dates live.
+A corpus audit and a milestone plan belong in the same breath: the corpus is repaired on a schedule, and a training loop that keeps evaluating on it carries that schedule into its numbers.
 
 **Named failure mode — adding tasks along the axis that is not the bottleneck.** Symptom: a low reliability figure triggers "run more tasks", the corpus doubles in size from a single task family, and the figure barely moves. The fix is to name the axis the variance sits on before adding anything: if it is the number of tasks, pool heterogeneous ones; if it is scaffold coverage, more tasks of the same shape cannot buy the ranking.
 
 ### Point 6 · The counter-example: the eval set that is also the training set
 
-Build the counter-example and change nothing except the loop. Take m7's sixteen tasks, keep the same harness, the same budget and the same grader, and pay the grader's exit code as a reward. After enough updates the policy's solved count on those tasks rises. Now quote that row as a held-out result. It is the best number the benchmark ever printed, and it supports no sentence about a model: the tasks trained the policy, and the policy learned them. Nothing about the arithmetic is wrong. The unit, the grader, the interval are all the same as in chapter 6. What changed is who the corpus belongs to.
+Build the counter-example and change nothing except the loop. Take m7's {{num:paired_m7_tasks}} tasks, keep the same harness, the same budget and the same grader, and pay the grader's exit code as a reward. After enough updates the policy's solved count on those tasks rises. Now quote that row as a held-out result. It is the best number the benchmark ever printed, and it supports no sentence about a model: the tasks trained the policy, and the policy learned them. Nothing about the arithmetic is wrong. The unit, the grader, the interval are the same as in chapter 6's reading of the same report. What changed is who the corpus belongs to.
 
 **Named failure mode — the eval set that is also the training set.** Symptom: the same tasks that trained the policy are quoted as held-out evidence — the eval set is the reward set, and the reward curve appears beside the score as if the two confirmed each other. The fix: hold out a set before training, re-audit it, and state what remains outside it. All three parts are load-bearing. The holdout is drawn before the first update, so no update can have seen it; it is re-audited, so a repair in the training half does not silently pass into the held-out half; and what remains outside it — other task families, other harnesses, other budgets — is named, so the sentence built on the score stops where the holdout stops. A holdout is a boundary in the data; stating what lies outside is a boundary on the claim.
 

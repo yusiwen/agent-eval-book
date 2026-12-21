@@ -1,5 +1,5 @@
-<!-- status: draft -->
-<!-- evidence: D -->
+<!-- status: review -->
+<!-- evidence: M/D -->
 <!-- lab: labs/24-tasks-not-repetitions/lab24_resample.py -->
 
 # Chapter 24 — Repetitions Do Not Buy Power
@@ -62,6 +62,8 @@ reps doubled, attempts counted as units: b=2 c=4 -> p = 0.688
 
 The interval at two hundred resamples has width {{num:res_w200}}; at two thousand, {{num:res_w2000}}; at ten thousand the same. The largest distance between any two of the three is {{num:res_drift}}.
 
+The rate under this interval is the pass rate ({{num:six_flash_pass}} of attempts), clustered by task; the report's interval, {{num:m4_flash_interval}}, is the solved rate's — chapter 16's two rates again, and the wider interval is the narrower unit.
+
 Two readings are needed. The narrower width at two hundred is not a better interval — it is the same interval seen through a noisier computation, and the drift is the size of that noise; a reader who stops at the first line and reports the narrowest range has reported noise. Second, by two thousand the printed range has stopped moving. What grew is the accuracy of the numerical answer, the thing chapter 8 insisted be reported with its resample count and seed. What did not grow is any statement about the arms: the same point, the same story, and the same twelve tasks behind the interval at all three counts.
 
 More resamples is a legitimate way to compute the same interval more reliably, and it is not a way to buy evidence: the interval is pinned by how many tasks the corpus holds, and drawing from twelve tasks a thousand times describes twelve tasks very precisely.
@@ -105,7 +107,7 @@ Put those two numbers on the sixteen-task corpus and the shortage is legible: {{
 
 ### Point 6 · Buying repetitions to buy power
 
-The counter-example is a sentence you have probably heard: raise reps to four and run it again, so the result can reach significance. It is the appeal of a plan that has understood the table is too flat and has assumed repetitions add to the table rather than to the entries in it. Points 1 and 4 are the proof that it cannot work: twelve rows stay twelve rows, and doubling the reps and counting attempts to make the table look bigger builds the (2, 4) table that prints {{num:res_wrong_p}} instead of {{num:m4_paired_p}} — a p-value produced by the unit, not by the models.
+The counter-example is the proposal the companion's plan refuses by name: raise reps to four and run again, so the result can reach significance. The plan's sentence — `reps=4` sharpens each task's verdict without adding a single unit of evidence — is the refusal, and Point 4 shows the p-value a unit swap would print instead. It is the appeal of a plan that has understood the table is too flat and has assumed repetitions add to the table rather than to the entries in it. Points 1 and 4 are the proof that it cannot work: twelve rows stay twelve rows, and doubling the reps and counting attempts to make the table look bigger builds the (2, 4) table that prints {{num:res_wrong_p}} instead of {{num:m4_paired_p}} — a p-value produced by the unit, not by the models.
 
 The companion's plan is a counter-example on both sides of the line. It contains the sentence about `reps=4` sharpening verdicts without adding a unit, and it also contains the paragraph that refuses the repetition budget: what would change the answer is more module-level tasks with genuine headroom, not more repetitions. Four repetitions cost double the attempts and bought nothing the test reads, so the plan's next step was a corpus item — M6, corpus headroom — and not a repetition budget.
 
@@ -118,6 +120,8 @@ The companion's plan is a counter-example on both sides of the line. It contains
 The table is the tool for reading a proposal: ask which row it buys. A plan that raises reps is buying the third row and defending it in the language of the second, at the price of a second arm run; the same money buys tasks with headroom, the only line that moves the p-value.
 
 **Named failure mode — more repetitions as more evidence.** Symptom: a plan says raise reps to four to reach significance; the re-run comes back with the same task list, the same verdict and a wider bill, and the plan calls the re-run a second result. Fix: raise resamples when the numerical interval is what bothers you, and add tasks with headroom when the verdict is what bothers you — the test reads tasks, and that is the currency it is paid in.
+
+What this chapter does not prove: that repetitions are useless. They sharpen a row's verdict and they are the only source of an agreement rate; what they cannot do is add a unit, which is why the shortage in Point 5 is counted in tasks. Nor does it prove any rate of disagreement — that is chapter 23's q.
 
 ## Self-check
 

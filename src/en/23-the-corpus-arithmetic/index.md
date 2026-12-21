@@ -1,4 +1,4 @@
-<!-- status: draft -->
+<!-- status: review -->
 <!-- evidence: M -->
 <!-- lab: labs/23-the-corpus-arithmetic/lab23_power.py -->
 
@@ -34,7 +34,7 @@ When every discordant task leans the same way, exact McNemar's two-sided p-value
 | 5 of 12 | {{num:mcnemar_p5}} |
 | 6 of 12 | {{num:mcnemar_p6}} |
 
-The threshold is a property of the test and not of the corpus: the first rung under 0.05 is k = {{num:pow_threshold}} discordant tasks — the companion's own script prints it as the minimum discordant count for twelve tasks, {{num:mcnemar_min_discordant}} — and it is {{num:pow_threshold}} whether the corpus holds twelve tasks or twelve hundred. What the corpus size changes is the share. At twelve tasks, {{num:pow_threshold}} disagreements all one way means half the corpus solved by exactly one arm and lost by the other, with every remaining task a tie. That is not the shape of a subtle model difference; that is another product, or a corpus whose tasks were written for two different agents. The same {{num:pow_threshold}} disagreements out of {{num:pow_n_q30}} tasks is three tenths of the corpus.
+The threshold is a property of the test and not of the corpus: the first rung under 0.05 is k = {{num:pow_threshold}} discordant tasks — this book's table prints it as `min discordant for p < 0.05 at n=12: {{num:mcnemar_min_discordant}}` — and it is {{num:pow_threshold}} whether the corpus holds twelve tasks or twelve hundred. What the corpus size changes is the share. At twelve tasks, {{num:pow_threshold}} disagreements all one way means half the corpus solved by exactly one arm and lost by the other, with every remaining task a tie. That is not the shape of a subtle model difference; that is another product, or a corpus whose tasks were written for two different agents. The same {{num:pow_threshold}} disagreements out of {{num:pow_n_q30}} tasks is three tenths of the corpus.
 
 So the sentence "twelve tasks need a six-to-zero split" has two halves, and the second is the one that bites. The threshold is arithmetic about the test; the share is arithmetic about your corpus; only the share is something you can move. And half the corpus flipping is not a large effect to aim at — it is an effect so large you would already know the answer without a test.
 
@@ -51,7 +51,7 @@ Discordant tasks do not appear because a test needs them; they appear because tw
 | 30% | {{num:pow_n_q30}} tasks | the rate the companion quotes: about {{num:m4_twenty_tasks}} tasks |
 | 50% | {{num:pow_n_q50}} tasks | the corpus on your desk, which only works at this rate |
 
-Start at the bottom row and work up. At a discordance rate of one half, {{num:pow_n_q50}} tasks is the threshold exactly — twelve tasks, the size of the corpus in chapter 1 — and it is the threshold only in a world where half the corpus disagrees. The arithmetic and the ladder therefore agree from opposite directions: twelve tasks is big enough precisely when the effect is big enough not to need a test. Move up one row and the same threshold needs {{num:pow_n_q30}} tasks; move up again and it needs {{num:pow_n_q10}}. The threshold never moves; only the corpus that can feed it does.
+Start at the bottom row and work up. At a discordance rate of one half, {{num:pow_n_q50}} tasks is the threshold exactly — twelve tasks, the size of the corpus in chapter 1 — and it is the threshold only in a world where half the corpus disagrees. The arithmetic and the ladder therefore agree from opposite directions: twelve tasks is big enough precisely when the effect is big enough not to need a test. Move up one row and the same threshold needs {{num:pow_n_q30}} tasks; one more and it needs {{num:pow_n_q20}}, then {{num:pow_n_q10}}. The threshold never moves; only the corpus that can feed it does.
 
 That third row is where the companion's precondition sits. The plan writes it in words — "a realistic difference needs about {{num:m4_twenty_tasks}} tasks" — and the word "about" is doing honest work: the number is the division read at a rate between a fifth and a half. Change the rate you are willing to claim and the precondition changes with it, which is what a precondition should do. A reader who disagrees with twenty can settle the disagreement by naming a different q, and the argument becomes checkable.
 
@@ -109,7 +109,7 @@ The lab file at `labs/23-the-corpus-arithmetic/lab23_power.py` prints the same v
 
 ### Point 6 · The counter-example: a small corpus reporting a tie
 
-Write the sentence a report of twelve tasks is about to produce: "the paired test found no significant difference between the two arms (p = {{num:m4_paired_p}}), so the two arms are equivalent on this corpus." Every clause in it is a measurement except the last, which is an inference the corpus cannot support.
+Here is the sentence a twelve-task report invites, and the one the companion's own paired output is careful not to print: "the paired test found no significant difference between the two arms (p = {{num:m4_paired_p}}), so the two arms are equivalent on this corpus." Every clause in it is a measurement except the last, which is an inference the corpus cannot support.
 
 Set the corpus against the ladder and the reason is visible. With twelve tasks and a threshold of {{num:pow_threshold}} all leaning one way, any p the corpus can produce on a pair of competent arms sits at or above the {{num:mcnemar_p3}} rung; reaching the threshold would require half the corpus to flip to one arm. A flat verdict was the only verdict available, whatever the two models were. Reading it as a tie is reading a property of the corpus as though it were a fact about the models.
 
@@ -118,6 +118,8 @@ The remedy is where the same mistake returns. "Just add tasks" is true and usele
 Two named failure modes sit next to each other here. **A small corpus reporting a tie**: symptom, one sentence says "no significant difference" and the next says "the models are equivalent", with no discordant count anywhere in the paragraph. Fix, print the discordant count and the threshold beside the verdict, and when the corpus cannot reach the threshold write "this corpus could not have said otherwise" instead. **Growing the corpus with tasks that cannot disagree**: symptom, the task count rises, the discordant count does not, and an interval narrows just enough to look like progress. Fix, count only the tasks a reference arm failed at least once, and add only tasks of the kind that failed.
 
 What is left is a habit of three quantities: n, the tasks that can disagree; q, the rate you can defend from a run you already have; and the threshold, which never moves.
+
+What this chapter does not prove: that twenty is a constant. The division assumes the arms disagree independently across tasks, the rate is the companion's own 30% from {{num:plan_tasks_written}} written tasks, and exact McNemar is exact only for a paired table — the number is a function of q, and q is the measurement the reader still owes.
 
 ## Self-check
 

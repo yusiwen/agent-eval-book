@@ -1,4 +1,4 @@
-<!-- status: draft -->
+<!-- status: review -->
 <!-- evidence: M -->
 <!-- lab: labs/20-six-dimensions/lab20_six.py -->
 
@@ -108,7 +108,7 @@ Put both arms on the two axes and the winner stops being a word. On the effectiv
 | tokens per solved task | {{num:six_flash_tps}} | {{num:six_local_tps}} | `local` |
 | median tokens per attempt | {{num:six_flash_median}} | {{num:six_local_median}} | — |
 
-The third and fourth rows are the pair worth staring at. `local` spends more tokens per attempt and fewer tokens per solved task, because a cost-per-solved figure has an effectiveness number in its denominator: it falls when the arm solves one more task out of twelve even though that task cost more. Cost is therefore not a dimension you can read off in one column — the axis is a ratio of the two dimensions the rule insists on plotting together.
+The third and fourth rows are the pair worth staring at. `local` has the higher median tokens per attempt and the lower tokens-per-solved figure. The second is not a second median: it is the arm's tokens summed over all twenty-four attempts and divided by its solved count, so an effectiveness number sits in its denominator. Cost is therefore not a dimension you can read off in one column — the axis is a ratio of the two dimensions the rule insists on plotting together.
 
 Then there is the clock no report prints. The p50 and p95 above are per-attempt latencies; the run that produced this matrix is a different number. The companion records {{num:m4_s1_minutes}} minutes for the first pass of the same twelve-task matrix, and neither the report nor the printout carries a field for total wall clock. A reader with a budget has three clocks to ask about — one attempt's median, one attempt's tail, and the run — and only two of them are on disk.
 
@@ -118,23 +118,25 @@ Then there is the clock no report prints. The p50 and p95 above are per-attempt 
 
 The last three rows are the ones a pass-rate table omits by construction, and each of them is already a column in this report.
 
-Consistency is the repetition row. `flash` has {{num:six_flash_stable}} stable tasks and `local` has {{num:six_local_stable}}, where stable means the repetitions of one task ended with the same stop class and their step counts stayed within half the median — the same spread chapter 5 reads as within-task variance. A pass rate cannot stand in for it: an arm can pass {{num:six_flash_pass}} of its attempts and still disagree with itself on a third of its tasks, and only the second number says whether one run of a task is a measurement.
+Consistency is the repetition row. `flash` has {{num:six_flash_stable}} stable tasks and `local` has {{num:six_local_stable}}, where stable means the repetitions of one task ended with the same stop class and their step counts stayed within half the median — the same spread chapter 5 reads as within-task variance. A pass rate cannot stand in for it: an arm can pass {{num:six_flash_pass}} of its attempts and still be unstable on four of its twelve tasks — the row prints `reps agreed {{num:m4_flash_agreed}}` beside `stable tasks {{num:six_flash_stable}}`, and those are two different counts. Only the stable-task count says whether one run of a task is a measurement.
 
 Safety here is one field wide, and the table should say so. The row prints `tampered {{num:six_tampered}} attempts` for both arms — none of the twenty-four attempts modified the tests that judge it, which is the tampering check chapter 19 grades against. OUTLINE §3 puts four things under safety: overreach, destructive actions, injection resistance, and PII. One of the four has a field, and the number is zero. Written properly the sentence is: no tampering was detected on these attempts, on the one safety sub-dimension this report samples.
 
-Debuggability is the row that makes the other five checkable. Every attempt carries a trajectory sha — the block's words, on all twenty-four — so any single failure can be replayed and compared, and the stop-class column tells you where to look first: {{num:six_flash_stops}} for `flash` against {{num:six_local_stops}} for `local`. A pass rate cannot tell you that the `error` stops in the `flash` arm were errors rather than exhausted budgets, and that distinction is the first cut of the failure classes chapter 28 builds.
+Debuggability is the row that makes the other five checkable. Every attempt carries a trajectory sha — the sha of the transcript it ended on — so any single failure can be replayed and compared, and the stop-class column tells you where to look first: {{num:six_flash_stops}} for `flash` against {{num:six_local_stops}} for `local`. A pass rate cannot tell you that the `error` stops in the `flash` arm were errors rather than exhausted budgets, and that distinction is the first cut of the failure classes chapter 28 builds.
 
 **Named failure mode — a zero in one column is a clean bill.** Symptom: `tampered {{num:six_tampered}}` is quoted as "the agent is safe", and the other three safety sub-dimensions are assumed to be covered by the one field that was measured. The fix is to print the sub-dimension count beside the zero — one of four sampled, none detected — because a zero over a narrow sample is a statement about the sample's width first and about the agent second.
 
 ### Point 6 · The counter-example: "silence is fine"
 
-Here is the report this chapter is written against. One table, two rows, a column headed accuracy: {{num:m4_s2_flash_solved}} solved against {{num:m4_s2_local_solved}}, {{num:six_flash_pass}} against {{num:six_local_pass}}. The case for leaving it at that is the sentence that names the failure mode — silence is fine, because nothing was claimed about cost or robustness, so nobody was misled.
+Here is the report this chapter is written against, and it is a composite: the companion's committed `report.md` prints two rows and the cost columns, and a reader who quotes only its first three columns is left with exactly this table: {{num:m4_s2_flash_solved}} solved against {{num:m4_s2_local_solved}}, {{num:six_flash_pass}} against {{num:six_local_pass}}. The case for leaving it at that is the sentence that names the failure mode — silence is fine, because nothing was claimed about cost or robustness, so nobody was misled.
 
 Test that argument against the same rows, and the silence stops being neutral. The accuracy column recommends `local`. The cost rows say the recommended arm is the one a person waits for: a per-attempt median of {{num:six_local_p50}} against {{num:six_flash_p50}}, and a tail of {{num:six_local_p95}} against {{num:six_flash_p95}} several times longer. Both statements are true, and neither is the whole finding. A report that carries both says: one more task solved, at a tail latency several times longer, with fewer tokens per solved task and more per attempt — four clauses a reader can act on. A report that carries the accuracy column says "better", and the reader supplies the rest from hope.
 
 The same test works on the rows the one-column report would never have printed. Consistency: {{num:six_flash_stable}} of `flash`'s tasks were stable against {{num:six_local_stable}} for `local`, which is no longer a difference of one task. Robustness: the row says `not measured`, which is closed bookkeeping rather than an omission. Every one of these cells is printed by the same command from the same file.
 
 **Named failure mode — silence is fine.** Symptom: a results table has a single column headed accuracy (or pass rate) per arm, with no cost row and no robustness row; asked about the missing dimensions, the author answers that nothing was claimed about them, so nothing can be wrong. The fix is to print all six rows and to mark a dimension `not measured` when the report carries no field for it — an empty space claims nothing, and a reader will claim it for you.
+
+What this chapter does not prove: that any of these six rows ranks the arms. It does not show the corpus can separate them (three discordant tasks, p = {{num:m4_paired_p}}), and a `{{num:six_tampered}}` tampered count covers one safety sub-dimension of four — the sentence it licenses is about this report's coverage, not about the agent.
 
 The chapter's program asserts the same table and exits non-zero if a cell changes:
 

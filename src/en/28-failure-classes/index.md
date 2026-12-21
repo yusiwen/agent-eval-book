@@ -1,4 +1,4 @@
-<!-- status: draft -->
+<!-- status: review -->
 <!-- evidence: M -->
 <!-- lab: labs/28-failure-classes/lab28_kinds.py -->
 
@@ -39,7 +39,7 @@ The middle class is the hard one to keep separate, because chapter 13 already se
 
 This is why headroom alone is a number and not a reason. A corpus whose unsolved tasks are all timeouts and a corpus whose unsolved tasks are all wrong answers can have the same headroom count; the first was starved, the second was defeated, and only the second licenses the sentence "the arm cannot do this". A floor on headroom answers "is there room in the corpus for the arms to disagree"; it does not answer "what does the room consist of". Both halves have to be printed.
 
-**Named failure mode — the difficulty list.** Symptom: an arm's unsolved tasks are quoted as "the tasks this model cannot do", and every task in the list stopped at `step_limit` or `timeout`. The fix is to print the defeat kind beside each task before the list is quoted, and to count only the reached-`final`-and-failed tasks as things the arm "could not do".
+**Named failure mode — the difficulty list.** Symptom: an arm's unsolved tasks are quoted as "the tasks this model cannot do", and every task in the list stopped at `step_limit` or `timeout`. The fix is to print the defeat kind beside each task before the list is quoted, and to count only tasks that reached `final` with a failing suite as things the arm "could not do".
 
 ### Point 2 · The m6 report, read by class
 
@@ -50,9 +50,9 @@ Read the classes now. The five headroom tasks were defeated by `error`, `final` 
 - {{num:h6_wrong}} were answered wrongly: `coupled-api`, `expr-eval`, `hook-timeout`.
 - {{num:h6_budget}} were defeated by a budget or harness failure alone: `root-threading`, `run-compaction`.
 
-The split is mechanical, and it is worth knowing the rule because it explains the edge cases. A task counts as a wrong answer when at least one failed attempt reached `final`; a task counts as a budget defeat alone when every stop on it is an early stop. So `coupled-api` and `expr-eval` each have an `error` attempt and a `final` attempt: as a task, each is filed with the wrong answers, because a `final` attempt was wrong — the agent believed it was done. `run-compaction` ended `error` and `root-threading` ended `step_limit`; neither ever produced a verdict on its own work. `hook-timeout` reached `final` and the suite failed.
+The split is mechanical, and it is worth knowing the rule because it explains the edge cases. A task counts as a wrong answer when any of its stops is `final`, and as a budget defeat alone when every stop on it is an early stop. So `coupled-api` and `expr-eval` each have an `error` attempt and a `final` attempt: as a task, each is filed with the wrong answers — and that filing is generous. In both, the `final` attempt passed and the failed attempt was the `error`, so the tool's `{{num:h6_wrong}} were answered wrongly` is a screen, not a measurement; only `hook-timeout` reached `final` on a failing suite. The stop column beside the count is what decides.
 
-Only the wrong-answer class is evidence about capability. The other two say the agent ran out: one of a budget, one of a healthy route. The m6 project note adds the other direction: until this report every failure the project had recorded was `step_limit` or `error`, so the corpus had measured endurance, not understanding. For the first time {{num:h6_wrong}} of the {{num:h6_headroom}} headroom tasks were answered wrongly, and those are the rows a capability claim would rest on.
+Only the wrong-answer class is evidence about capability. The other two say the agent ran out: one of a budget, one of a healthy route. The m6 project note adds the other direction: until this report every failure the project had recorded was `step_limit` or `error`, so the corpus had measured endurance, not understanding. For the first time the headroom set contains a task that reached `final` on a failing suite — `hook-timeout`, the one row a capability claim would rest on.
 
 **Named failure mode — the headroom floor as a capability certificate.** Symptom: the report passes its floor and prints `enough` beside the arm, someone quotes the arm as "capable on the hard band", and every failed task on that band ended in `timeout`. The fix is to read the kinds paragraph before the verdict column, and to quote the wrong-answer count, not the headroom count.
 
@@ -78,6 +78,8 @@ The rule in one line: a failure count counts events, a failure class counts reas
 
 **Named failure mode — the failure rate as a capability verdict.** Symptom: a reader divides unsolved by total, calls the result the "failure rate", and ranks arms by it while one arm's failures are all `step_limit` and the other's are all `final`. The fix is to report unsolved tasks by class, and to compare wrong-answer counts only between arms measured under the same budget and the same route conditions.
 
+What this chapter does not prove: that the classes decide whether a task was solvable, or that `error` is always a harness fault — the m7 `flash` row shows an `error` on an attempt that passed, and nothing in the class list says which error is a route and which a task.
+
 ### Point 5 · The command that prints the kinds
 
 Reading a report by class is one command, run from the companion checkout:
@@ -102,13 +104,13 @@ Headroom: tasks the arm did not solve in every repetition. The floor shown is **
 
 Read the last two paragraphs, not the table. They are the part that does the work: the first names the tasks defeated by a budget or a harness failure alone and says what that is a statement about; the second names the tasks that were answered wrongly and says what makes them the only evidence about capability. The command has already done the split the previous points did by hand — it took the headroom tasks from the task rows, collected the stop values that appear on them, and printed both lists with a sentence saying what each list licenses.
 
-Two things about the output's shape. The verdict column is a floor verdict, not a gate: the header line calls the floor report-only and points at `readiness()`, because the gate that refuses a run is the task count (chapter 23). And the classifier is literal: a wrong answer needs a failed attempt that reached `final`, a budget defeat needs every stop early, and a task whose stops are empty prints as unrecorded. The lab wrapper `labs/28-failure-classes/lab28_kinds.py` runs the same command on the m6 and m7 reports and exits non-zero if any printed line is missing.
+Two things about the output's shape. The verdict column is a floor verdict, not a gate: the header line calls the floor report-only and points at `readiness()`, because the gate that refuses a run is the task count (chapter 23). And the classifier is literal: a wrong answer needs `final` among its stops, a budget defeat needs every stop early, and a task whose stops are empty prints as unrecorded. The lab wrapper `labs/28-failure-classes/lab28_kinds.py` runs the same command on the m6 and m7 reports and exits non-zero if any printed line is missing.
 
 **Named failure mode — the transcript read only for the table.** Symptom: the headroom table is quoted, the two indented paragraphs under it are skipped, and the arm is described by the number in its row. The fix is to read to the end of the block: the last two paragraphs are where the count is turned into a reason.
 
 ### Point 6 · A starved agent has a success rate too
 
-Here is the counter-example that fixes the rule. Keep the corpus, the model, the harness and the tests, and lower the step budget. Some tasks that used to reach `final` now reach `step_limit`; the solved count drops; any test applied to the solved column says the configuration got worse. Nothing about the model changed. Raise the budget instead and the same configuration improves on the solved column without learning anything. That is what it means to say that scoring a budget stop as a failure reports the success rate of a starved agent. The arithmetic is not wrong; the quantity it measures moved with the budget. The headroom report avoids that by printing, next to the count, how each task was defeated: the m6 report clears its floor with {{num:h6_headroom}} of {{num:h6_total}}, and its class line splits those into {{num:h6_wrong}} wrong answers and {{num:h6_budget}} budget defeats. A report that stopped at the number would hand you a count and leave you to supply the meaning.
+Here is the counter-example that fixes the rule, and this project ran it: m4's first pass set `max_steps: 40` in both arm files; the only task with headroom ended at `step_limit` instead of `final`, and the solved count fell with the budget while the model was unchanged (chapter 27, Point 3). Raise the budget instead and the same configuration improves on the solved column without learning anything. That is what it means to say that scoring a budget stop as a failure reports the success rate of a starved agent. The arithmetic is not wrong; the quantity it measures moved with the budget. The headroom report avoids that by printing, next to the count, how each task was defeated: the m6 report clears its floor with {{num:h6_headroom}} of {{num:h6_total}}, and its class line splits those into {{num:h6_wrong}} wrong answers and {{num:h6_budget}} budget defeats. A report that stopped at the number would hand you a count and leave you to supply the meaning.
 
 The class line cuts both ways, and the second direction is the one readers forget. A corpus whose headroom tasks are all wrong answers says more about capability than one whose headroom tasks are all timeouts — but it also says the budget was not binding on that band, which is what makes a wrong answer a fair test. An arm allowed to finish and still wrong is informative; an arm cut off is evidence about the limit it hit. The wrong-answer count is the numerator of the only capability claim available, and the budget-defeat count says whether the denominator was generous enough for that claim to mean anything.
 
@@ -116,7 +118,7 @@ The class line cuts both ways, and the second direction is the one readers forge
 
 ## Self-check
 
-1. One arm has {{num:h6_headroom}} headroom tasks out of {{num:h6_total}}, of which {{num:h6_wrong}} were answered wrongly and {{num:h6_budget}} were budget defeats. Which sentence about the model do those numbers support, and which one do they not?
+1. One arm has {{num:h6_headroom}} headroom tasks out of {{num:h6_total}}, of which the command files {{num:h6_wrong}} with wrong answers and {{num:h6_budget}} as budget defeats. Reading the stop column, only one of the three wrong-answer filings reached `final` on a failing suite. Which sentence about the model do those numbers support, and which one do they not?
 2. `flash` solved {{num:m7_flash_solved}} and its stop column reports `{{num:m7_flash_stop}}`. Is that row evidence the model is perfect, and what does the `error` belong to?
 3. PLAN M4 records `{{num:plan_m4_failed}}` and `{{num:plan_m4_zero_wrong}}`. What would a failure-rate reader have concluded, and which column would have stopped them?
 

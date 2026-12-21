@@ -1,4 +1,4 @@
-<!-- status: draft -->
+<!-- status: review -->
 <!-- evidence: M -->
 <!-- lab: labs/01-a-flat-result/lab1_recount.py -->
 
@@ -12,16 +12,16 @@
 
 Someone hands you a report with two rows in it. The same harness, the same tasks, two configurations that differ in the model. One row solved a little more than the other. Your job is to say whether one of them is better.
 
-The report below is a real one, from the companion repository `agent-harness-eval` that this book uses throughout, pinned at commit `87c4dc8`. It lives at `reports/m4-2026-11-21/report.md`. Here are its first two rows:
+The report below is a real one, from the companion repository `agent-harness-eval` that this book uses throughout, pinned at commit `87c4dc8`. It lives at `reports/m4-2026-11-21/report.md`. The two configuration rows are quoted from its Configuration table, with a model column added from its Models header and its Tokens-per-solved column dropped:
 
 | Configuration | Model | Solved | Pass rate | Reps agreed | Median steps | Median tokens |
 |---|---|---|---|---|---|---|
-| `flash` | deepseek/deepseek-flash | {{num:m4_s2_flash_solved}} | {{num:m4_flash_pass_rate}} | {{num:m4_flash_agreed}} | 6 | 37,889 |
-| `local` | local/qwen3.8-27b | {{num:m4_s2_local_solved}} | {{num:m4_local_pass_rate}} | {{num:m4_local_agreed}} | 7 | 50,764 |
+| `flash` | deepseek/deepseek-flash | {{num:m4_s2_flash_solved}} | {{num:m4_flash_pass_rate}} | {{num:m4_flash_agreed}} | {{num:m4_flash_median_steps}} | {{num:m4_flash_median_tokens}} |
+| `local` | local/qwen3.8-27b | {{num:m4_s2_local_solved}} | {{num:m4_local_pass_rate}} | {{num:m4_local_agreed}} | {{num:m4_local_median_steps}} | {{num:m4_local_median_tokens}} |
+
+This is a real matrix, and it is worth saying what the matrix is before reading the table. The corpus is the twelve module tasks from tiers 2 and 3 of the TinyCode evaluation set; each task supplies a description, a working directory and a grading command, and the task counts as solved when that command exits 0. Both arms run the same harness in the same build mode, with only the model differing: `flash` runs the hosted deepseek-flash and `local` the local qwen3.8-27b, with two repetitions per task for forty-eight attempts in all. Because everything except the model is held fixed, the question this chapter asks is whether the corpus can see the model axis at all.
 
 The table asks to be read as a ranking, and a reader who does that will say the local model is slightly better. A reader who distrusts small differences will say the two are the same. Both readings are wrong, and this chapter is about the difference between them: the report can tell you that these arms are indistinguishable on this corpus, and it cannot tell you the two models are equal. Those are different sentences, and only one of them is supported by the numbers.
-
-The chapter walks through what actually happened when this matrix was run, in two passes, and why the flat result was already computable before anyone spent a minute on it. It ends with the habit this book will keep repeating: a number you have not recomputed from its rows is a quotation, not a measurement.
 
 - [ ] The table, and the question it invites
 - [ ] The pass that came before this report
@@ -32,9 +32,11 @@ The chapter walks through what actually happened when this matrix was run, in tw
 
 ### Point 1 · The table, and the question it invites
 
-Read the table again, slowly, and notice that three different numbers are sitting under one name: a solved count, a pass rate and an agreement rate. They answer three different questions. How many tasks did this configuration solve in every repetition ({{num:m4_s2_flash_solved}} for `flash`)? How many of its attempts passed ({{num:m4_flash_pass_rate}})? How many tasks did its repetitions agree on at all ({{num:m4_flash_agreed}})? Collapsing them into "92%" is how a reliability figure gets quoted as a success rate.
+Read the table again, slowly, and notice that three different numbers are sitting under one name: a solved count, a pass rate and an agreement rate. They answer three different questions. How many tasks did this configuration solve in every repetition ({{num:m4_s2_flash_solved}} for `flash`)? How many of its attempts passed ({{num:m4_flash_pass_rate}})? How many tasks did its repetitions agree on at all ({{num:m4_flash_agreed}})? Collapsing them into "92%" is how the attempt pass rate gets quoted as the task solved rate.
 
-The report also carries the verdict on the question you actually asked. Paired by task, the two arms agree on most tasks and disagree on {{num:m4_discordant}}: {{num:m4_b}} task was solved by `flash` alone and {{num:m4_c}} by `local`. The paired test then reports p = {{num:m4_paired_p}}, a pass-rate difference of {{num:m4_paired_diff}} with a 95% interval of {{num:m4_paired_interval}}. The interval contains zero. The report says **indistinguishable**.
+The three denominators differ, and that is worth remembering. The solved count is per task: a task counts as solved only when both its repetitions pass. The pass rate is per attempt: passes out of twenty-four attempts, divided by twenty-four. Agreement returns to tasks: the share of tasks whose two repetitions reached the same verdict. Because the denominators differ, a configuration can show ten solved and a pass rate of 92% at once — not a contradiction, just two different quantities.
+
+The same report directory's paired.md carries the verdict on the question you actually asked. Paired by task, the two arms agree on most tasks and disagree on {{num:m4_discordant}}: {{num:m4_b}} task was solved by `flash` alone and {{num:m4_c}} by `local`. The paired test then reports p = {{num:m4_paired_p}}, a pass-rate difference of {{num:m4_paired_diff}} with a 95% interval of {{num:m4_paired_interval}}. The interval contains zero. The report says **indistinguishable**.
 
 Notice that the disagreement count is tiny. Three tasks out of twelve is not a model that is three points better; it is a corpus that can barely see the difference. The rest of the chapter turns that feeling into arithmetic.
 
@@ -42,7 +44,7 @@ Notice that the disagreement count is tiny. Three tasks out of twelve is not a m
 
 ### Point 2 · The pass that came before this report
 
-The table above is the *second* pass. Before it, the same matrix of {{num:m4_s1_tasks}} tasks ran once and came back with a flatter number still: {{num:m4_s1_solved}} per arm at {{num:m4_s1_rate}}, intervals overlapping, three failed attempts, none of them a wrong fix. That first run took {{num:m4_s1_minutes}} minutes and produced a table which looked like the end of the question.
+The table above is the *second* pass. Before it, the same matrix of {{num:m4_s1_tasks}} tasks (two repetitions per task) ran once and came back with a flatter number still: {{num:m4_s1_solved}} per arm at {{num:m4_s1_rate}}, intervals overlapping, three failed attempts, none of them a wrong fix. That first run took {{num:m4_s1_minutes}} minutes and produced a table which looked like the end of the question.
 
 It was not, because both arm files contained a field nobody had chosen:
 
@@ -50,7 +52,7 @@ It was not, because both arm files contained a field nobody had chosen:
 {"name": "flash", "max_steps": 40}
 ```
 
-The reference driver that the corpus was defined against names no step budget at all. Setting one to 40 in the variant file was a different experiment wearing the same clothes. Under that budget, the one task with any headroom, `expr-eval`, hit `step_limit` at {{num:m4_burn_steps}} steps and spent {{num:m4_override_tokens}} tokens trying; with the override removed it finished in {{num:m4_clean_a}} and {{num:m4_clean_b}} steps on the same model. The first pass's numbers were void, and the report you read at the top of this chapter is the re-measurement with the override gone.
+The reference driver that the corpus was defined against names no step budget at all. Setting one to 40 in the variant file was a different experiment wearing the same clothes. Under that budget, the one task with any headroom, `expr-eval`, saw a flash attempt hit `step_limit` at {{num:m4_burn_steps}} steps after {{num:m4_override_tokens}} tokens; with the override removed the same model finished it in {{num:m4_clean_a}} and {{num:m4_clean_b}} steps. The first pass's numbers were void, and the report you read at the top of this chapter is the re-measurement with the override gone.
 
 The failure class survived the correction, and that is the only thing the run bought for its minutes: every failed attempt was `step_limit` or `error`, and none of them was a wrong fix. A solved count calls `expr-eval` the hardest task. The failure class says something more useful: it was the only task with headroom, and nobody finished it.
 
@@ -58,7 +60,7 @@ The failure class survived the correction, and that is the only thing the run bo
 
 ### Point 3 · The answer was on the desk before the run
 
-Before either pass ran, the corpus's committed baseline already recorded the reference configuration solving {{num:m4_baseline_solved}} of {{num:m4_baseline_total}} tasks in every repetition. Stop and think about what that implies for two models that are both competent. If both solve the same seventeen tasks every time, then they can disagree on at most one task. One task, with two repetitions, is inconclusive by construction: there is no split it can produce that a paired test will read as a difference.
+Before either pass ran, the corpus's committed baseline already recorded the reference configuration solving {{num:m4_baseline_solved}} of {{num:m4_baseline_total}} tasks in every repetition. Stop and think about what that implies for two models that are both competent. If both solve the same seventeen tasks every time, they can disagree on at most one task; if each misses a different one of the eighteen, they disagree on two, one in each direction. Either way, a twelve-task corpus cannot produce the six-way split a paired test needs.
 
 That is not a subtle piece of statistics; it is thirty seconds of arithmetic with numbers already on disk. The run happened anyway and bought one fact that could not have been predicted from the baseline: what the failures actually looked like. That is worth having — failure classes do not appear in a baseline's solved counts — but it is not the ranking anyone was hoping for.
 
@@ -96,7 +98,7 @@ all-one-way split: k discordant out of n, exact two-sided McNemar
 min discordant for p < 0.05 at n=12: 6
 ```
 
-Two consequences follow, and both return later. Repetitions do not buy evidence: McNemar's unit is the task, so raising repetitions from two to four sharpens each task's verdict and adds not one unit of evidence. And a corpus with sixteen tasks is still too small: the cross-vendor arm in chapter 2 has three discordant tasks, below the {{num:mcnemar_min_discordant}} an all-one-way split needs.
+Two consequences follow, and both return later. Repetitions do not buy evidence: McNemar's unit is the task, so raising repetitions from two to four sharpens each task's verdict and adds not one unit of evidence. And a corpus with sixteen tasks is still too small: the cross-vendor pair in chapter 2 has three discordant tasks, below the {{num:mcnemar_min_discordant}} an all-one-way split needs.
 
 **Named failure mode — repetitions mistaken for power.** Symptom: someone raises `reps` from 2 to 4 and expects a flat result to become decisive, and it stays exactly as flat. The fix is to count tasks, not attempts, when you are asking whether the corpus can answer the question.
 

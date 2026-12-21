@@ -1,10 +1,10 @@
-<!-- status: draft -->
+<!-- status: review -->
 <!-- evidence: M -->
 <!-- lab: labs/17-cost-and-pareto/lab17_cost.py -->
 
 # Chapter 17 — Cost Is Part of the Score
 
-> **Thesis**: Two harnesses that solve the same tasks can differ by {{num:cost_ratio}} in median tokens, and the companion's own cost-per-solved-task column is one of two definitions that disagree by {{num:cost_gap_t3}} on a single tier of a single arm — so a solved count without a token column beside it is a half-read result, and a price quoted without the name of its definition is a number nobody can recompute.
+> **Thesis**: Two configurations that solve the same tasks can differ by {{num:cost_ratio}} in median tokens, and the companion's own cost-per-solved-task column is one of two definitions that disagree by {{num:cost_gap_t3}} on a single tier of a single arm — so a solved count without a token column beside it is a half-read result, and a price quoted without the name of its definition is a number nobody can recompute.
 >
 > **Deliverable**: one command that prints both definitions beside the solved count, the ratio line and the two tier gap lines, and the arithmetic for reading an arm as a point on a cost-versus-solved frontier instead of as a rank.
 
@@ -27,17 +27,17 @@ The rest of the chapter turns on a smaller trap in the same table. The companion
 
 The m5 matrix is the smallest comparison this book has: three configurations, two harnesses, two tier-1 tasks, one attempt per task. `tc-flash` runs on the tinycode harness; `oc-deepseek` and `oc-glm` run on opencode. Each arm is one row, and the row carries both what the arm solved and what it spent.
 
-| Arm | Harness | Solved | Median tokens | Tokens per solved task |
-|---|---|---|---|---|
-| `oc-deepseek` | opencode | both tasks | {{num:cost_m5_oc_median}} | {{num:cost_m5_oc_tps}} |
-| `oc-glm` | opencode | neither task, both attempts `error` | none spent | not defined |
-| `tc-flash` | tinycode | both tasks | {{num:cost_m5_tc_median}} | {{num:cost_m5_tc_tps}} |
+| Arm | Model | Harness | Solved | Median tokens | Tokens per solved task |
+|---|---|---|---|---|---|
+| `oc-deepseek` | `opencode/deepseek-v4.1-flash-free` | opencode | both tasks | {{num:cost_m5_oc_median}} | {{num:cost_m5_oc_tps}} |
+| `oc-glm` | `opencode/glm-5.3-flash-free` | opencode | neither task, both attempts `error` | none spent | not defined |
+| `tc-flash` | `deepseek-flash` | tinycode | both tasks | {{num:cost_m5_tc_median}} | {{num:cost_m5_tc_tps}} |
 
 Read the solved column first, the way every earlier chapter did: two of the three arms solved every task and one solved none, so a scoreboard built on that column alone reports a tie between the top two. Read across to the token columns and the tie splits — {{num:cost_m5_tc_median}} tokens at the median against {{num:cost_m5_oc_median}}, a ratio of {{num:cost_ratio}}, and {{num:cost_m5_tc_tps}} against {{num:cost_m5_oc_tps}} per solved task. Same tasks, same verdict on every task, more than an order of magnitude apart on the bill.
 
 The third row is the one to keep in mind for point 5. `oc-glm` solved neither task, and both attempts stopped with `error` before spending a token, so its tokens per solved task is a division by zero that the code prints as zero. That zero is not cheapness; it is the absence of an attempt.
 
-A caveat travels with the ratio and is not optional. Two tasks, one attempt each: an arm's median over two attempts is the upper of the two numbers, so each arm's headline token figure is one of its two attempts. {{num:cost_ratio}} is therefore a ratio between attempts of two harnesses on two tasks, not a property of tinycode and opencode as such. It is enough to show the scale of what a solved-count table hides, not evidence that one harness is cheaper than another in general: the claim is about the column, not the vendors.
+A caveat travels with the ratio and is not optional. Two tasks, one attempt each: an arm's median over two attempts is the upper of the two numbers, so each arm's headline token figure is one of its two attempts. {{num:cost_ratio}} is therefore a ratio between attempts of two configurations on two tasks, not a property of tinycode and opencode as such. It is enough to show the scale of what a solved-count table hides, not evidence that one harness is cheaper than another in general: the claim is about the column, not the vendors.
 
 **Named failure mode — reading the solved column and calling it a tie.** Symptom: two rows carry the same solved count, the chapter writes "no difference", and the arm that spent {{num:cost_ratio}} as much is kept because nothing in the table asked about it. The fix is to print the token column beside the solved column before any verdict is written, and to treat a tie on solved as a tie on solved only.
 
@@ -69,14 +69,21 @@ A configuration is a pair, not a number: tasks solved on one axis, tokens on the
 
 The m7 report is the cleanest case in the corpus. `flash` solved {{num:m7_flash_solved}} at {{num:cost_m7_flash_tps}} tokens per solved task, with a median of {{num:cost_m7_flash_median}} tokens; `glm` solved {{num:m7_glm_solved}} and costs {{num:cost_m7_glm_tps}} per solved task.
 
+**m7 frontier (out of 16)**
+
 | Arm | Tasks solved | Tokens per solved task | Reading |
 |---|---|---|---|
 | `flash`, m7 | {{num:m7_flash_solved}} | {{num:cost_m7_flash_tps}} | not dominated |
 | `glm`, m7 | {{num:m7_glm_solved}} | {{num:cost_m7_glm_tps}} | dominated on both axes |
+
+**m5 frontier (out of 2)**
+
+| Arm | Tasks solved | Tokens per solved task | Reading |
+|---|---|---|---|
 | `oc-deepseek`, m5 | both | {{num:cost_m5_oc_tps}} | not dominated |
 | `tc-flash`, m5 | both | {{num:cost_m5_tc_tps}} | dominated on the pair |
 
-`glm` solved {{num:m7_glm_solved}} tasks and spends more per solved task: worse on both coordinates, with no place on the frontier to stand. In m5 the same shape appears between two arms that tie on the solved column: `tc-flash` and `oc-deepseek` each solved both tasks, and one of them spends {{num:cost_ratio}} as many tokens per solved task as the other. A table with one axis ranks those two equal. A table of pairs ranks one of them strictly worse.
+`glm` solved {{num:m7_glm_solved}} tasks and spends more per solved task: worse on both coordinates, with no place on the frontier to stand. In m5 the same shape appears between two arms that tie on the solved column: `tc-flash` and `oc-deepseek` each solved both tasks, and one of them spends {{num:cost_tps_ratio}} as many tokens per solved task as the other. A table with one axis ranks those two equal. A table of pairs ranks one of them strictly worse.
 
 An honesty note belongs in the same breath. Dominance is a statement about the printed pair, not about the models; chapter 1's paired test showed this twelve-task corpus cannot distinguish two arms whose solved counts differ, so the ordering of point estimates is not a significance claim. But the opposite mistake is the one this point exists for: two arms with the same solved count are not equal if one spends more, and a single-number score cannot say so because it has one axis to say it on.
 
@@ -96,7 +103,7 @@ The remedy is a fixed budget or a pair. Chapter 18 makes the budget itself the s
 
 ### Point 5 · The lab: read the ratio line and the two tier gap lines
 
-One command recomputes every number in this chapter from the committed rows it reads: per arm the median tokens, the tokens per solved task and the solved count, then the tier block, then the ratio between the most and least expensive medians.
+One command recomputes every number in this chapter from the committed rows it reads: per arm the median tokens, the tokens per solved task and the solved count, then the tier block, then the ratio between the most and least expensive medians (the zero-median arm is excluded).
 
 ```bash
 python3 -m booklab.cost reports/m5-2026-11-22/merged.json reports/m4-2026-11-21/report.json
@@ -111,6 +118,7 @@ oc-glm: median 0 tokens · tokens/solved 0 · solved 0/2
 tc-flash: median 328274 tokens · tokens/solved 185863 · solved 2/2
   tier 1: tokens/solved 185863 (arm 185863, gap 0.0%)
 ratio tc-flash/oc-deepseek median tokens: 55.3x
+ratio tc-flash/oc-deepseek tokens/solved: 32.6x
 # reports/m4-2026-11-21/report.json
 flash: median 37889 tokens · tokens/solved 141174 · solved 10/12
   tier 2: tokens/solved 75652 (arm 141174, gap 86.6%)
@@ -119,9 +127,10 @@ local: median 50764 tokens · tokens/solved 122598 · solved 11/12
   tier 2: tokens/solved 153882 (arm 122598, gap 20.3%)
   tier 3: tokens/solved 151629 (arm 122598, gap 19.1%)
 ratio local/flash median tokens: 1.3x
+ratio flash/local tokens/solved: 1.2x
 ```
 
-Three lines in that output are the chapter. The ratio line — `ratio tc-flash/oc-deepseek median tokens: {{num:cost_ratio}}` — is point 1 compressed into one line: two arms that solved the same two tasks, that far apart on the median. The two tier gap lines are point 2: on `flash`, tier 2 prints {{num:cost_m4_flash_t2}} and tier 3 prints {{num:cost_m4_flash_t3}} against the arm's {{num:cost_m4_flash_tps}}, with gaps of {{num:cost_gap_t2}} and {{num:cost_gap_t3}} in opposite directions. The `oc-glm` line is the row that reads like a bargain: a zero median, zero tokens per solved task, nothing solved.
+Three lines in that output are the chapter. The median-token ratio line — `ratio tc-flash/oc-deepseek median tokens: {{num:cost_ratio}}` — is point 1 compressed into one line: two arms that solved the same two tasks, that far apart on the median. The two tier gap lines are point 2: on `flash`, tier 2 prints {{num:cost_m4_flash_t2}} and tier 3 prints {{num:cost_m4_flash_t3}} against the arm's {{num:cost_m4_flash_tps}}, with gaps of {{num:cost_gap_t2}} and {{num:cost_gap_t3}} in opposite directions. The `oc-glm` line is the row that reads like a bargain: a zero median, zero tokens per solved task, nothing solved.
 
 The chapter's lab is the program that checks those claims rather than printing them: `labs/17-cost-and-pareto/lab17_cost.py` re-derives the ratio and both tier gaps and exits non-zero if a recomputed value disagrees with the report. Its exit code is the verdict.
 

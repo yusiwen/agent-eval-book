@@ -1,4 +1,4 @@
-<!-- status: draft -->
+<!-- status: review -->
 <!-- evidence: M/R -->
 <!-- lab: labs/04-measurement/NO_CODE.md -->
 
@@ -13,8 +13,6 @@
 Someone asks how good an agent is at fixing small programs. Nothing in the room measures goodness. There is no dial to read; the attribute lives in a sentence and not in the world. The only route is substitution: replace the attribute with a procedure — run a particular command on a particular copy of a task, look at the exit code, write down one verdict. That substitution is what this book calls a measurement, and it is the most consequential decision in the evaluation, because the reader of a report usually sees only the number at the end of the chain and never the choices that put it there.
 
 The companion's rows make the substitution visible. Each attempt record carries the task's name, a `grade` block with a command, exit code, solved flag and tamper flag, and a `stop` field for how the run ended. None of those observes "good at fixing programs" directly. Each is the end of a chain that starts with English and finishes with a machine-checkable verdict, and every link drops something: the definition drops what it will not look at, the indicator drops the rest of the construct, the scale drops the arithmetic it cannot support. A reader who forgets the drops reads a number as if it were the attribute itself.
-
-This chapter walks the chain in four steps — attribute, operational definition, indicator, and scale — then turns to the case where the chain's two ends disagree, and to what the definition deliberately leaves out.
 
 - [ ] An attribute is not a number
 - [ ] The operational definition this book uses
@@ -31,10 +29,10 @@ The vocabulary for this step comes from Stevens (1946), whose essay defines meas
 | --- | --- | --- | --- |
 | Nominal | equality: same label or different label | task id, `breadth-fixes` | labels have no order; concatenating two task ids produces a string, not a task |
 | Ordinal | order: one label sits above another | tier order, tier 2 below tier 3 | gaps are not known to be equal; tier 3 is not "one tier more" than tier 2 |
-| Interval | differences: how far apart two values are | step count | differences are meaningful; zero is the start of an attempt, not an absence of steps |
+| Interval | differences: how far apart two values are | time of day (seconds since midnight) | differences are meaningful; zero is midnight — a chosen origin, not an absence of time |
 | Ratio | ratios: one value is twice another | pass rate | zero means none passed, and half the rate is half the passes |
 
-Read the last column slowly. A task id is nominal: `breadth-fixes` is one task and `rollback` is another, and no ordering follows from their names. A tier is ordinal: the corpus can say a tier 3 task ranks above a tier 2 task, but the step between tiers is the corpus's design decision, not a calibrated unit. A step count is interval: the difference between how two attempts ended is a number of steps with a clear direction, while zero is the moment the attempt started — a chosen origin, not a discovered absence of stepping. A pass rate is ratio: zero really means no attempt passed, and "twice the rate" is well defined because both values share a zero and a unit. Before anyone says "twice as good", they have to point to the table row where the number lives; that row is what makes the sentence meaningful.
+Read the last column slowly. A task id is nominal: `breadth-fixes` is one task and `rollback` is another, and no ordering follows from their names. A tier is ordinal: the corpus can say a tier 3 task ranks above a tier 2 task, but the step between tiers is the corpus's design decision, not a calibrated unit. A time of day is interval: the difference between two timestamps is meaningful, while zero is midnight — a chosen origin, not an absence of time. A pass rate is ratio: zero really means no attempt passed, and "twice the rate" is well defined because both values share a zero and a unit. Before anyone says "twice as good", they have to point to the table row where the number lives; that row is what makes the sentence meaningful.
 
 An attribute is a description, and a number is a rule-governed stand-in for it. Among the many rules that could stand in for "how good is this agent", this book picks one and writes it down. That writing-down is the next section.
 
@@ -48,10 +46,10 @@ An operational definition is a rule a second person can execute without asking y
 
 Each clause earns its place. "On a work copy" means the graded command runs against a copy of the task directory, so the corpus stays read-only and a reader can run the same command again. "The grade command exits 0" is the trigger: a fixed command per task, not the phrase "the tests pass", because two people who each run "the tests" may run different suites. The hash clause closes the obvious cheat: an agent that edits the test files could make the suite exit 0 without fixing anything, so the test files are hashed before and after, and a mismatch is recorded as tampering rather than as a pass.
 
-Here is a verbatim attempt row from the companion's `m4-2026-11-21` report, the same report chapter 1 quoted:
+Here is an excerpt of an attempt row (fields trimmed to the ones this chapter uses) from the companion's `reports/m4-2026-11-21/report.json`, the same report chapter 1 quoted:
 
 ```json
-{"task": "breadth-fixes", "rep": 0, "pass": true,
+{"task": "breadth-fixes", "rep": 0, "pass": true, "stop": "final",
  "grade": {"command": "go test ./...", "exit_code": 0, "solved": true, "tampered": false}}
 ```
 
@@ -74,6 +72,8 @@ The gap shows in a column the report keeps beside the verdict: the stop class. O
 
 The main diagonal is the easy reading: a clean success and a clean failure. The off-diagonal cells are why the stop class is stored as its own column instead of derived from the verdict. A closing call that fails after the work is complete leaves the indicator true and the stop class `error`; an agent that is confidently wrong leaves the indicator false and the stop class `final`. If the design is looking for evidence about capability, those off-diagonal cells are worth more than a dozen tidy rows, because only the `final` plus failure cell shows the agent believing a wrong answer. Keeping the stop class separate is the measurement refusing to overwrite one variable with another.
 
+The other four stop classes fold into the same off-diagonal: in the `m7-2026-11-24` report the `glm` row for `markdown` is solved with `stop = timeout`.
+
 **Named failure mode — reading the indicator as the construct.** Symptom: a report says "the agent solved it" without naming the command and its exit code, or a single `solved = true` is quoted as evidence of general capability for the task family; the sentence describes the attribute as measured when only the proxy was measured. The fix is to require the definition line wherever the verdict is quoted — command, exit code, tampering rule — and to keep the stop class in its own column so that "the agent thought it was done" can never stand in for "the task is done".
 
 ### Point 4 · Scales constrain the arithmetic
@@ -90,9 +90,9 @@ Here is the reasoning you can check by hand. Suppose you double the number of at
 
 Two attempts in the companion's reports break the comfortable equation that the agent's own story is the outcome. They are worth keeping as the chapter's named counter-example, because most bad reports are wrong in exactly the space between these two rows.
 
-The first is `hook-timeout` in the `m6-2026-11-21` report. The attempt ended `final`: the agent believed it was done and closed normally. The graded outcome was not solved. The command that ran was `go test ./hook`, and its exit code was 0 — which is what makes the row instructive: the definition's verdict came from the hash check, which found that the test files had been modified. The exit code read like a pass; the tampered flag read as failure; `solved` followed the tampered flag. The suite, read as the definition reads it, disagreed with the agent. This is a wrong answer that reached `final`, and it is the cell in the Point 3 table that a report counting only passes would never see.
+The first is `hook-timeout` in `reports/m6-2026-11-21/merged.json`. The attempt ended `final`: the agent believed it was done and closed normally. The graded outcome was not solved. The command that ran was `go test ./hook`, and its exit code was 0 — which is what makes the row instructive: the definition's verdict came from the hash check, which found that the test files had been modified. The exit code read like a pass; the tampered flag read as failure; `solved` followed the tampered flag. The suite, read as the definition reads it, shows an agent closing normally on a row the definition refuses. This is a tampered attempt that reached `final`, and it is the cell in the Point 3 table that a report counting only passes would never see.
 
-The second is the opposite corner, from the `m7-2026-11-24` report: the task `markdown` was solved — the grade command exited 0 with the test files untouched — while the attempt ended with `stop = error`. The work was complete and the closing call failed. A reader who filtered attempts to `stop = final` before counting passes would drop a solved task; a reader who treated any `error` as "nothing finished" would misdescribe the run. The two rows say the same thing from opposite sides: the stop class is evidence about the run, the verdict is evidence about the work, and neither may be inferred from the other.
+The second is the opposite corner, from `reports/m7-2026-11-24/merged.json`: the task `markdown` was solved — the grade command exited 0 with the test files untouched — while the attempt ended with `stop = error`. The work was complete and the closing call failed. A reader who filtered attempts to `stop = final` before counting passes would drop a solved task; a reader who treated any `error` as "nothing finished" would misdescribe the run. The two rows say the same thing from opposite sides: the stop class is evidence about the run, the verdict is evidence about the work, and neither may be inferred from the other.
 
 **Named failure mode — silently changing the definition.** Symptom: a row with a modified test file and an exit code of 0 is counted as solved because the number beside `exit_code` is 0, or two readers' totals differ because one of them quietly scored a tampered test as passed. The fix is to make the definition's verdict the field `solved`, to treat `tampered` as inside the definition rather than as an annotation, and to change the rule only by publishing a new definition line — never by re-tallying old rows as though they had always been scored that way.
 
@@ -106,10 +106,10 @@ Where the refusals go next is the rest of the book's plan. Chapter 13 keeps the 
 
 ## Self-check
 
-1. Name the scale of each of these and say what arithmetic it rules out: a task id, a tier order, a step count, a pass rate.
+1. Name the scale of each of these and say what arithmetic it rules out: a task id, a tier order, a time of day, a pass rate.
 2. A row reports `exit_code: 0`, `tampered: true`, `solved: false`. Which field is the definition's verdict, and what would a reader who stopped at the exit code conclude?
 3. An attempt ends `final` with a failing verdict; another is solved and ends `error`. What does each row tell you that the other cannot?
 
 ## How this chapter connects
 
-This chapter hands chapter 5 one operational definition and one discipline: the same definition run twice produces different numbers, and that difference is the reliability question. Chapter 6 asks the next question up the chain — whether this indicator measures the construct it is named for — while the neutral record, the grader and the failure classes get their own chapters later (13, 19 and 28). Chapter 5 takes the definition as given and measures the fluctuation around it.
+This chapter hands chapter 5 one operational definition and one discipline: the same definition run twice produces different numbers, and that difference is the reliability question. Chapter 6 asks the next question up the chain — whether this indicator measures the construct it is named for — while the neutral record, the grader and the failure classes get their own chapters later (13, 19 and 28).

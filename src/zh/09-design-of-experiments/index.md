@@ -1,10 +1,10 @@
-<!-- status: draft -->
+<!-- status: review -->
 <!-- evidence: M/R -->
 <!-- lab: labs/09-design-of-experiments/lab9_confound.py -->
 
 # 第 9 章　实验设计：对照、配对、随机化与消融
 
-> **论点**：比较在成为结果之前先是一套设计——因子、对照与配对在第一次尝试跑起来之前就定好，任何一个传到 agent 手上却没有进入设计的设置就是混杂（confound）；重测后的 m4 两个臂无法区分（p = {{num:m4_paired_p}}，差 {{num:m4_paired_diff}}，区间 {{num:m4_paired_interval}}），而第一遍在 {{num:m4_s1_minutes}} 分钟里只读出两个臂各 {{num:m4_s1_solved}}、通过率 {{num:m4_s1_rate}}，因为两个臂文件里都躺着一个没人检查的步数预算。
+> **论点**：比较在成为结果之前先是一套设计——因子、对照与配对在第一次尝试跑起来之前就定好，任何一个传到 agent 手上却没有进入设计的设置就是混杂（confound）；重测后的 m4 两个臂无法区分（p = {{num:m4_paired_p}}，差 {{num:m4_paired_diff}}，区间 {{num:m4_paired_interval}}），而第一遍在 {{num:m4_s1_minutes}} 分钟里只读出两个臂各 {{num:m4_s1_solved}}、解出率 {{num:m4_s1_rate}}，因为两个臂文件里都躺着一个没人检查的步数预算。
 >
 > **本章交付**：一套设计词汇——因子、水平、对照、配对、随机化、消融——加上一条设置比对和一项配对检验，说明一次比较能得出什么、不能得出什么。
 
@@ -45,7 +45,7 @@
 
 ### 要点 2 · 一个字段，一个混杂
 
-m4 矩阵的第一遍跑了 {{num:m4_s1_minutes}} 分钟。两个臂都回到 {{num:m4_s1_solved}}，通过率（pass rate）{{num:m4_s1_rate}}。把它当结果读，它说两个模型无法区分；把它当设计读，第一个问题就是两个臂共有什么。两个臂文件里都带着 `max_steps: 40`。而定义这套语料（corpus）所依据的参考驱动器根本没有指定步数预算。在变体文件里把它设成 40，是给另一个实验穿上了同一件衣服：任务集上多了一个 agent 能工作多久的硬天花板，那张平表量到的是这个天花板，不亚于量到模型。
+m4 矩阵的第一遍跑了 {{num:m4_s1_minutes}} 分钟。两个臂都回到 {{num:m4_s1_solved}}——解出率（solved rate）{{num:m4_s1_rate}}。把它当结果读，它说两个模型无法区分；把它当设计读，第一个问题就是两个臂共有什么。两个臂文件里都带着 `max_steps: 40`。而定义这套语料（corpus）所依据的参考驱动器根本没有指定步数预算。在变体文件里把它设成 40，是给另一个实验穿上了同一件衣服：任务集上多了一个 agent 能工作多久的硬天花板，那张平表量到的是这个天花板，不亚于量到模型。
 
 天花板在唯一有余量（headroom）的那道题上显形。在这个 40 步预算下，`expr-eval` 在 {{num:m4_burn_steps}} 步处撞上 `step_limit`，烧掉 {{num:m4_override_tokens}} 个 token。把这个字段从臂文件里去掉，同一个模型在同道题上用 {{num:m4_clean_a}} 和 {{num:m4_clean_b}} 步就收在 `final`。重测后的报告写着 `flash` 是 {{num:m4_s2_flash_solved}}。
 
@@ -53,7 +53,7 @@ m4 矩阵的第一遍跑了 {{num:m4_s1_minutes}} 分钟。两个臂都回到 {{
 | --- | --- | --- |
 | 两个臂文件里的 `max_steps` | `40` | 没有；参考驱动器不设 |
 | 每臂解出（solved） | {{num:m4_s1_solved}} | `flash` {{num:m4_s2_flash_solved}} |
-| 通过率 | {{num:m4_s1_rate}} | 从新的尝试里重新算 |
+| 解出率 | {{num:m4_s1_rate}} | 从新的尝试里重新算 |
 | 花掉的分钟数 | {{num:m4_s1_minutes}} | — |
 | `expr-eval` 结束分类 | `step_limit`，{{num:m4_burn_steps}} 步 | `final`，{{num:m4_clean_a}} 与 {{num:m4_clean_b}} 步 |
 | `expr-eval` 花掉的 token | {{num:m4_override_tokens}} | — |
@@ -93,7 +93,7 @@ Per **arm**: a task is stable when its step range is within 50% of its median, a
 No task was attempted more than once, so stability is unmeasurable.
 ```
 
-第一行就是裁决：与参考配置相比有 {{num:repro_drift_count}} 项设置不同——{{num:repro_fields}}。其中两个字段 `model` 和 `route`，是读者预期要比较的那个实验。另两个不是：`timeout_s` 在这次运行里是 {{num:repro_timeout_this}}，参考里是 {{num:repro_timeout_ref}}；`reps` 也变小了。两个臂上一共四个不同字段，其中只有两个关于模型。这次运行可能仍然有用——更短的超时和更少的重复是更便宜的实验——但它是和参考不同的另一个实验，结果的差异不能只归到模型头上。
+第一行就是裁决：与参考配置相比有 {{num:repro_drift_count}} 项按臂计的设置条目不同，涉及四个字段名——{{num:repro_fields}}。其中两个字段 `model` 和 `route`，是读者预期要比较的那个实验。另两个不是：`timeout_s` 在这次运行里是 {{num:repro_timeout_this}}，参考里是 {{num:repro_timeout_ref}}；`reps` 也变小了。两个臂上一共四个不同字段，其中只有两个关于模型。这次运行可能仍然有用——更短的超时和更少的重复是更便宜的实验——但它是和参考不同的另一个实验，结果的差异不能只归到模型头上。
 
 命令以状态码 1 退出。这是裁决，不是崩溃：工具跑了，比了两个配置块，报出了漂移，非零退出就是它说这件事的方式。这一章的实验程序 `labs/09-design-of-experiments/lab9_confound.py` 跑同样的检查，并对退出状态和打印出的字段都做了断言。把每一个非零退出都当成错误的流水线，恰好会重跑那次它本该读一读的运行。
 

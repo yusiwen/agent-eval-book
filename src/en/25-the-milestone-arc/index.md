@@ -1,4 +1,4 @@
-<!-- status: draft -->
+<!-- status: review -->
 <!-- evidence: M -->
 <!-- lab: labs/25-the-milestone-arc/lab25_milestones.py -->
 
@@ -25,19 +25,19 @@ Point 1 reads the state table as a set of verdicts; point 2 does the arithmetic 
 
 ### Point 1 · The state table: a verdict per row
 
-The file opens with the table below, minus one column this book adds for the reading: State is a verdict, and the verdict is only meaningful with the evidence beside it.
+The file opens with the table below, with the evidence written into the State cell — State is a verdict, and the verdict is only meaningful with its evidence beside it.
 
-| Milestone | What it is | State |
-|---|---|---|
-| **M-spec** | the three contracts: `spec/task.md`, `spec/record.md`, `spec/report.md` | **Done** — 2026-11-19, commit `8be0905`; the JSON blocks in `spec/` parse |
-| **M0** | contract, TinyCode adapter, offline fixture gate | **Done** — 2026-11-19, commit `3c1ecb1` plus the mode fix; one live attempt reaches `stop=final` |
-| **M1** | command grader, and alignment with `baseline.json` | **Done** — 2026-11-19; the alignment check prints 0 differences over {{num:ms_m1_attempts}} attempts |
-| **M2** | statistics: `pass@k`, `pass^k`, task-clustered interval, Pareto | **Done** — 2026-11-19; the `pass@k` section diffs byte-identical to the reference |
-| **M3** | `report.json` / `report.md`, and `compare` | **Done** — 2026-11-19; the projection round trip is an empty diff |
-| **M4** | variants, and the model axis | **Done** — 2026-11-19, re-measured 2026-11-21; the axis is flat, and the corpus is why |
-| **M5** | a second adapter, to prove nothing is TinyCode-shaped | **Done** — 2026-11-22; OpenCode in the same table, and the assumptions it caught |
-| **M6** | corpus headroom: tasks that defeat the reference arm | **Done** — 2026-11-21; headroom above the floor, with wrong answers among the failures |
-| **M7** | a cross-vendor arm, on a corpus that is not TinyCode's | **Done** — 2026-11-24; `paired` returns a verdict, and the verdict is about the corpus |
+| Milestone | What it is | Days | State |
+|---|---|---|---|
+| **M-spec** | the three contracts: `spec/task.md`, `spec/record.md`, `spec/report.md` | 2 | **Done** — 2026-11-19, commit `8be0905`; the JSON blocks in `spec/` parse |
+| **M0** | contract, TinyCode adapter, offline fixture gate | 4 | **Done** — 2026-11-19, commit `3c1ecb1` plus the mode fix; one live attempt reaches `stop=final` |
+| **M1** | command grader, and alignment with `baseline.json` | 4 | **Done** — 2026-11-19; the alignment check prints 0 differences over {{num:ms_m1_attempts}} attempts |
+| **M2** | statistics: `pass@k`, `pass^k`, task-clustered interval, Pareto | 4 | **Done** — 2026-11-19; the `pass@k` section diffs byte-identical to the reference |
+| **M3** | `report.json` / `report.md`, and `compare` | 3 | **Done** — 2026-11-19; the projection round trip is an empty diff |
+| **M4** | variants, and the model axis (re-measured 2026-11-21, PLAN log) | 3 | **Done** — 2026-11-19; the axis is flat, and the corpus is why |
+| **M5** | a second adapter, to prove nothing is TinyCode-shaped | 5 | **Done** — 2026-11-22; OpenCode in the same table, and the assumptions it caught |
+| **M6** | corpus headroom: tasks that defeat the reference arm | 3 | **Done** — 2026-11-21; headroom above the floor, with wrong answers among the failures |
+| **M7** | a cross-vendor arm, on a corpus that is not TinyCode's | 2 | **Done** — 2026-11-24; `paired` returns a verdict, and the verdict is about the corpus |
 
 Read a row aloud and notice how much has to be true for it: "M1 — done on 2026-11-19, the alignment check prints 0 differences over {{num:ms_m1_attempts}} attempts." Ask what would flip it: one difference, and the row goes back to open, and the file is explicit that the project stops there. An abstraction that cannot reproduce a known number is wrong, and no later statistics milestone repairs an abstraction. A real state column is not a summary of effort; it is a switch with a condition attached.
 
@@ -96,7 +96,7 @@ reports/: 9 directories, 18 JSON files
 grep -Ec '^\| \*\*M' -> 9 · '\| \*\*Done\*\*' -> 9
 ```
 
-Every line there is recomputed rather than quoted: the counts from matching the table's rows, the day total from the numeric column, the M1 line from the text of its row, the directory and file counts from the filesystem. On disk `reports/` holds {{num:ms_reports_dirs}} directories and {{num:ms_reports_json}} JSON files — one per reporting milestone, plus the per-batch reports, the merged ones and the paired verdicts inside them. A merged report whose parts are gone is not evidence, which is why the batch directories are kept. The lab exits non-zero if a recomputed count stops matching, so the last line is not a printout to read; the exit code decides.
+Every line there is recomputed rather than quoted: the counts from matching the table's rows, the day total from the numeric column, the M1 line from the text of its row, the directory and file counts from the filesystem. On disk `reports/` holds {{num:ms_reports_dirs}} directories and {{num:ms_reports_json}} JSON files — four milestone runs (m4–m7), two diagnostic runs, three cross-vendor and fix-check runs — and inside them the per-batch reports (`b2`, `b3`, `b4`), the merged reports and the paired verdicts. A merged report whose parts are gone is not evidence, which is why the batch directories are kept. The lab exits non-zero if a recomputed count stops matching, so the last line is not a printout to read; the exit code decides.
 
 The same discipline reaches the code below the reports. `python3 -m unittest discover -s tests -t .` runs {{num:companion_tests}} with no model and no network, in about a second and a half, and CI runs the same suite on every push. A **Done** for a statistics milestone is only interesting if the statistics re-execute with no provider key. The lab in `labs/25-the-milestone-arc/lab25_milestones.py` is the book's third opinion on the same file: the companion wrote the table, its tests check the code, and this lab counts the table from outside.
 

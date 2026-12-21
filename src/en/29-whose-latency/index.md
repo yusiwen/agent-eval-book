@@ -1,4 +1,4 @@
-<!-- status: draft -->
+<!-- status: review -->
 <!-- evidence: M -->
 <!-- lab: labs/29-whose-latency/lab29_latency.py -->
 
@@ -46,7 +46,7 @@ Notice the difference between the two aggregations. Summing `duration_ms` over e
 
 m7 was the milestone that put a second vendor's arm in the same table: `glm-5.3-flashx` beside `flash`, on a corpus of non-TinyCode exercises. The companion's plan records what the call records showed.
 
-| Arm | Calls | Empty calls | Arm time | Empty share |
+| Arm | Calls | Empty calls | Model time | Empty share |
 |---|---|---|---|---|
 | `flash` | {{num:lat_flash_calls}} | {{num:lat_flash_empty}} | {{num:lat_flash_total}} | {{num:lat_flash_share}} |
 | `glm` | {{num:lat_glm_calls}} | {{num:lat_glm_empty}} | {{num:lat_glm_total_s}} | {{num:lat_glm_share}} |
@@ -98,7 +98,7 @@ The finding was filed upstream as `{{num:plan_issue_range}}`: the retry that res
 
 ### Point 5 · Environment parity: the HOME that hid a toolchain
 
-The same run also contains a step-count surprise that has nothing to do with the model. The adapter isolates an attempt by giving it a clean `HOME` under a temporary directory. That is a reasonable isolation story, except that mise's shims live under `$HOME`. The agent could not find the toolchain it was supposed to use, and every step it took to work around the missing binaries was counted as a step of the task.
+The project log carries a second, separate surprise about the same kind of number, from a run a day before the m7 report: the `roman` task took {{num:roman_steps_before}} steps instead of {{num:roman_steps_after}}, and the model had nothing to do with it. The adapter isolates an attempt by giving it a clean `HOME` under a temporary directory. That is a reasonable isolation story, except that mise's shims live under `$HOME`. The agent could not find the toolchain it was supposed to use, and every step it took to work around the missing binaries was counted as a step of the task.
 
 The plan records the repair on `roman`: before the fix the attempt took {{num:roman_steps_before}} steps and {{num:roman_tokens_before}} tokens; after the right directories were linked it took {{num:roman_steps_after}} steps and {{num:roman_tokens_after}} tokens. Three directories had to be linked, not one: share, config and state. The model did not change. The corpus did not change. The harness did not change. The environment did.
 
@@ -112,9 +112,9 @@ That is why a latency or step claim needs the environment named in the same sent
 
 Now put the parts together and look for the case where the rule does not apply. Suppose both arms made the same number of calls per attempt, had the same outcome mix, and ran in the same named environment; then a total per arm would be a fair comparison, because there is no class difference to hide. The rule bites only when a class is unevenly distributed between the arms, which is exactly what the m7 records show and what a one-number table would hide.
 
-The counter-example in the other direction is the mistake itself. A report says one arm is "ten times slower", prints a single total per arm, and offers no outcome split. From the records, the claim could be true of the model, of the harness's retry path, of the budget, or of an environment that hid a toolchain. The claim names a culprit without measuring one. The same mistake appears when an arm is timed without naming its harness at all: the number is real, but it belongs to a configuration the reader cannot reconstruct.
+The counter-example in the other direction is the mistake itself. Suppose a report called one arm ten times slower, printed a single total per arm, and offered no outcome split. From the records, the claim could be true of the model, of the harness's retry path, of the budget, or of an environment that hid a toolchain. The claim names a culprit without measuring one. The same mistake appears when an arm is timed without naming its harness at all: the number is real, but it belongs to a configuration the reader cannot reconstruct.
 
-**Named failure mode — attributing harness latency to the model.** Symptom: a latency table with one total per arm and no outcome-class split. Fix: aggregate calls by outcome class, name the retry path, and file upstream the condition the harness will not change.
+What this chapter does not prove: that the empty-class share is the whole of the gap — the split counts model calls only, so tool and driver time sit outside it, and the two m7 arms differ in route as well as in model; the split says where the model time went, not that nothing else did.
 
 ## Self-check
 

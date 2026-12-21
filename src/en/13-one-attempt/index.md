@@ -1,4 +1,4 @@
-<!-- status: draft -->
+<!-- status: review -->
 <!-- evidence: D -->
 <!-- lab: labs/13-one-attempt/lab13_record.py -->
 
@@ -62,7 +62,7 @@ The pair that carries most of the weight is `model.requested` and `model.served`
 
 ### Point 3 · Stop is not a verdict
 
-`outcome.stop` has seven values, and the report's summary table shows one of them next to a solved count, which is how a stop turns into a verdict by accident.
+`outcome.stop` has seven values (the spec's heading says six, its table lists seven; the table wins), and the report's summary table shows one of them next to a solved count, which is how a stop turns into a verdict by accident.
 
 | `stop` | Meaning |
 |---|---|
@@ -74,7 +74,7 @@ The pair that carries most of the weight is `model.requested` and `model.served`
 | `error` | the provider call or a summary call failed |
 | `cancelled` | the context was cancelled |
 
-The distinction that matters, and that a solved count hides, is that `final` and `error` are opposite kinds of event. A run that ended `final` produced an answer that may be wrong. A run that ended `error` produced no answer at all, and its step count is the length of a story that was cut off. A column that lists the two together under "not solved" reports one number for two situations that call for different next moves: one is a harder task, the other is a broken route.
+The distinction that matters, and that a solved count hides, is that `final` and `error` are opposite kinds of event. A run that ended `final` produced an answer that may be wrong. A run that ended `error` produced no answer at all, and its step count is the length of a story that was cut off. A column that lists the two together under "not solved" reports one number for two situations that call for different next moves: one is a harder task, the other is a broken route. The companion's spec records the instance: in the TinyCode baseline `build` had one failure in 36 attempts and it was an `error` — a harness failure recorded in the same column as a wrong fix.
 
 So the record holds two independent questions. How did this loop end — that is `stop`. Did the work copy pass the test — that is `grade.solved`. Each is recorded from a different source, and neither is ever computed from the other: `stop` is never derived from `grade.solved`, and `grade.solved` is never derived from `stop`. The fixture's outcome line prints `{{num:rec_steps}}`, `{{num:rec_tokens}}` and `{{num:rec_duration}}` — the loop's own tally of what it spent.
 
@@ -118,7 +118,7 @@ TinyCode writes one JSONL file per run, with six event types inside an envelope 
 | `step.end` | — | redundant with `run.end.steps`; dropped |
 | `run.end` | `outcome.*`, `duration_s` | `stop`, `steps`, `tokens`, `cost` |
 
-Two rows in that table are the ones to check against a real file. `run.start` supplies the requested route and nothing else about the model: the opening event records what was going to be tried, so the field is named `requested` and read as a plan. And `step.end` is dropped, not lost — the same information arrives in `run.end.steps`, and the projection's transcript prints the counts of the five event kinds it consumes, so a reader can compare the sum on that line with the number of lines in the file and see which events were discarded.
+Two rows in that table are the ones to check against a real file. `run.start` supplies the requested route and nothing else about the model: the opening event records what was going to be tried, so the field is named `requested` and read as a plan. And `step.end` is dropped, not lost — the same information arrives in `run.end.steps`, and the projection's transcript prints the counts of the five event kinds it consumes, so a reader can compare that sum with the file's line count and see which events were discarded.
 
 The row that is not in the table is the interesting one: a file with no `run.end`. The run was cut off before the loop wrote its own ending. The projection then writes `stop` as `timeout` and sets a `truncated` flag in `extra`. That is not an observation — the loop never said how it ended — and the flag is how the record keeps the default from being quoted as one. A reader who filters on `stop = timeout` gets a category with a boundary in it; a reader who does not look at `extra` will treat a crashed run as a run that ran out of time.
 
@@ -144,7 +144,7 @@ llm_calls: 2 (ttft_ms present on 1) · tool_calls: 2 (status ok, denied) · fail
 
 Read it as a checklist against the tables. The events line counts what the projection consumed. The model line separates the requested route from the routes that answered. The outcome line reports the loop's own accounting, and the last line reports the three arrays: how many calls carried a `ttft_ms`, the tool statuses, and the failover's reason. Nothing on those five lines is a verdict — the grade is not in this record at all, because the fixture is a trajectory and the grade belongs to the task.
 
-The part that makes this evidence rather than demonstration is that `booklab/record.py` was written from the companion's mapping table without importing `heval.project`, and the chapter's lab asserts that the two projections produce equal records on three fixtures: the full one above, a minimal one with a single call and no tool events, and a truncated one with no ending. The lab also prints the two edge cases:
+The part that makes this evidence rather than demonstration is that `booklab/record.py` was written from the companion's mapping table without importing `heval.project`, and the lab asserts the two projections produce equal records on three fixtures: the full one above, a minimal one with a single call and no tool events, and a truncated one with no ending. The lab also prints the two edge cases:
 
 ```bash
 python3 labs/13-one-attempt/lab13_record.py
@@ -160,11 +160,13 @@ tinycode_truncated.jsonl: stop=timeout truncated=True
 lab13: ok
 ```
 
-The minimal fixture is the case with no `route` on its call, so its served list is empty and its tokens come from `run.end`. The truncated fixture is the case with no `run.end`, and the line shows the default and the flag together. Two implementations built from one table, landing on the same record including those two cases, is evidence that the table has a single reading. It does not prove the projection is right about the world; it proves the format is not a property of the first product that implemented it.
+The minimal fixture is the case with no `route` on its call, so its served list is empty and its tokens come from `run.end`. The truncated fixture is the case with no `run.end`, and the line shows the default and the flag together. Two implementations built from one table, landing on the same record including those two cases, is evidence that the table has a single reading: not that the projection is right about the world, but that the format is not a property of the first product that implemented it.
 
 **Named failure mode — filling an unobserved field with a default.** Symptom: `ttft_ms` is `0` on a call that never streamed, so a median time to first token reads instantaneous; `model.served` equals `model.requested` on a run whose calls carry no route; `cost` is `0` where the provider reported no price. Each one turns an absence into a claim, and the claim is that the agent was fast and the run was free. The fix is the rule the specification states in one line — unknown is not zero, and not free — carried by `null` or an absent key, with an explicit flag (`truncated`, `cost_unknown_calls`) wherever the absence itself is worth reporting.
 
-One more rule from the same page, because it will bite a reader of old reports. `spec` is an integer, and a change that breaks compatibility bumps it. A reader that meets a higher `spec` must refuse rather than do its best: a projection that silently drops a field is how two numbers that look comparable stop being comparable. **Named failure mode — a best-effort read of a newer record.** Symptom: two reports from two schema versions are diffed field by field, agree on everything they share, and one of them quietly lacks the field that changed the conclusion.
+One more rule from the same page, because it will bite a reader of old reports. `spec` is an integer, and a change that breaks compatibility bumps it. A reader that meets a higher `spec` must refuse rather than do its best: a projection that silently drops a field is how two numbers that look comparable stop being comparable.
+
+**Named failure mode — a best-effort read of a newer record.** Symptom: two reports from two schema versions are diffed field by field, agree on everything they share, and one of them quietly lacks the field that changed the conclusion. The fix is to compare `spec` before any field and stop on a version mismatch rather than project what you can read.
 
 ## Self-check
 

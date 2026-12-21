@@ -1,4 +1,4 @@
-<!-- status: draft -->
+<!-- status: review -->
 <!-- evidence: R -->
 <!-- lab: none -->
 
@@ -37,7 +37,7 @@ The rows are not three strengths of the same statement. They have different subj
 
 This is why the book keeps asking for the triple. A harness score is not a property of the harness the way mass is a property of a stone; it is the result of a model, on a task family, under a budget. Shorten it to "this harness scores X" and the sentence loses all three. Chapter 12 makes the ownership point formally: a score belongs to a configuration. This chapter draws the consequence: a ranking belongs to a configuration too, and the configuration changes the ordering.
 
-Synopticon Research (2026), *The Harness Moves the Score*, documents the same drift in same-model leaderboard pairs: change only the harness and the score moves. The point is not that one benchmark is wrong; the thing called "the model's score" was never the model's alone.
+The point is not that one benchmark is wrong; the thing called "the model's score" was never the model's alone.
 
 **Named failure mode — reading a fit measurement as a capability claim.** Symptom: a single-harness result is quoted as "this model can do X" or "this model cannot do Y", with no second harness in sight and no mention of the budget. The fix is to ask which pair produced the number and which triple it belongs to. If the sentence is meant to be about capability, the evidence has to survive a change of harness or isolate the model by design; one harness cannot tell you that.
 
@@ -104,7 +104,7 @@ The scope sentence belongs here. Every magnitude in this chapter is about the be
 
 ### Point 6 · The counter-example: a ranking without its triple
 
-Here is the failure in the form it usually arrives in. A team builds a slide from one harness's results. The slide says: **"Model A beats model B."** There is a number under it — perhaps {{num:ev_rank_up}} from a result like the one in Point 2 — and no harness is named. No task family, no budget. The slide is read the way slides are read: A is the stronger model, so choose A, or write A first in the ranking.
+Here is the failure in the form it usually arrives in. A team builds a slide from one harness's results (a composite of the leaderboard pairs the two sources report). The slide says: **"Model A beats model B."** There is a number under it — perhaps {{num:ev_rank_up}} from a result like the one in Point 2 — and no harness is named. No task family, no budget. The slide is read the way slides are read: A is the stronger model, so choose A, or write A first in the ranking.
 
 The counter-example is the same pair in the other harness: on Terminal-Bench 4, the other of the two harnesses reads {{num:ev_rank_down}}. The number on the slide was real; the sentence was not supported by it. Dropping the condition did not make the claim more general; it made it false for the harness the team was about to use.
 

@@ -1,10 +1,10 @@
-<!-- status: draft -->
+<!-- status: review -->
 <!-- evidence: M -->
 <!-- lab: labs/17-cost-and-pareto/lab17_cost.py -->
 
 # 第 17 章　成本是分数的一部分
 
-> **论点**：两个解出同样任务的执行壳（harness），token 中位数可以差 {{num:cost_ratio}}；而伴随仓库自己那一列「每解出任务的 token 数」是两种定义之一，这两种定义在同一个臂的同一个档位上差 {{num:cost_gap_t3}}——所以解出数旁边没有一列 token，这个结果只读了一半；一个没有说出定义名字的价格，是没人能复算的数字。
+> **论点**：两个解出同样任务的配置（configuration），token 中位数可以差 {{num:cost_ratio}}；而伴随仓库自己那一列「每解出任务的 token 数」是两种定义之一，这两种定义在同一个臂的同一个档位上差 {{num:cost_gap_t3}}——所以解出数旁边没有一列 token，这个结果只读了一半；一个没有说出定义名字的价格，是没人能复算的数字。
 >
 > **本章交付**：一条命令，把两种定义、解出数、比值行和两条档位差距行并排印出来；以及一套算术，把臂读成「成本对解出」前沿上的一个点，而不是一个排名。
 
@@ -27,17 +27,17 @@ m5 这张矩阵把跳过它的代价摆得很清楚。三个配置、两个执�
 
 m5 矩阵是本书最小的一个比较：三个配置、两个执行壳（harness）、两道 tier 1 题、每道题一次尝试。`tc-flash` 跑在 tinycode 执行壳上，`oc-deepseek` 和 `oc-glm` 跑在 opencode 上。一个臂就是一行，而这一行同时带着它解出了什么和它花掉了什么。
 
-| 臂 | 执行壳 | 解出 | token 中位数 | 每解出任务的 token 数 |
-|---|---|---|---|---|
-| `oc-deepseek` | opencode | 两道题都解出 | {{num:cost_m5_oc_median}} | {{num:cost_m5_oc_tps}} |
-| `oc-glm` | opencode | 一道也没解出，两次尝试都是 `error` | 没花 | 无法定义 |
-| `tc-flash` | tinycode | 两道题都解出 | {{num:cost_m5_tc_median}} | {{num:cost_m5_tc_tps}} |
+| 臂 | 模型 | 执行壳 | 解出 | token 中位数 | 每解出任务的 token 数 |
+|---|---|---|---|---|---|
+| `oc-deepseek` | `opencode/deepseek-v4.1-flash-free` | opencode | 两道题都解出 | {{num:cost_m5_oc_median}} | {{num:cost_m5_oc_tps}} |
+| `oc-glm` | `opencode/glm-5.3-flash-free` | opencode | 一道也没解出，两次尝试都是 `error` | 没花 | 无法定义 |
+| `tc-flash` | `deepseek-flash` | tinycode | 两道题都解出 | {{num:cost_m5_tc_median}} | {{num:cost_m5_tc_tps}} |
 
 先按前面每一章那样去读解出列：三个臂里两个把每道题都解出了，一个一道也没解出，于是一个只看这一列的记分板会在前两名之间报一个平局。往右读到 token 列，这个平局就裂开了——中位数 {{num:cost_m5_tc_median}} 对 {{num:cost_m5_oc_median}}，比值 {{num:cost_ratio}}；再往下看每解出任务的 token 数，是 {{num:cost_m5_tc_tps}} 对 {{num:cost_m5_oc_tps}}。同样的题，每一道题上同样的判定，账单上差出一个数量级以上。
 
 第三行是留给要点 5 的。`oc-glm` 一道题也没解出，它的两次尝试都在花掉第一个 token 之前就停在 `error`，所以它每解出任务的 token 数是一个除以零，代码把它印成了零。这个零不是便宜，它是「根本没开始尝试」。
 
-有一条保留是随比值一起走的，不能省。两道题、每道一次尝试：一个臂在两次尝试上的中位数是两个数里较大的那个，所以每个臂那个头号 token 数字都是它两次尝试中的一次。因此 {{num:cost_ratio}} 是两个执行壳在两个任务上的两次尝试之比，不是 tinycode 与 opencode 本身的属性。它足以显示一张解出数表藏了多大的量级，不足以说明某个执行壳普遍更便宜：本章要说的是一列，不是厂商。
+有一条保留是随比值一起走的，不能省。两道题、每道一次尝试：一个臂在两次尝试上的中位数是两个数里较大的那个，所以每个臂那个头号 token 数字都是它两次尝试中的一次。因此 {{num:cost_ratio}} 是两个配置在两个任务上的两次尝试之比，不是 tinycode 与 opencode 本身的属性。它足以显示一张解出数表藏了多大的量级，不足以说明某个执行壳普遍更便宜：本章要说的是一列，不是厂商。
 
 **命名的失败模式——把解出列读成平局。** 症状：两行带着同样的解出数，正文写下「没有差别」，而花了 {{num:cost_ratio}} 那么多的那个臂被留下，因为表里没有任何一列问过这件事。修法是在写下任何判决之前把 token 列放到解出列旁边，并且把解出上的平局只当作解出上的平局。
 
@@ -69,14 +69,21 @@ m5 矩阵是本书最小的一个比较：三个配置、两个执行壳（harne
 
 m7 报告是这份语料里最干净的例子。`flash` 解出了 {{num:m7_flash_solved}}，每解出任务的 token 数是 {{num:cost_m7_flash_tps}}，token 中位数是 {{num:cost_m7_flash_median}}；`glm` 解出了 {{num:m7_glm_solved}}，每解出任务的 token 数是 {{num:cost_m7_glm_tps}}。
 
+**m7 前沿（共 16 道）**
+
 | 臂 | 解出的题 | 每解出任务的 token 数 | 读法 |
 |---|---|---|---|
 | `flash`，m7 | {{num:m7_flash_solved}} | {{num:cost_m7_flash_tps}} | 未被支配 |
 | `glm`，m7 | {{num:m7_glm_solved}} | {{num:cost_m7_glm_tps}} | 两个坐标上都被支配 |
+
+**m5 前沿（共 2 道）**
+
+| 臂 | 解出的题 | 每解出任务的 token 数 | 读法 |
+|---|---|---|---|
 | `oc-deepseek`，m5 | 两道 | {{num:cost_m5_oc_tps}} | 未被支配 |
 | `tc-flash`，m5 | 两道 | {{num:cost_m5_tc_tps}} | 在这一对上被支配 |
 
-`glm` 解出的题更少，每解出任务的 token 数却更高：两个坐标上都更差，前沿上没有它站的地方。m5 里同样的形状出现在两个在解出列上打平的臂之间：`tc-flash` 和 `oc-deepseek` 都把两道题解出了，而其中一个每解出任务的 token 数是另一个的 {{num:cost_ratio}}。只有一根轴的表格会把这两者排成相等；成对的表格会把其中一个排成严格更差。
+`glm` 解出 {{num:m7_glm_solved}} 道题，每解出任务的 token 数却更高：两个坐标上都更差，前沿上没有它站的地方。m5 里同样的形状出现在两个在解出列上打平的臂之间：`tc-flash` 和 `oc-deepseek` 都把两道题解出了，而其中一个每解出任务的 token 数是另一个的 {{num:cost_tps_ratio}}。只有一根轴的表格会把这两者排成相等；成对的表格会把其中一个排成严格更差。
 
 一个诚实的注解必须放在同一口气里。支配是对印出来的那一对数字的陈述，不是关于模型的陈述；第 1 章的配对检验（paired test）表明，这份十二道题的语料分不清两个解出数不同的臂，所以点估计之间的先后不是一个显著性结论。但反过来的错误才是这个要点存在的理由：两个解出数相同的臂，如果一个花得更多，它们就不相等；而单个数字的分数说不出这件事，因为它只有一根轴来说。
 
@@ -96,7 +103,7 @@ m7 报告是这份语料里最干净的例子。`flash` 解出了 {{num:m7_flash
 
 ### 要点 5 · 实验：读那条比值行和两条档位差距行
 
-一条命令从提交过的行里重新算出这一章里的每个数字。它读 m5 的合并报告和 m4 的报告，逐臂印出 token 中位数、每解出任务的 token 数、解出数，然后是档位块，然后是最贵与最便宜那两个中位数之间的比值。
+一条命令从提交过的行里重新算出这一章里的每个数字。它读 m5 的合并报告和 m4 的报告，逐臂印出 token 中位数、每解出任务的 token 数、解出数，然后是档位块，然后是最贵与最便宜那两个中位数之间的比值（中位数为零的臂不计在内）。
 
 ```bash
 python3 -m booklab.cost reports/m5-2026-11-22/merged.json reports/m4-2026-11-21/report.json
@@ -111,6 +118,7 @@ oc-glm: median 0 tokens · tokens/solved 0 · solved 0/2
 tc-flash: median 328274 tokens · tokens/solved 185863 · solved 2/2
   tier 1: tokens/solved 185863 (arm 185863, gap 0.0%)
 ratio tc-flash/oc-deepseek median tokens: 55.3x
+ratio tc-flash/oc-deepseek tokens/solved: 32.6x
 # reports/m4-2026-11-21/report.json
 flash: median 37889 tokens · tokens/solved 141174 · solved 10/12
   tier 2: tokens/solved 75652 (arm 141174, gap 86.6%)
@@ -119,9 +127,10 @@ local: median 50764 tokens · tokens/solved 122598 · solved 11/12
   tier 2: tokens/solved 153882 (arm 122598, gap 20.3%)
   tier 3: tokens/solved 151629 (arm 122598, gap 19.1%)
 ratio local/flash median tokens: 1.3x
+ratio flash/local tokens/solved: 1.2x
 ```
 
-那段输出里有三行就是这一章。比值行——`ratio tc-flash/oc-deepseek median tokens: {{num:cost_ratio}}`——是把要点 1 压成一行：两个臂解出了同样的两道题，在中位数上差这么远。那两条档位差距行是要点 2：在 `flash` 上，tier 2 印 {{num:cost_m4_flash_t2}}、tier 3 印 {{num:cost_m4_flash_t3}}，对着臂的 {{num:cost_m4_flash_tps}}，差距分别是 {{num:cost_gap_t2}} 和 {{num:cost_gap_t3}}，方向相反。`oc-glm` 那一行长得像捡了便宜：中位数为零、每解出任务的 token 数为零、一道也没解出。
+那段输出里有三行就是这一章。中位数比值行——`ratio tc-flash/oc-deepseek median tokens: {{num:cost_ratio}}`——是把要点 1 压成一行：两个臂解出了同样的两道题，在中位数上差这么远。那两条档位差距行是要点 2：在 `flash` 上，tier 2 印 {{num:cost_m4_flash_t2}}、tier 3 印 {{num:cost_m4_flash_t3}}，对着臂的 {{num:cost_m4_flash_tps}}，差距分别是 {{num:cost_gap_t2}} 和 {{num:cost_gap_t3}}，方向相反。`oc-glm` 那一行长得像捡了便宜：中位数为零、每解出任务的 token 数为零、一道也没解出。
 
 本章的实验（lab）是去核对这几句话、而不是把它们印出来的那个程序：`labs/17-cost-and-pareto/lab17_cost.py` 重新推导比值和两条档位差距，只要有一个复算值和报告不一致就以非零码退出。它的退出码就是判决。
 

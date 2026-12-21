@@ -1,4 +1,4 @@
-<!-- status: draft -->
+<!-- status: review -->
 <!-- evidence: D -->
 
 # Appendix C — Command Reference
@@ -39,9 +39,9 @@ options:
 | `heval compare` | Did this configuration regress (or improve) between two runs of it, under the rule fixed before the data? | two reports sharing a configuration name | yes | `compare.md` and `compare.json` in `--out`, or the markdown on stdout; exits non-zero on a regression |
 | `heval headroom` | How many tasks can separate anything for this arm, and which ones defeat it? | a `report.json` or `baseline.json`; the floor defaults to 3 (`--min`) | yes | `headroom.md` in `--out`, or stdout; exits non-zero when an arm is below the floor |
 | `heval paired` | Do these two arms differ on this corpus — and could the corpus have said so? | two single-arm reports | yes | `paired.md` and `paired.json` in `--out`, or stdout |
-| `heval repro` | Has this run's configuration drifted from a reference, and do its repetitions agree? | a `report.json`; `--reference` adds a second report to diff settings against | yes without `--reference`; with it, the reference's baseline | `repro.md` and `repro.json` in `--out`, or stdout; exits non-zero on drift |
+| `heval repro` | Has this run's configuration drifted from a reference, and do its repetitions agree? | a `report.json`; `--reference` adds a second report to diff settings against | yes — one report, or two with `--reference` | `repro.md` and `repro.json` in `--out`, or stdout; exits non-zero on drift or an unstable arm |
 
-The table falls into two halves, and the division is the point. The **offline half** — `compare`, `headroom`, `paired`, and `repro` with no `--reference` — reads committed report JSON and nothing else: no model, no key, no network. It runs on a laptop, and it is the half the book's chapters and labs quote. The **optional half** — `run`, `verify`, and `repro --reference` — needs more than the checkout: `run` needs a corpus and a live harness run with a model route and key, and `verify` and `repro --reference` need TinyCode's `eval/baseline.json` from a TinyCode clone.
+The table falls into two halves, and the division is the point. The **offline half** — `compare`, `headroom`, `paired`, and `repro` (with or without `--reference`: it only reads committed report JSON) — reads committed report JSON and nothing else: no model, no key, no network. It runs on a laptop, and it is the half the book's chapters and labs quote. The **optional half** — `run` and `verify` only — needs more than the checkout: `run` needs a corpus and a live harness with a model route and key, and `verify` needs `baseline.json` — the committed one is TinyCode's `eval/baseline.json`, so a TinyCode clone.
 
 One house rule follows from that split: the optional half is never a chapter's only lab. A chapter's lab under `labs/<slug>/` reads committed files, so `bash scripts/verify.sh` can run every lab on a machine with no credentials; a run the reader wants to repeat with their own key is an appendix exercise, not the chapter's proof. Chapter 2 makes that case and names the one prefix that fixes the most common failure: `env -u PYTHONPATH`.
 

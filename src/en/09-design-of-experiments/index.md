@@ -1,10 +1,10 @@
-<!-- status: draft -->
+<!-- status: review -->
 <!-- evidence: M/R -->
 <!-- lab: labs/09-design-of-experiments/lab9_confound.py -->
 
 # Chapter 9 — Design of Experiments: Controls, Pairing, Randomisation, Ablation
 
-> **Thesis**: A comparison is a design before it is a result — factors, controls and pairing are fixed before the first attempt runs, and any setting that reaches the agent without reaching the design is a confound; the re-measured m4 arms are indistinguishable (p = {{num:m4_paired_p}}, difference {{num:m4_paired_diff}}, interval {{num:m4_paired_interval}}) while the first pass read {{num:m4_s1_solved}} per arm at {{num:m4_s1_rate}} with an unexamined step budget in both arm files.
+> **Thesis**: A comparison is a design before it is a result — factors, controls and pairing are fixed before the first attempt runs, and any setting that reaches the agent without reaching the design is a confound; the re-measured m4 arms are indistinguishable (p = {{num:m4_paired_p}}, difference {{num:m4_paired_diff}}, interval {{num:m4_paired_interval}}) while the first pass read {{num:m4_s1_solved}} per arm at a solved rate of {{num:m4_s1_rate}} in {{num:m4_s1_minutes}} minutes with an unexamined step budget in both arm files.
 >
 > **Deliverable**: a design vocabulary — factors, levels, controls, pairing, randomisation, ablation — plus a settings diff and a paired test that show what a comparison can and cannot conclude.
 
@@ -45,7 +45,7 @@ Two design questions are decided before any run and cannot be recovered after. W
 
 ### Point 2 · One field, one confound
 
-The first pass of the m4 matrix ran over {{num:m4_s1_minutes}} minutes. Both arms came back at {{num:m4_s1_solved}}, at a pass rate of {{num:m4_s1_rate}}. Read as a result, it says the two models are indistinguishable; read as a design, the first question is what the arms shared. Both arm files carried `max_steps: 40`. The reference driver against which the corpus was defined sets no step budget at all. Setting one to 40 in the variant file was a different experiment in the same clothes: the task set now had a hard ceiling on how long an agent could work, and the flat table was a measurement of that ceiling as much as of the models.
+The first pass of the m4 matrix ran over {{num:m4_s1_minutes}} minutes. Both arms came back at {{num:m4_s1_solved}} — a solved rate of {{num:m4_s1_rate}}. Read as a result, it says the two models are indistinguishable; read as a design, the first question is what the arms shared. Both arm files carried `max_steps: 40`. The reference driver against which the corpus was defined sets no step budget at all. Setting one to 40 in the variant file was a different experiment in the same clothes: the task set now had a hard ceiling on how long an agent could work, and the flat table was a measurement of that ceiling as much as of the models.
 
 The ceiling shows up on the one task with headroom. Under the 40-step budget, `expr-eval` hit `step_limit` at {{num:m4_burn_steps}} steps and spent {{num:m4_override_tokens}} tokens trying. With the field removed from the arm file, the same model finished the same task in {{num:m4_clean_a}} and {{num:m4_clean_b}} steps. The re-measured report reads {{num:m4_s2_flash_solved}} for `flash`.
 
@@ -53,7 +53,7 @@ The ceiling shows up on the one task with headroom. Under the 40-step budget, `e
 | --- | --- | --- |
 | `max_steps` in both arm files | `40` | absent; the reference driver sets none |
 | Solved per arm | {{num:m4_s1_solved}} | `flash` {{num:m4_s2_flash_solved}} |
-| Pass rate | {{num:m4_s1_rate}} | recomputed from the new attempts |
+| Solved rate | {{num:m4_s1_rate}} | recomputed from the new attempts |
 | Minutes spent | {{num:m4_s1_minutes}} | — |
 | `expr-eval` stop class | `step_limit` at {{num:m4_burn_steps}} steps | `final` after {{num:m4_clean_a}} and {{num:m4_clean_b}} steps |
 | Tokens on `expr-eval` | {{num:m4_override_tokens}} | — |
@@ -93,7 +93,7 @@ Per **arm**: a task is stable when its step range is within 50% of its median, a
 No task was attempted more than once, so stability is unmeasurable.
 ```
 
-The first line is already the verdict: {{num:repro_drift_count}} settings differ from the reference — {{num:repro_fields}}. Two of those fields, `model` and `route`, are the experiment the reader is expecting to compare. The other two are not: `timeout_s` is {{num:repro_timeout_this}} in this run against {{num:repro_timeout_ref}} in the reference, and `reps` is smaller too. Four differing fields across two arms, and only two of them are about a model. The run may still be useful — a shorter timeout and fewer repetitions is a cheaper experiment — but it is a different experiment from the reference, and a difference in its result cannot be attributed to the model alone.
+The first line is already the verdict: {{num:repro_drift_count}} per-arm setting entries differ from the reference across four field names — {{num:repro_fields}}. Two of those fields, `model` and `route`, are the experiment the reader is expecting to compare. The other two are not: `timeout_s` is {{num:repro_timeout_this}} in this run against {{num:repro_timeout_ref}} in the reference, and `reps` is smaller too. Four differing fields across two arms, and only two of them are about a model. The run may still be useful — a shorter timeout and fewer repetitions is a cheaper experiment — but it is a different experiment from the reference, and a difference in its result cannot be attributed to the model alone.
 
 The command exited with status 1. That is the verdict, not a crash: the tool ran, compared the blocks and reported drift, and a non-zero exit is how it says so. The chapter's lab, `labs/09-design-of-experiments/lab9_confound.py`, runs the same check and asserts both the exit status and the fields printed. A pipeline that treats every non-zero exit as an error will retry exactly the run it should be reading.
 

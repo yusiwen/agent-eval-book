@@ -1,18 +1,18 @@
-<!-- status: draft -->
+<!-- status: review -->
 <!-- evidence: M -->
 <!-- lab: labs/16-three-rates/lab16_three_rates.py -->
 
 # Chapter 16 — Three Rates, Not One: pass@k, pass^k, Agreement
 
-> **Thesis**: One arm carries three rates — tasks solved, attempts passed, repetitions agreed — on two different denominators and three different definitions, and quoting one under another's name reports reliability as a success rate; on the two-arm report pass@2 reads {{num:rates_flash_pa2}} for both arms while pass^2 reads {{num:rates_flash_ph2}} for `flash` and {{num:rates_local_ph2}} for `local`, on the TinyCode baseline {{num:m2_build_rate}} of attempts passed beside {{num:m2_solved}} tasks solved, and only the pair of columns tells you which claim you hold.
+> **Thesis**: One arm carries three rates — tasks solved, attempts passed, repetitions agreed — on two different denominators and three different definitions, and quoting one under another's name reports reliability as a success rate; on the two-arm report the k-columns read {{num:rates_flash_pa2}} for both arms, {{num:rates_flash_ph2}} for `flash` and {{num:rates_local_ph2}} for `local`, on the TinyCode baseline {{num:m2_build_rate}} of attempts passed beside {{num:m2_solved}} tasks solved, and only the pair of columns tells you which claim you hold.
 >
 > **Deliverable**: the two formulas behind the pass@k and pass^k columns, the table that names every rate with its numerator and its denominator, and one command that prints all three rates plus the k-columns from a report's own rows.
 
 ## What this chapter is about
 
-Someone sends you a slide with one number on it: {{num:m2_build_rate}}. The sender is not lying, the figure recomputes from a committed file in the companion repository, and the slide is still not answerable as written — {{num:m2_build_rate}} of what, out of how many, and under which claim. The same arm also carries a second number, {{num:m2_solved}}, and it is a different claim: tasks solved in every repetition, out of eighteen.
+Someone sends you a slide with one number on it: {{num:m2_build_rate}}. The sender is not lying, the figure recomputes from a committed file in the companion repository, and the slide is still not answerable as written — {{num:m2_build_rate}} of what, out of how many, and under which claim. The same arm also carries a second number, {{num:m2_solved}}, and it is a different claim: tasks solved in every repetition.
 
-The first is a rate over attempts — how many of the runs the agent was given came back passing. The second is a count over tasks — how many of the things you asked for were solved every time you asked. They share a configuration, a corpus and a week; they do not share a numerator, a denominator or a failure mode. Drop the words in front of them and you do not get an average of the two. You get the first one wearing the second one's name, and what it then reports is reliability.
+The first is a rate over attempts — how many of the runs the agent was given came back passing. The second is a count over tasks — how many of the things you asked for were solved every time you asked. They share a configuration, a corpus and a week; they do not share a numerator, a denominator or a failure mode. Drop the words and you do not get an average; you get the first one wearing the second one's name, and what it then reports is reliability.
 
 So the companion's own plan puts the warning in one sentence: the summary row prints all three because collapsing them is how "{{num:m2_build_rate}} pass rate" and "{{num:m2_solved}} solved" get quoted as if they were the same claim. That sentence is this chapter's brief.
 
@@ -49,7 +49,7 @@ The two k-orders get introduced as one metric with a typo. They are two metrics 
 
 pass@k = 1 − C(n−c, k) / C(n, k), and pass^k = C(c, k) / C(n, k),
 
-with C(a, b) the binomial coefficient, zero when b exceeds a. Two behaviours follow from the formulas rather than from the names. At k = 1 both reduce to c/n, the task's pass fraction. And when a task's passes run out, the two estimators sit at opposite ends: take n = 2 with one pass, and pass@2 = 1 − C(1, 2)/C(2, 2) = 1, while pass^2 = C(1, 2)/C(2, 2) = 0. One task, the same two rows, 100% and 0%. No reading of that table makes them one claim.
+with C(a, b) the binomial coefficient, zero when b exceeds a. Two behaviours follow from the formulas. At k = 1 both reduce to c/n, the task's pass fraction. And when a task's passes run out, the two estimators sit at opposite ends: take n = 2 with one pass, and pass@2 = 1 − C(1, 2)/C(2, 2) = 1, while pass^2 = C(1, 2)/C(2, 2) = 0. One task, the same two rows, 100% and 0%. No reading of that table makes them one claim.
 
 On the committed report both arms read the same pass@2 and different pass^2:
 
@@ -60,7 +60,7 @@ On the committed report both arms read the same pass@2 and different pass^2:
 
 Every one of the twelve tasks passed at least once under both configurations, so the "at least one" column is saturated at the top of its scale. The "all of them" column is not saturated, and the distance between the two columns is the whole distance between can and does.
 
-One shortcut saves guessing at the remaining columns. With two repetitions, pass@1 and pass^1 are both c/n averaged over tasks — the pass rate printed on the summary line — and pass^2 is 1 exactly for the tasks that passed twice, which is the solved rate. So on a two-repetition report the four k-columns reduce to two known numbers and one new one, pass@2. The block in point 5 prints all four, and you can check those identities against it.
+With two repetitions, pass@1 and pass^1 are both c/n averaged over tasks — the pass rate printed on the summary line — and pass^2 is 1 exactly for the tasks that passed twice, which is the solved rate. So on a two-repetition report the four k-columns reduce to two known numbers and one new one, pass@2. The block in point 5 prints all four, and you can check those identities against it.
 
 Which column you report is a question about deployment, not about arithmetic. A reader who may retry — a batch job that reruns failures, a person who asks again — is buying pass@k. A pipeline that calls the agent every night for a year is buying pass^k, because the night both attempts fail is the night it stops. Reporting the first while the second is what gets paid for is the failure mode below.
 
@@ -77,7 +77,7 @@ The worked example here is not the two-arm report but the companion's TinyCode b
 
 Take the `build` row. {{num:m2_build_rate}} of attempts passed, {{num:m2_solved}} tasks were solved in every repetition, and pass^2 reads {{num:m2_build_hat}} — the two task-level figures agree to rounding, because on two repetitions pass^2 is the solved rate. The attempt-level figure sits above them both. What separates it is the tasks that passed once and failed once: the times a second draw on the same task did not repeat the first. That quantity appears in no table that prints only the pass@k column. The `limited` row loses more: {{num:m2_limited_rate}} of attempts passed while pass^2 reads {{num:m2_limited_hat}}.
 
-The missing column costs one line of arithmetic, computed from the same n and c. That is what makes the omission expensive: a table perfectly correct about attempts gets read as a table about tasks. And the byte-identical reproduction sharpens the point instead of softening it. It says the baseline's report and this tool disagree nowhere on pass@k. It says nothing about the column neither of them prints. A diff that comes back empty certifies agreement between two programs, not reliability of an arm.
+The missing column costs one line of arithmetic, computed from the same n and c. That is what makes the omission expensive: a table perfectly correct about attempts gets read as a table about tasks. And the byte-identical reproduction sharpens the point instead of softening it. It says the two programs agree on pass@k and nothing about the column neither prints. A diff that comes back empty certifies agreement between two programs, not reliability of an arm.
 
 **Named failure mode — a summary row with pass@k only.** Symptom: `pass@1` at {{num:m2_build_rate}} is on the slide, the pass^k column is absent from the tool's output, and the reader concludes the arm can be relied on to pass. Fix: print pass^k beside pass@k for every arm, and when a table is copied from a tool that prints only one, notice that its caption describes a ceiling.
 
@@ -112,7 +112,7 @@ Read each arm's first line before its second. The first is the three rates with 
 
 So the `flash` block reads in full: ten of twelve tasks solved twice, twenty-two of twenty-four attempts passed, ten of twelve tasks agreed; allow two attempts and every task is solved at least once, require both and ten of twelve are solved. The `local` block reads the same way with its own two task-level figures, {{num:rates_local_solved}} solved and {{num:rates_local_ph2}}.
 
-The printout also answers the question a reader is usually too polite to ask — which of these six rates is the report's score — with none, since all of them are printed. The companion's summary row carries solved, pass rate and agreement for the same reason this chapter keeps repeating: printing one of them is how the other two get quoted under its name.
+The printout also answers the question a reader is usually too polite to ask — which of these printed figures is the report's score — with none, since all of them are printed. The companion's summary row carries solved, pass rate and agreement for the same reason this chapter keeps repeating: printing one of them is how the other two get quoted under its name.
 
 The chapter's lab, `labs/16-three-rates/lab16_three_rates.py`, reruns the same recomputation, prints the three rates and the k-columns per arm, checks each against its expected value, and exits non-zero if a solved rate and a pass rate ever come out identical for an arm — which would mean the claims had collapsed inside the program and not only on the slide. The exit code is the only verdict.
 
@@ -135,6 +135,8 @@ The pass^k column is the witness. {{num:m2_build_rate}} of attempts passed; the 
 **Named failure mode — reporting {{num:m2_build_rate}} pass rate as a solved count.** Symptom: a slide quotes a percentage with no denominator and no claim name, and the sentence around it says "of tasks solved". Fix: print the claim's name and its denominator beside every rate — pass rate {{num:m2_build_rate}} over attempts, solved {{num:m2_solved}} over tasks — so that moving the number from one claim to the other needs the sentence and the denominator edited together.
 
 That generalises into a rule you can apply before the slide exists. Every rate this book prints comes out as a fraction with a unit word in front of it, and every k comes out with its direction attached: pass@k is a ceiling on what k tries can find, pass^k a floor on what one try will do, and the two are comparable only on the same rows. Print both and the reader sees the gap. Print one and the gap is where the quoting error lives.
+
+What this chapter does not prove: that these numbers describe another corpus or another repetition count. The {{num:rates_flash_solved}} and {{num:rates_flash_pass}} columns belong to the twelve-task, two-repetition m4 report, the {{num:m2_build_rate}} and {{num:m2_solved}} pair to the TinyCode baseline, and the four k-columns collapse to three known rates only because each task has two repetitions.
 
 ## Self-check
 

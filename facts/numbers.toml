@@ -1845,3 +1845,43 @@ kind = "companion"
 source = "references/evidence.md"
 sha256 = "fb8a79eb078d40143fb3b3a947da1a2d4d49d8be3b9a0db0011b7d8fc6d2541d"
 note = "evidence.md §6"
+[[number]]
+key = "m4_flash_median_steps"
+value = "6"
+kind = "companion"
+source = "reports/m4-2026-11-21/report.md"
+sha256 = "4855264c59f9537a1479a4a466dc0a2591bd3d36df7bf7c251f9e2b1ba1231fb"
+
+[[number]]
+key = "m4_local_median_steps"
+value = "7"
+kind = "companion"
+source = "reports/m4-2026-11-21/report.md"
+sha256 = "4855264c59f9537a1479a4a466dc0a2591bd3d36df7bf7c251f9e2b1ba1231fb"
+
+[[number]]
+key = "m4_flash_median_tokens"
+value = "37889"
+kind = "companion"
+source = "reports/m4-2026-11-21/report.md"
+sha256 = "4855264c59f9537a1479a4a466dc0a2591bd3d36df7bf7c251f9e2b1ba1231fb"
+
+[[number]]
+key = "m4_local_median_tokens"
+value = "50764"
+kind = "companion"
+source = "reports/m4-2026-11-21/report.md"
+sha256 = "4855264c59f9537a1479a4a466dc0a2591bd3d36df7bf7c251f9e2b1ba1231fb"
+
+[[number]]
+key = "outline_harness_87"
+value = "87%"
+kind = "companion"
+source = "OUTLINE.md"
+sha256 = "4704dab59bdf7e79bbf4e3fcbb09d9f250b97c4023afa47f2b0ecc6d78c58a3f"
+
+[[number]]
+key = "cost_tps_ratio"
+value = "32.6x"
+kind = "booklab"
+source = "booklab.cost"

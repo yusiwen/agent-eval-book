@@ -1,4 +1,4 @@
-<!-- status: draft -->
+<!-- status: review -->
 <!-- evidence: M/D -->
 <!-- lab: labs/10-testing-and-power/lab10_mcnemar.py -->
 
@@ -95,7 +95,7 @@ python3 -m booklab.mcnemar_table --b 1 --c 2
 b = 1, c = 2 -> p = 1.000
 ```
 
-A p of 1.000 is what the formula prints when the disagreements, if they lean at all, lean toward the arm the interval also favours, or when the split is as even as three tasks allow. It is not evidence that the arms are equal; it is a test with nothing to say, and the interval is where the magnitude went.
+A p of 1.000 is what the cap prints: the doubled tail runs past one, as it does for a three-task split of one to two, or for two each way — that is a test with nothing to say, not a verdict of equality, and the interval is where the magnitude went.
 
 The cross-vendor pair is more instructive because it is not the degenerate case. Its report, `reports/m7-2026-11-24/paired.md`, pairs `flash` against `glm` by task, reports {{num:m7_p}} on {{num:m7_discordant}} discordant task(s) — and then, unprompted, adds the sentence this chapter is about: exact McNemar needs {{num:m7_needed}} before an all-one-way split reaches p < 0.05. Its interval on the difference is {{num:m7_diff_interval}}.
 
@@ -110,7 +110,7 @@ Read the second row's interval carefully before reading its p. An interval whose
 
 Power is the probability that the test rejects the null when there is something to reject. Point 2 says where power comes from. The p-value depends on b and c — on how many tasks disagree and how lopsidedly — and on nothing else; not the corpus size, not the number of repetitions. A corpus in which both arms solve everything disagreement-free can only print a p of 1.000, whether it holds twelve tasks or twelve hundred. Size helps exclusively by making disagreements possible.
 
-That is why the threshold is a statement about the corpus rather than about the models. At twelve tasks, {{num:mcnemar_min_discordant}} disagreements all one way is half the corpus flipping to a single arm. The companion's own arithmetic puts a realistic gap between two competent models at about {{num:m4_twenty_tasks}} tasks, because competent models disagree on a small fraction of tasks and that fraction has to land six times before the test moves at all.
+That is why the threshold is a statement about the corpus rather than about the models. At twelve tasks, {{num:mcnemar_min_discordant}} disagreements all one way is half the corpus flipping to a single arm. The companion's own arithmetic puts a realistic gap between two competent models at about {{num:m4_twenty_tasks}} tasks, because competent models disagree on roughly a third of tasks and that fraction has to land six times before the test moves at all.
 
 | Corpus | Degenerate split needed for p < 0.05 | Share of the corpus that would have to flip |
 |---|---|---|
@@ -121,13 +121,13 @@ The threshold does not fall as the corpus grows; only its share does. Which is t
 
 Repetitions are where readers try to buy power cheaply, and they cannot. McNemar's unit is the task, so raising `reps` from two to four makes each task's verdict sharper — a task passing three times out of four reads differently from one passing once in two — and adds no discordant task that was not already there. Repetitions reduce the noise around a task's verdict; they do not create tasks that can disagree. That is why {{num:m4_twenty_tasks}} counts tasks and not attempts.
 
-The companion keeps this honest by printing the threshold itself: its paired module carries {{num:min_discordant_code}}, and the report restates it in words next to the verdict. The chapter's lab, `labs/10-testing-and-power/lab10_mcnemar.py`, holds the same values — the 3, 4, 5 and 6-of-twelve ladder and the split at b = 1, c = 2 — and exits non-zero if any step is off.
+The companion keeps this honest by printing the threshold itself: its paired module carries {{num:min_discordant_code}}, and the m7 report restates it next to the verdict. The chapter's lab, `labs/10-testing-and-power/lab10_mcnemar.py`, holds the same values — the 3, 4, 5 and 6-of-twelve ladder and the split at b = 1, c = 2 — and exits non-zero if any step is off.
 
 ### Point 5 · How to read "indistinguishable"
 
 The verdict is about the test, not about the arms. Read it as: on this corpus, with this many disagreements, the paired test could not tell these arms apart. Then ask immediately whether it could have, and answer with the discordant count against the threshold. Every flat table in this book is one of three things — the arms really are the same, the corpus is too small to see the difference, or the corpus is saturated so nothing can disagree — and chapter 27 separates the three in detail. The threshold is what separates the first from the second; the baseline arithmetic of chapter 1 separates the third.
 
-A flat verdict that does not print its threshold leaves the reader guessing which of the three they are holding, and the reader guesses "the models are equal". The m7 report shows the shape to copy, because it prints the answer itself: {{num:m7_discordant}} discordant, {{num:m7_needed}} needed, so the flat verdict is a statement about the corpus and not about a tie.
+A flat verdict that does not print its threshold leaves the reader guessing which of the three they are holding, and the reader guesses "the models are equal". The m7 report shows the shape to copy, because it prints the answer itself: {{num:m7_discordant}} discordant, {{num:m7_needed}} needed, so the flat verdict is a statement about the corpus and not about a tie. The m4 report beside it shows the shape to fix: `reports/m4-2026-11-21/paired.md` says *Indistinguishable* with a p of 1.000 and never prints the six that would have been needed.
 
 **Named failure mode — a flat verdict without its threshold.** Symptom: one sentence says "no significant difference" and the next says "so the two models are equivalent", with no discordant count anywhere in the paragraph. The fix is to print the threshold beside the verdict — {{num:min_discordant_code}} is the companion's own form of that line — and to print the interval as well. The width of the interval is the corpus stating how little it knows; an interval from the worst to the best plausible rate is not a defect in the tool.
 

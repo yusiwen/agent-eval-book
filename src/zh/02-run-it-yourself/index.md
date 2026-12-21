@@ -1,16 +1,16 @@
-<!-- status: draft -->
+<!-- status: review -->
 <!-- evidence: D -->
 <!-- lab: labs/02-run-it-yourself/lab2_run_it_yourself.py -->
 
 # 第 2 章　先把它跑起来：零花费的第一次测量
 
-> **论点**：本书引用的每个数字都能在一条不需要模型、不需要密钥、不需要网络的命令里重新算出来——伴随仓库的 {{num:companion_tests}}，以及两条读已提交 JSON 的 `heval` 命令。
+> **论点**：本书从伴随仓库报告里引用的每个测量数字，都能在一条不需要模型、不需要密钥、不需要网络的命令里重新算出来——伴随仓库的 {{num:companion_tests}}、两条读已提交 JSON 的 `heval` 命令，以及本书自己的 `booklab` 复算。
 >
 > **本章交付**：把钉住的检出放到书旁边，三条命令与它们各自印出的行，以及一条规矩——没重新跑过的数字只是引文。
 
 ## 这一章讲什么
 
-第 1 章引用了一份报告、一个配对裁决和一个余量数。引用是便宜的；这一章要让你三样都能自己查，在一台笔记本上，不花一分钱。
+第 1 章引用了一份报告和一个配对裁决。引用是便宜的；这一章要让你两样都能自己查，在一台笔记本上，不花一分钱。
 
 整套东西只有两个仓库和一个程序。本书是一个仓库；它讲的测量住在第二个仓库 `agent-harness-eval` 里，那个仓库用 MIT 许可，除 Python 标准库之外没有任何依赖，并且把它跑过的每份报告都放在 `reports/` 下。一次测量就是一份逐次尝试一行的 JSON 文件；一个统计量就是作用在这些行上的一个小函数；而测试这些函数的套件离线就跑得完，比读一页书还快。
 
@@ -36,7 +36,7 @@ git -C ../agent-harness-eval checkout 87c4dc8
 
 | 伴随仓库里的路径 | 住着什么 |
 |---|---|
-| `heval/` | 契约（`spec.py`、`project.py`）、统计（`stats.py`、`paired.py`、`headroom.py`、`repro.py`）、语料加载器、两个 harness 的适配器、判分器、CLI |
+| `heval/` | 契约（`spec.py`）、投影（`project.py`）、统计（`stats.py`、`paired.py`、`headroom.py`、`repro.py`）、语料加载器、两个 harness 的适配器、判分器、CLI |
 | `reports/` | 这个项目跑过的每一次测量，每次运行一个目录，JSON 加上它渲染出的 markdown |
 | `tests/` | 离线套件——夹具与录下来的轨迹，没有模型，没有网络 |
 | `spec/` | 整本书赖以站住的三个契约：一道任务、一次尝试、一份报告 |
@@ -68,7 +68,7 @@ OK
 
 拿投影测试当例子，看看一份夹具买到了什么。伴随仓库里放着一次真实运行录下来的轨迹，以及它应该变成的那条中立记录。测试把轨迹喂进投影函数，逐字段比对。一个适配器改动如果悄悄丢掉一个字段、改掉一个结束分类的名字，或者往一条本没有该字段的记录里填了默认值，这个比对就会断——在改动遇到任何服务商之前。
 
-它一条也不需要模型或网络——这也是为什么同一套测试在 CI 上对每次 push 跑三个 Python 版本。一个需要服务商的测试不是在测这个工具，它测的是服务商在不在线，失败的原因和代码一点关系都没有。
+它一条也不需要模型或网络——这也是为什么同一套测试在 CI 上对每次推送到 `main` 和每个 pull request 跑三个 Python 版本。一个需要服务商的测试不是在测这个工具，它测的是服务商在不在线，失败的原因和代码一点关系都没有。
 
 **命名的失败模式——不带密钥就跑不起来的套件。** 症状：新来的人听到的第一句话是先 export 一个 API key 再跑测试，而且不这么做就有一半被跳过。修法是让离线的那一半成为真正的那一半：每个适配器一份录下来的夹具，实跑只作为可选的集成检查。
 
@@ -99,7 +99,7 @@ python3 -m heval paired reports/m7-2026-11-24/arm-flash.json reports/m7-2026-11-
 | McNemar (exact) | p = 0.250 | 3 task(s) `flash` solved alone, 0 `glm` |
 ```
 
-把那段裁决读仔细，它同时做了两件事。它说这两个臂分辨不出来，也说了这份语料本来就小到分辨不出来：{{num:m7_discordant}}，{{num:m7_needed}}，而一个区间一直伸到 {{num:m7_diff_interval}} 的差距上 p 只能是 {{num:m7_p}}。让这个裁决一点都不意外的每臂解出数是 `flash` {{num:m7_flash_solved}}、`glm` {{num:m7_glm_solved}}，两个数都印在同一份运行的渲染报告里。
+把那段裁决读仔细，它同时做了两件事。它说这两个臂分辨不出来，也说了这份语料本来就小到分辨不出来：{{num:m7_discordant}} 道题有分歧，需要 {{num:m7_needed}} 道，检验给的是 {{num:m7_p}}，差值区间一直伸到 {{num:m7_diff_interval}}。让这个裁决一点都不意外的每臂解出数是 `flash` {{num:m7_flash_solved}}、`glm` {{num:m7_glm_solved}}，两个数都印在同一份运行的渲染报告里。
 
 配对检验其实一次算了两样东西，在相信那个裁决之前值得把两样都点出来。精确 McNemar 只看两个臂有分歧的那些题，问这么多分歧全朝同一个方向出现，是不是偶然；自助法重采样任务，在通过率之差上给出一个区间——重采样的单位是任务不是尝试，因为同一道题的重复是相关的。一项检验可以说「分歧有倾向」，另一项可以说「区间仍然贴着零」，工具把两项都印出来，好让它们之间的不一致被看见，而不是被平均掉。
 
@@ -130,7 +130,7 @@ Headroom: tasks the arm did not solve in every repetition. The floor shown is **
   **1 were answered wrongly** (`bowling`): the run reached `final`, so the agent believed it was done. That is the only failure class that is evidence about capability rather than about a limit.
 ```
 
-看数字之前先注意两件事。第一，这条命令的退出码是 1 不是 0：有臂低于三条题的门槛，它拒绝把这个运行叫作「就绪」。那是一个关于「就绪」的拒绝，不是崩溃——而从不看退出码的读者会漏掉工具其实是有意见的。第二，余量是单向的：`flash` 报 {{num:m7_headroom_flash}}，`glm` 报 {{num:m7_headroom_glm}}。一个饱和的臂什么也不说明语料还能不能分辨，它只说明这个臂把它全解了。打败 `glm` 的三道题是 {{num:m7_headroom_tasks}}——一道答错，两道跑干了。
+看数字之前先注意两件事。第一，这条命令的退出码是 1 不是 0：有臂低于三条题的门槛，它拒绝把这个运行叫作「就绪」。那是一个关于「就绪」的拒绝，不是崩溃——而从不看退出码的读者会漏掉工具其实是有意见的。症状是只读表格的脚本：它看到 `glm` 是 3/16，就把这次运行记成「就绪」，而工具已经拒绝了。第二，余量是单向的：`flash` 报 {{num:m7_headroom_flash}}，`glm` 报 {{num:m7_headroom_glm}}。一个饱和的臂什么也不说明语料还能不能分辨，它只说明这个臂把它全解了。打败 `glm` 的三道题是 {{num:m7_headroom_tasks}}——一道答错，两道跑干了。
 
 留意余量回答的是谁的问题。它是语料主人为了问「有没有哪道题能打败默认 agent」而引入的——一个关于语料的好问题，和「这份语料能不能把两个臂分开」不是同一个问题。本书有意把两者分开：一份参考臂已经饱和的语料（那个臂的余量是零），对一个更弱的臂仍然可能有分辨力，因为更弱那个臂的失败根本没有被数进参考臂的那个数里。
 
@@ -148,6 +148,7 @@ python3 -m booklab.headroom reports/m7-2026-11-24/merged.json
 arm flash: headroom 0 of 16 (too saturated)
 arm glm: headroom 3 of 16 (enough)
   glm headroom tasks: `bowling` (final), `connect` (timeout), `palindrome-products` (timeout)
+summary: flash 0/16 · glm 3/16
 ```
 
 同样的计数、同样的题，还多了一道对合并报告配置块的核对：如果行和配置块对不上，命令会印一行 `MISMATCH` 并以非零码退出。第 1 章的 `booklab.recount` 对另一份报告做的是同一件事。
@@ -160,13 +161,12 @@ arm glm: headroom 3 of 16 (enough)
 
 ### 要点 6 · 哪些东西离不开伴随仓库之外
 
-`heval` 里有三样东西单靠已提交的 JSON 跑不起来，知道具体是哪三样值得，这样「离线」才是一个你能查证的断言而不是一种气氛：
+`heval` 里有两样东西单靠已提交的 JSON 跑不起来，知道具体是哪两样值得，这样「离线」才是一个你能查证的断言而不是一种气氛：
 
 | 命令 | 额外需要什么 | 本书什么时候用到 |
 |---|---|---|
 | `heval run` | 一个语料目录，以及真实臂所需的模型路由与密钥 | 可选；附录 C |
 | `heval verify` 与 `heval repro --reference` | TinyCode `eval/` 里的参考基线 | 可选；附录 C |
-| `heval compare` | 两份共享同一配置名的报告 | 后面讲回归的那一章 |
 
 其余全部——`paired`、`headroom`、`render --out`、`project`、同一臂两份报告的 `compare`，以及整套离线测试——读的都是检出里已经有的文件。如果你的 shell 从别的解释器里导出了 `PYTHONPATH`，在命令前面加 `env -u PYTHONPATH`；这是一个健康的检出看起来坏掉的最常见原因。
 

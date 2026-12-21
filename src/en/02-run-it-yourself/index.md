@@ -1,16 +1,16 @@
-<!-- status: draft -->
+<!-- status: review -->
 <!-- evidence: D -->
 <!-- lab: labs/02-run-it-yourself/lab2_run_it_yourself.py -->
 
 # Chapter 2 — Run It Yourself, Offline
 
-> **Thesis**: Every number this book quotes is recomputable by a command that needs no model, no key and no network — {{num:companion_tests}} in the companion suite and two `heval` commands that read committed JSON.
+> **Thesis**: Every measured number this book quotes from the companion's reports is recomputable by a command that needs no model, no key and no network — {{num:companion_tests}} in the companion suite, two `heval` commands that read committed JSON, and the book's own `booklab` recomputations.
 >
 > **Deliverable**: the pinned checkout placed beside the book, the three commands and the lines each prints, and one rule — a number you have not re-run is a quotation.
 
 ## What this chapter is about
 
-Chapter 1 quoted a report, a paired verdict and a headroom count. Quoting is cheap; this chapter makes you able to check all three yourself, on a laptop, without spending a cent.
+Chapter 1 quoted a report and a paired verdict. Quoting is cheap; this chapter makes you able to check both yourself, on a laptop, without spending a cent.
 
 The whole apparatus is two repositories and one program. This book is a repository; the measurements it talks about live in a second repository, `agent-harness-eval`, which is MIT-licensed, depends on nothing outside the Python standard library, and ships every report it ever produced under `reports/`. A measurement is a JSON file with one row per attempt; a statistic is a small function over those rows; and the suite that tests those functions runs offline in less time than it takes to read a page.
 
@@ -36,7 +36,7 @@ If you cloned it elsewhere, tell `booklab` where it is: `export AGENT_HARNESS_EV
 
 | Path in the companion | What lives there |
 |---|---|
-| `heval/` | the contracts (`spec.py`, `project.py`), the statistics (`stats.py`, `paired.py`, `headroom.py`, `repro.py`), corpus loaders, adapters for two harnesses, graders, the CLI |
+| `heval/` | the contracts (`spec.py`), the projection (`project.py`), the statistics (`stats.py`, `paired.py`, `headroom.py`, `repro.py`), corpus loaders, adapters for two harnesses, graders, the CLI |
 | `reports/` | every measurement the project ever ran, one directory per run, JSON plus its rendered markdown |
 | `tests/` | the offline suite — fixtures and recorded trajectories, no model, no network |
 | `spec/` | the three contracts the whole book stands on: a task, an attempt, a report |
@@ -68,7 +68,7 @@ The seconds vary between runs — do not compare your clock to this one — but 
 
 Take the projection test as an example of what a fixture buys. The companion ships a recorded trajectory from one real run, together with the neutral record it is supposed to become. The test feeds the trajectory through the projection and compares field by field. An adapter change that silently drops a field, renames a stop class or fills a default into a record that did not carry one breaks that comparison — before the change ever meets a provider.
 
-None of it needs a model or a network — that is why the same suite runs in CI on three Python versions for every push. A test that needs a provider is not a test of the tool; it is a test of the provider's availability, and it fails for reasons that have nothing to do with the code.
+None of it needs a model or a network — that is why the same suite runs in CI on three Python versions for every push to `main` and every pull request. A test that needs a provider is not a test of the tool; it is a test of the provider's availability, and it fails for reasons that have nothing to do with the code.
 
 **Named failure mode — a suite that only runs with a key.** Symptom: the first thing a new contributor is told is to export an API key before running tests, and half the suite is skipped when they do. The fix is to make the offline half the real half: a recorded fixture for every adapter, and a live run only as an optional integration check.
 
@@ -99,7 +99,7 @@ python3 -m heval paired reports/m7-2026-11-24/arm-flash.json reports/m7-2026-11-
 | McNemar (exact) | p = 0.250 | 3 task(s) `flash` solved alone, 0 `glm` |
 ```
 
-Read the verdict paragraph carefully, because it does two things at once. It says the two arms cannot be told apart, and it says the corpus was too small to have told them apart: {{num:m7_discordant}}, {{num:m7_needed}}, and {{num:m7_p}} on a difference whose interval reaches {{num:m7_diff_interval}}. The per-arm solved counts that make this verdict unsurprising are {{num:m7_flash_solved}} for `flash` and {{num:m7_glm_solved}} for `glm`, and both are printed in the companion's rendered report for the same run.
+Read the verdict paragraph carefully, because it does two things at once. It says the two arms cannot be told apart, and it says the corpus was too small to have told them apart: {{num:m7_discordant}} task(s) disagreed where {{num:m7_needed}} were needed, giving {{num:m7_p}} on a difference whose interval reaches {{num:m7_diff_interval}}. The per-arm solved counts that make this verdict unsurprising are {{num:m7_flash_solved}} for `flash` and {{num:m7_glm_solved}} for `glm`, and both are printed in the companion's rendered report for the same run.
 
 What the paired test actually computes is two things at once, and it is worth naming them before trusting the verdict. McNemar's exact test looks only at the tasks where the two arms disagree, and asks whether that many disagreements in one direction is plausible by chance; the bootstrap puts an interval on the pass-rate difference by resampling tasks, not attempts, because repetitions of one task are correlated. One test can say "the disagreements lean" while the other says "the interval still includes zero", and the tool prints both so that a disagreement between them is visible instead of averaged away.
 
@@ -130,7 +130,7 @@ Headroom: tasks the arm did not solve in every repetition. The floor shown is **
   **1 were answered wrongly** (`bowling`): the run reached `final`, so the agent believed it was done. That is the only failure class that is evidence about capability rather than about a limit.
 ```
 
-Two things to notice before the numbers. First, the command exited with status 1, not 0: an arm below the floor of three made it refuse to call the run ready. That is a refusal about readiness, not a crash — and a reader who never looks at exit codes would miss that the tool had an opinion. Second, headroom is one-directional: `flash` reports {{num:m7_headroom_flash}} and `glm` reports {{num:m7_headroom_glm}}. A saturated arm says nothing about whether the corpus can discriminate; it says this arm solved everything on it. The three tasks that defeat `glm` are {{num:m7_headroom_tasks}} — one wrong answer, two runs that ran out.
+Two things to notice before the numbers. First, the command exited with status 1, not 0: an arm below the floor of three made it refuse to call the run ready. That is a refusal about readiness, not a crash — and a reader who never looks at exit codes would miss that the tool had an opinion. The symptom is a script that reads only the table: it sees `glm` at 3 of 16 and records the run as ready while the tool refused. Second, headroom is one-directional: `flash` reports {{num:m7_headroom_flash}} and `glm` reports {{num:m7_headroom_glm}}. A saturated arm says nothing about whether the corpus can discriminate; it says this arm solved everything on it. The three tasks that defeat `glm` are {{num:m7_headroom_tasks}} — one wrong answer, two runs that ran out.
 
 Notice whose question headroom answers. It was introduced by the corpus's owner to ask whether any task can defeat the default agent at all — a good question about a corpus, and a different one from whether the corpus can separate two arms. The book keeps the two apart on purpose: a corpus on which the reference arm is saturated (headroom zero for that arm) can still have discriminating power against a weaker arm, because the weaker arm's failures are not counted anywhere in the reference arm's number.
 
@@ -148,6 +148,7 @@ python3 -m booklab.headroom reports/m7-2026-11-24/merged.json
 arm flash: headroom 0 of 16 (too saturated)
 arm glm: headroom 3 of 16 (enough)
   glm headroom tasks: `bowling` (final), `connect` (timeout), `palindrome-products` (timeout)
+summary: flash 0/16 · glm 3/16
 ```
 
 Same counts, same tasks, and a check against the merged report's configuration block: if the rows and the block disagreed, the command would print a `MISMATCH` line and exit non-zero. Chapter 1's `booklab.recount` does the same for the other report.
@@ -160,13 +161,12 @@ This is the independence that makes the pair worth having. A tool and a book tha
 
 ### Point 6 · What needs more than the companion
 
-Three things in `heval` cannot run on committed JSON alone, and it is worth knowing exactly which, so that "offline" is a claim you can check rather than a mood:
+Two things in `heval` cannot run on committed JSON alone, and it is worth knowing exactly which, so that "offline" is a claim you can check rather than a mood:
 
 | Command | What it additionally needs | When the book uses it |
 |---|---|---|
 | `heval run` | a corpus directory and, for a real arm, a model route and key | optional; Appendix C |
 | `heval verify` and `heval repro --reference` | the reference baseline in TinyCode's `eval/` | optional; Appendix C |
-| `heval compare` | two reports that share a configuration name | the chapter on regression, later |
 
 Everything else — `paired`, `headroom`, `render --out`, `project`, `compare` on two reports of the same arm, and the whole offline suite — reads files that are already in the checkout. If your shell exports a `PYTHONPATH` from another interpreter, prefix the commands with `env -u PYTHONPATH`; it is the single most common reason a healthy checkout looks broken.
 

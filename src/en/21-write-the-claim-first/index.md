@@ -1,10 +1,10 @@
-<!-- status: draft -->
+<!-- status: review -->
 <!-- evidence: M -->
 <!-- lab: labs/21-write-the-claim-first/NO_CODE.md -->
 
 # Chapter 21 — Write the Claim Before the Run
 
-> **Thesis**: "The matrix runs" is an engineering check, not a falsifiable claim, and it was the only acceptance criterion the companion's first M4 pass carried: that pass spent {{num:m4_s1_minutes}} minutes on a flat axis whose flatness a committed baseline had already made computable, bought a failure cause instead of a conclusion, and lacked the one page that would have named the flat-result sentence in advance — `{{num:plan_claim_flat}}`, never `{{num:plan_claim_never}}`.
+> **Thesis**: "The matrix runs" is an engineering check, not a falsifiable claim, and every acceptance bullet the companion's first M4 pass carried was an engineering check — the dry run printed its arms, and the live two-arm matrix ran — and it spent {{num:m4_s1_minutes}} minutes on a flat axis whose flatness a committed baseline had already made computable, bought a failure cause instead of a conclusion, and lacked the one page that would have named the flat-result sentence in advance — `{{num:plan_claim_flat}}`, never `{{num:plan_claim_never}}`.
 >
 > **Deliverable**: a one-page pre-registration for one arm pair, with the stop rule and the flat-result sentence filled in before the run.
 
@@ -41,7 +41,7 @@ The asymmetry has a practical consequence. An engineering check is cheap to sati
 
 ### Point 2 · The M4 lesson: the answer was on the desk
 
-The companion's account of M4 is in `PLAN.md`, under "What M4 taught, and what it changed". The first pass was a matrix: two arms, `flash` and `local`, twelve tasks, two repetitions each. Its acceptance criterion was settled before the run and it was the engineering one — the matrix ran. The pass took {{num:m4_s1_minutes}} minutes.
+The companion's account of M4 is in `PLAN.md`, under "What M4 taught, and what it changed". The first pass was a matrix: two arms, `flash` and `local`, twelve tasks, two repetitions each. Its acceptance criterion was settled before the run and it was the engineering one — the matrix ran. The pass took {{num:m4_s1_minutes}} minutes. It also carried a silent `max_steps` override, discovered later, which voided its numbers and cost the headroom task its `step_limit` stop — chapter 1 tells that half.
 
 While it ran, the answer was already on disk. The corpus's committed baseline recorded the reference configuration solving all but one of its tasks, in every repetition; chapter 1 shows how to use that table without quoting an absolute rate from it. Two competent arms that solve the same tasks every time can disagree only on the one task with headroom, and one disagreeing task at two repetitions cannot produce a significant split. Thirty seconds with the baseline and the floor from Point 4 would have said so — a fact about the corpus, computable before anyone spent a minute.
 
@@ -87,7 +87,7 @@ Put the page where the report will go — `prereg.md` beside the report director
 
 A non-significant paired test supports exactly one reading, and it is about your design: this many tasks, at this budget, with this grader, could not separate these arms. It does not support "the models are equivalent". Those are two sentences with different subjects — one about the measurement, one about the world — and only the first is readable from a p-value that failed to be small.
 
-How far the first sentence reaches is arithmetic. On twelve tasks an all-one-way split has to reach {{num:mcnemar_min_discordant}} discordant tasks before exact McNemar drops below 0.05; at six the two-sided value is {{num:mcnemar_p6}}. The re-measured M4 report sits well under that floor: {{num:m4_s2_flash_solved}} against {{num:m4_s2_local_solved}}, paired p = {{num:m4_paired_p}}. The m7 pairing crosses vendors on a larger corpus and shows the same shape from the other side — {{num:m7_p}}, with the requirement printed beside the verdict, because exact McNemar needs {{num:m7_needed}} discordant tasks before a one-way split reaches the threshold. A tool that prints the requirement next to the verdict is telling you which sentence the verdict licenses.
+How far the first sentence reaches is arithmetic. On twelve tasks an all-one-way split has to reach {{num:mcnemar_min_discordant}} discordant tasks before exact McNemar drops below 0.05; at six the two-sided value is {{num:mcnemar_p6}}. The re-measured M4 report sits well under that floor — three discordant tasks against a floor of {{num:mcnemar_min_discordant}}: {{num:m4_s2_flash_solved}} against {{num:m4_s2_local_solved}}, paired p = {{num:m4_paired_p}}. The m7 pairing crosses vendors on a larger corpus and shows the same shape from the other side — {{num:m7_p}}, with the requirement printed beside the verdict, because exact McNemar needs {{num:m7_needed}} discordant tasks before a one-way split reaches the threshold. A tool that prints the requirement next to the verdict is telling you which sentence the verdict licenses.
 
 | Sentence | Its subject | What would make it false | Readable from a non-significant test |
 |---|---|---|---|
@@ -110,11 +110,13 @@ The field easiest to skip and costliest to leave empty is "what would refute". I
 
 ### Point 6 · Counter-example: a flat chart becomes a claim about the world
 
-The counter-example is the one this chapter is named for and the one the companion lived through: an acceptance criterion that says "the matrix runs", a chart that comes back flat, and an entry that says the models are equivalent. Nothing in the chain is a lie: the runs happened, the rows parsed, the test was computed and the interval printed. The false step is the sentence attached to the chart, and it survives review because the chart is honest all the way down. The subject of a flat chart is the measurement; the sentence quietly changes the subject to the models.
+The counter-example is the one this chapter is named for. Its first two links are on record: an acceptance criterion that says "the matrix runs", and a chart that comes back flat. The plan names the third link itself, as the thing its own omission would produce — omitting the registered claim is how a flat chart turns into a claim about the world — and that is the sentence the chain below is written to prevent. Nothing in such a chain is a lie: the runs happened, the rows parsed, the test was computed and the interval printed. The false step is the sentence attached to the chart, and it survives review because the chart is honest all the way down. The subject of a flat chart is the measurement; the sentence quietly changes the subject to the models.
 
 **Named failure mode — a flat chart becomes a claim about the world.** Symptom: the acceptance criterion says "the matrix runs", and when the chart comes back flat the entry says the models are equivalent while the corpus, the grader and the budget are never named again. The fix is to write the stop condition and the flat-result sentence before the run, so that a flat chart selects a sentence about the corpus instead of inventing one about the models.
 
 What a flat chart does license is narrow enough to say in one sentence: on these tasks, with this grader, at this budget, this test could not separate these arms. Chapter 27 separates the three ways a table can be flat — a corpus that cannot see, models that genuinely agree on the axes measured, and a run that was never an experiment — because the sentence is the same in all three and the next action is not. Writing the sentence first does not tell you which one you have; it makes sure you find out before you file the claim.
+
+What this chapter does not prove: that a pre-registration makes a result right. It rules out one failure — the verdict chosen after the table — and it does not raise the corpus's resolving power, which stays chapter 23's arithmetic ({{num:mcnemar_min_discordant}} discordant tasks at n = 12).
 
 ## Self-check
 

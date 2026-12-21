@@ -1,4 +1,4 @@
-<!-- status: draft -->
+<!-- status: review -->
 <!-- evidence: M -->
 
 # Appendix E — What This Book Does Not Measure
@@ -29,7 +29,7 @@ A claim that nothing could refute is not a claim. The thesis — `score = f(Mode
 | A corpus of at least twenty tasks with headroom on which the paired test's resolution does not improve as tasks are added. | The corpus arithmetic: resolution comes from discordant tasks, and about {{num:m4_twenty_tasks}} tasks are needed to expect enough of them (ch 23). | Not tested: no corpus here reaches twenty tasks (row a). |
 | A deterministic grader where adding a judge changes the decisions. | Grade by tests first, judges last (ch 19). | Not observed: every report here is graded by a command grader, and no task was scored both ways. |
 | A flat result that the baseline could not have predicted before the run. | That a flat result on a saturated corpus is computable in advance (ch 1). | Not observed. m4's flat result was predictable: the baseline had solved {{num:m4_baseline_solved}} of {{num:m4_baseline_total}} in every repetition (ch 1). |
-| More similar tasks raising model-ranking reliability without bound while scaffold coverage binds; or pooling heterogeneous benchmarks failing to raise it. | The task-axis arithmetic: with scaffold coverage binding, more tasks of the same kind can raise model-ranking reliability by at most {{num:ev_more_tasks_cap}}, while pooling heterogeneous benchmarks lifts it to {{num:ev_pooling_high}} (ch 7, 24). | Quoted from the 22-benchmark study; not reproduced on a corpus here. |
+| More similar tasks raising model-ranking reliability without bound while scaffold coverage binds; or pooling heterogeneous benchmarks failing to raise it. | The task-axis arithmetic: with scaffold coverage binding, more tasks of the same kind can raise model-ranking reliability by at most {{num:ev_more_tasks_cap}}, while pooling heterogeneous benchmarks lifts it to {{num:ev_pooling_high}} (ch 7). | Quoted from the 22-benchmark study; not reproduced on a corpus here. |
 
 Each falsifier has the same shape: an observation someone could make on a table they can print. The first row is the thesis's own test, and it also names the book's deepest limitation — the reversal in chapter 12 is a literature result, and the book's own corpora cannot produce a second one, because they carry one harness each. The second and fifth rows are the same limitation seen from the two sides of the noise: adding tasks helps when the tasks are the noisy axis, and the book cannot show the other axis because it never had a second scaffold.
 

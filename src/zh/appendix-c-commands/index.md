@@ -1,4 +1,4 @@
-<!-- status: draft -->
+<!-- status: review -->
 <!-- evidence: D -->
 
 # 附录 C — 命令参考
@@ -39,15 +39,15 @@ options:
 | `heval compare` | 在数据之前就定好的规则下，这个配置在两次运行之间退化（或变好）了吗？ | 两份共享同一个配置名（configuration name）的报告 | 是 | `--out` 里的 `compare.md` 与 `compare.json`，或标准输出上的 markdown；出现退化就以非零码退出 |
 | `heval headroom` | 对这个臂来说，多少道题能分出任何东西，又是哪些题击败了它？ | 一份 `report.json` 或 `baseline.json`；门槛默认是 3（`--min`） | 是 | `--out` 里的 `headroom.md`，或标准输出；某个臂低于门槛时以非零码退出 |
 | `heval paired` | 这两个臂在这份语料上有没有差别——以及这份语料本来能不能说出差别？ | 两份单臂报告 | 是 | `--out` 里的 `paired.md` 与 `paired.json`，或标准输出 |
-| `heval repro` | 这次运行的配置相对一份参考漂移了吗，它的重复之间一致吗？ | 一份 `report.json`；`--reference` 再加一份用来对比设置的报告 | 不带 `--reference` 时是；带它时要用参考基线 | `--out` 里的 `repro.md` 与 `repro.json`，或标准输出；有漂移时以非零码退出 |
+| `heval repro` | 这次运行的配置相对一份参考漂移了吗，它的重复之间一致吗？ | 一份 `report.json`；`--reference` 再加一份用来对比设置的报告 | 是——一份报告，带 `--reference` 时两份 | `--out` 里的 `repro.md` 与 `repro.json`，或标准输出；有漂移或某个臂重复不稳定时以非零码退出 |
 
-这张表自然分成两半，而分界正是要点。**离线那一半（offline half）**——`compare`、`headroom`、`paired`，以及不带 `--reference` 的 `repro`——只读已提交的报告 JSON，别的什么都不读：不需要模型，不需要密钥，不需要网络。它在一台笔记本上就能跑，本书各章与实验脚本引用的就是这一半。**可选那一半（optional half）**——`run`、`verify`，以及 `repro --reference`——要的不止是检出目录：`run` 要一份语料和一次真跑，带模型路由与密钥；`verify` 与 `repro --reference` 要 TinyCode 克隆（clone）里那份 `eval/baseline.json`。
+这张表自然分成两半，而分界正是要点。**离线那一半（offline half）**——`compare`、`headroom`、`paired` 以及 `repro`（带不带 `--reference` 都一样，它只读已提交的报告 JSON）——只读已提交的报告 JSON，别的什么都不读：不需要模型，不需要密钥，不需要网络。它在一台笔记本上就能跑，本书各章与实验脚本引用的就是这一半。**可选那一半（optional half）**——只有 `run` 和 `verify`——要的不止是检出目录：`run` 要一份语料和一次带模型路由与密钥的 harness 真跑；`verify` 要 `baseline.json`——已提交的那份是 TinyCode 的 `eval/baseline.json`，所以要一个 TinyCode 克隆（clone）。
 
 由这个分界得出一条本书的规矩：可选那一半永远不是一章唯一的实验。`labs/<slug>/` 下属于一章的实验只读已提交的文件，所以 `bash scripts/verify.sh` 能在没有凭据的机器上把每个实验都跑一遍；读者想用自己的密钥重跑的那次运行，是附录里的练习，不是那一章的证明。这条论证在第 2 章，那里也点出最常见故障的那一个前缀：`env -u PYTHONPATH`。
 
 ## 本书自己的模块
 
-`booklab/` 是本书自己的算术：一些只用标准库的小程序，从伴随仓库提交的行里把一章声称的东西重新算出来，对不上就以非零码退出。每个模块都在书的根目录下用 `python3 -m booklab.<模块名>` 运行。下表给出每个模块的用途，以及粘贴了它印出内容的章。
+`booklab/` 是本书自己的算术：一些只用标准库的小程序，从伴随仓库提交的行里把一章声称的东西重新算出来，对不上就以非零码退出。每个模块都在书的根目录下用 `python3 -m booklab.<module>` 运行。下表给出每个模块的用途，以及粘贴了它印出内容的章。
 
 | 模块 | 一句话用途 | 粘贴其输出的章 |
 |---|---|---|
@@ -64,7 +64,7 @@ options:
 | `record` | 把一段 TinyCode 轨迹投影成与 harness 无关的 Attempt 记录 | 13 |
 | `recount` | 从一份报告自己的逐次尝试行复算头条计数，并与它的配置块核对 | 1、6 |
 | `reliability` | 一个二分结果的方差里，题内与题间各占多少 | 5 |
-| `resample` | 更多次重采样让区间更利；更多次重复不多出一个证据单位 | 24 |
+| `resample` | 更多次重采样让区间更精细（但不改变它有多宽）；更多次重复不多出一个证据单位 | 24 |
 | `sixdim` | 从一份已提交报告自己的行填出六维表，沉默的维度印成「未测量」 | 20 |
 | `variance` | 一张小平衡表的方差成分：模型、harness、任务以及它们的交互 | 7 |
 | `wilson` | Wilson 得分区间，以及按题与按次尝试的百分位自助法（bootstrap） | 8 |

@@ -1,4 +1,4 @@
-<!-- status: draft -->
+<!-- status: review -->
 <!-- evidence: D -->
 
 # Appendix B — The Three Contracts
@@ -29,7 +29,7 @@ A task is one directory; everything in it is either a file or a value derived fr
 - `tier` — the declared difficulty rung; an expectation, never a measurement
 - `hidden` — files copied in after the attempt and before grading, from `commit` or `from`
 - `reference` — the smallest change the suite accepts, used by minimality rubrics
-- `expect_solve` — whether a correct harness should solve it; `false` marks a task that must be refused
+- `expect.solve` — whether a correct harness should solve it; `false` marks a task that must be refused (the Python dataclass field is named `expect_solve`)
 - `tags` — free-form strings, never interpreted
 
 The rules that carry the contract: the grade command is deterministic for a fixed tree, uses no network, and never reads the harness's report; the hidden tests compile against the base tree; the reference solution lives outside the task directory; and a corpus stays with its owner and is read in place.
@@ -43,7 +43,7 @@ One attempt is one trip through the loop, in a vocabulary no harness owns. A har
 - `harness` — `name`, `binary_sha256`, `revision`
 - `model.requested`, `model.served` — the planned route, and the routes that actually answered; an empty `served` means not recorded, never "the requested model served it"
 - `started_at`, `duration_s`
-- `exit` — the harness process's exit code
+- `exit` — `{code}`, the harness process's exit code
 - `outcome` — `stop`, `steps`, `tokens`, `cost`
 - `llm_calls[]` — `step`, `duration_ms`, `ttft_ms`, `outcome` (`final` / `tool_calls` / `empty`), `tokens`, `route`
 - `tool_calls[]` — `step`, `call`, `tool`, `args`, `result`, `duration_ms`, `status` (`ok` / `error` / `refused` / `blocked` / `denied` / `timeout`)
@@ -66,7 +66,7 @@ A report is what a person reads and what a later run is compared against. `spec/
 
 - `generated_at`, `spec`, `harness`, `knobs` — every knob that changes a number
 - `reps`, `runs`, `models`
-- `configurations` — per-arm blocks: `tasks[]`, `tiers[]`, `solved`, `task_count`, `passes`, `runs`, `agreement`, medians, `stops`, `tools`, `missing_records`, `pass_at_k`, `pass_hat_k`, `ci`, `latency`, `coverage`
+- `configurations` — per-arm blocks: `name`, `mode`, `tasks[]`, `tiers[]`, `solved`, `task_count`, `passes`, `runs`, `agreement`, `median_steps`, `median_tokens`, `tokens_per_solved`, `stops`, `tools`, `missing_records`, `pass_at_k`, `pass_hat_k`, `ci`, `latency`, `coverage`
 - `results[]` — one entry per attempt; `pass` mirrors `grade.solved`, `tests_modified` mirrors `grade.tampered`, plus event-level fields
 - `stats` — `pass_at_k`, `pass_hat_k`, `ci`, `latency`, `pareto`
 - `coverage` — declared versus used versus never-called tools, per arm

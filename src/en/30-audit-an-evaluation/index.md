@@ -1,5 +1,5 @@
-<!-- status: draft -->
-<!-- evidence: D -->
+<!-- status: review -->
+<!-- evidence: M -->
 <!-- lab: labs/30-audit-an-evaluation/NO_CODE.md -->
 
 # Chapter 30 — Audit an Evaluation, and Refuse Three Sentences
@@ -10,7 +10,7 @@
 
 ## What this chapter is about
 
-A conclusion arrives before the report does, and usually without it. "Our harness is 87% accurate." "Model A beats model B." "Just run more tasks and it'll be accurate." Each is a sentence with a rate or a winner or a plan in it, and each was said by someone who did run something. The audit in this chapter is not an accusation. It is six questions that a reader holding only the document can ask, each answered pass, fail, or not stated, and each with one line of the report quoted as the reason.
+A conclusion arrives before the report does, and usually without it. "Our harness is {{num:outline_harness_87}} accurate." "Model A beats model B." "Just run more tasks and it'll be accurate." Each is a sentence with a rate or a winner or a plan in it, and each was said by someone who did run something. The audit in this chapter is not an accusation. It is six questions that a reader holding only the document can ask, each answered pass, fail, or not stated, and each with one line of the report quoted as the reason.
 
 Six questions, not sixty. Each one comes from a chapter of this book where it was derived: the object from chapters 11 and 12, the unit from 13 and 16, the budget from 18, the grader from 4 and 19, the statistic from 8, 10 and 17, the scope from 6, 23 and 24. The list is the book's own table of contents read as a checklist, and that is deliberate: a check you cannot trace back to a derivation is only an opinion about reports.
 
@@ -51,13 +51,13 @@ An audit does not have to be an opinion, because each check has a measured gap f
 | the harness inside the object | swapping the harness moves a score by a median of {{num:ev_drift_median}}, and a table with one row per model hides exactly that | ch 11 |
 | the budget | relaxing the limit moves the rate by {{num:ev_budget_gap}}, larger than most model differences this book compares | ch 18 |
 | the grader | a single-LLM judge agrees with humans {{num:ev_judge_llm}} of the time, an agent judge {{num:ev_judge_agent}} — the instrument moves results by more than the effects in the table | ch 19 |
-| the statistic | a paired test needs {{num:mcnemar_min_discordant}} discordant tasks at twelve to reach significance; m7 prints {{num:m7_p}} on three discordances, m4 prints p = {{num:m4_paired_p}} on its split of three | ch 1, 10, 27 |
+| the statistic | a paired test needs {{num:mcnemar_min_discordant}} discordant tasks at {{num:m4_s1_tasks}} to reach significance; m7 prints {{num:m7_p}} on {{num:m7_discordant}} discordances, m4 prints p = {{num:m4_paired_p}} on its split of {{num:m7_discordant}} | ch 1, 10, 27 |
 | the corpus's resolving power | a realistic gap needs about {{num:m4_twenty_tasks}} tasks before a paired test registers it | ch 23 |
-| the axis the noise lives on | when the uncertainty is dominated by limited scaffold coverage, infinitely many similarly built tasks raise model-ranking reliability by at most {{num:ev_more_tasks_cap}} | ch 7, 24 |
+| the axis the noise lives on | when the uncertainty is dominated by limited scaffold coverage, infinitely many similarly built tasks raise model-ranking reliability by at most {{num:ev_more_tasks_cap}} | ch 7 |
 
 Read that as a list of what a number is missing, not as a list of defects. The report in front of you either has a harness column or it does not; {{num:ev_drift_median}} is why you care, the verdict table is what you found. Keeping the two apart is what stops an audit turning into a lecture about the book.
 
-One row decides a sentence later. If the noise in a comparison comes from which scaffold the agent is running under, the tasks are not the noisy axis at all, and adding more of them cannot sharpen anything: when the uncertainty is dominated by limited scaffold coverage, infinitely many similarly built tasks raise model-ranking reliability by at most {{num:ev_more_tasks_cap}}. That number is the arithmetic behind the third sentence.
+One row decides a sentence later. If the noise in a comparison comes from which scaffold the agent is running under, the tasks are not the noisy axis at all, and adding more of them cannot sharpen anything — that row is the arithmetic behind the third sentence.
 
 **Named failure mode — the figure borrowed from another report.** Symptom: the audit cites {{num:ev_drift_median}} of harness drift as a finding about the report in hand, which contains no harness comparison and may have drifted by nothing. The fix is to keep this table as reasons to look, quote only lines from the report under audit, and keep the arithmetic that says whether its claim could have been seen apart from the findings.
 
@@ -72,7 +72,7 @@ Three sentences recur in slides, memos and hallway conversations about evaluatio
                                      (if the noise comes from scaffold coverage, tasks are the wrong axis)
 ```
 
-Take them in order. The first has a number, a thing to attach it to, and no object: 87% of what, on which task family, under which budget, with which model inside the harness? A harness is not an entity with a rate; a configuration is (chapters 11 and 12). Read literally, the sentence is a claim about a product's quality, which is the one kind of claim this book has no measurement for at all.
+Take them in order. The first has a number, a thing to attach it to, and no object: {{num:outline_harness_87}} of what, on which task family, under which budget, with which model inside the harness? A harness is not an entity with a rate; a configuration is (chapters 11 and 12). Read literally, the sentence is a claim about a product's quality, which is the one kind of claim this book has no measurement for at all.
 
 The second names two models, one verb and no condition. "Beats" compares two configurations, so the condition is half of each side: same harness, same task family, same budget. If the harnesses differ, then the sentence is about the difference between harnesses and has to say that instead. Swap a scaffold and the score moves by a median of {{num:ev_drift_median}}; a sentence that does not name the scaffold is not telling you about the model.
 
@@ -83,6 +83,8 @@ The third is the most attractive, because it is about method and method is where
 ### Point 4 · The paper exercise: six verdicts
 
 The exercise is `labs/30-audit-an-evaluation/NO_CODE.md`, and there is no program to run: the deliverable is a page you write. Pick one committed report — the companion's m4 or m7 will do — and fill in a row per check with the verdict and the deciding line. The deciding line is the work; the verdict is only its summary.
+
+Two rows of one, to show the shape. The m4 first pass carried `max_steps: 40` in both arm files and the reference driver names no such field, so its Budget row is a **fail**: the line is quoted from each arm file and the rule broken is chapter 18's (a budget the reference does not name, with no `heval repro` diff naming it). Its Unit row is a **pass**: `report.md` prints solved, pass rate and agreement as three named columns. The m7 pairing passes Statistic on a line it volunteers — "exact McNemar needs 6 before an all-one-way split reaches p < 0.05" — and is not stated on Budget. Three rows, two verdicts, none awarded on charity.
 
 | Verdict | What the deciding line looks like |
 |---|---|
@@ -110,13 +112,15 @@ There is a symmetry here worth keeping. The audit refuses a sentence because the
 
 **Named failure mode — the threshold that is not printed.** Symptom: a report calls two arms "not significantly different" and prints no p-value, no interval and no minimum discordant, so no result could have made it say otherwise; the reader is asked to trust the silence. The fix is to demand the threshold beside every verdict and to record its absence as not stated, which is a finding about the report rather than about the result.
 
+What this chapter does not prove is that a report passing all six rows measured the right thing: the checks read what the document prints, so a report that pins a budget can still have burned it on the wrong task family, and a tamper check that ran does not show the suite tests the construct.
+
 ### Point 6 · The sentence with no triple
 
 Here is the counter-example the chapter is named for, written the way it arrives:
 
-> "Our harness is 87% accurate and beats the baseline, and we've already queued the next batch of tasks to tighten it up."
+> "Our harness is {{num:outline_harness_87}} accurate and beats the baseline, and we've already queued the next batch of tasks to tighten it up."
 
-Four claims in one breath: a rate, a comparison, a plan, and the implication that the rate belongs to a product. Audited with the six checks, the rows read: Object not stated (the sentence names a harness and no model, no task family, no budget); Unit not stated (87% of what, over which denominator); Budget not stated; Grader not stated; Statistic not stated (no interval, no paired test, no threshold); Scope not stated (no corpus, no version). Six rows of not stated is not a weak audit. It is the finding — and notice that the three sentences are this one sentence printed three ways: the first is the rate alone, the second the comparison alone, the third the plan alone.
+Four claims in one breath: a rate, a comparison, a plan, and the implication that the rate belongs to a product. Audited with the six checks, the rows read: Object not stated (the sentence names a harness and no model, no task family, no budget); Unit not stated ({{num:outline_harness_87}} of what, over which denominator); Budget not stated; Grader not stated; Statistic not stated (no interval, no paired test, no threshold); Scope not stated (no corpus, no version). Six rows of not stated is not a weak audit. It is the finding — and notice that the three sentences are this one sentence printed three ways: the first is the rate alone, the second the comparison alone, the third the plan alone.
 
 The audit's answer is three refusals and one list of what to print. Not "I doubt your number" — the number may be perfectly measured — but "this sentence names no object, no unit and no budget, so it cannot be true or false yet; print the triple, the matrix and the variance axis and it becomes a claim a test can fail." A refusal that arrives with an admissibility list is a service. A refusal without one is just an argument.
 
@@ -125,7 +129,7 @@ The audit's answer is three refusals and one list of what to print. Not "I doubt
 ## Self-check
 
 1. A report prints solved, pass rate and agreement as three columns but never states a budget. Which verdict does the budget row get, and what is the deciding line?
-2. "Model A beats model B" is refused. Name the two things that would have to be printed for it to become a claim a test could fail.
+2. "Model A beats model B" is refused. Name the matrix and the condition it must print.
 3. Why can a report that prints no threshold not refuse its own result, and which check catches that?
 
 ## How this chapter connects

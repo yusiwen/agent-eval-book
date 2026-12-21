@@ -1,4 +1,4 @@
-<!-- status: draft -->
+<!-- status: review -->
 <!-- evidence: M -->
 <!-- lab: labs/26-a-second-harness/lab26_adapters.py -->
 
@@ -14,7 +14,7 @@ Chapter 13 defined one attempt — prompt, work copy, record, verdict — in a v
 
 Milestone M5 of the companion repository was aimed at that risk. Its goal was not to support a second product but to make the schema fail: drive a harness nobody on the project had designed the record around, and count the places where the record had stopped being a vocabulary and become a photograph of one tool. The product was OpenCode `{{num:plan_m5_version}}`, driven through its own command line — `opencode run --format json --auto --model …` — with an adapter that reads its event stream into the same Attempt contract.
 
-An adapter written from the specification alone would fill the fields because they are there, and ask nothing. OpenCode raised three in one afternoon, all three in the driver rather than in the new adapter; each had been true of TinyCode and written down as if true of harnesses. Chapter 25 read this milestone back as one line of the project's arc; here it is the subject.
+An adapter written from the specification alone would fill the fields because they are there, and ask nothing. OpenCode raised three, all three in the driver rather than in the new adapter; each had been true of TinyCode and written down as if true of harnesses. Chapter 25 read this milestone back as one line of the project's arc; here it is the subject.
 
 - [ ] A second real product is the only proof
 - [ ] Assumption 1: how the model arrives
@@ -78,7 +78,7 @@ The same redirect carries a second lesson, from the project log. Chapter 12 puts
 
 ### Point 5 · The stop vocabulary proven to be a superset
 
-The record's stop table lists seven values, and chapter 13 established that none is a verdict. What the second harness settles is whether that list describes one product or is a vocabulary wider than any product needs. OpenCode produces `stop` and `tool-calls` as step reasons and nothing else — no step-budget stop, no token-budget stop, no cancelled. Exactly one of the seven is reachable from its end event: the adapter's entire mapping is `{{num:ad_stop_map}}`. Every other reason ends the run with no verdict, which the adapter writes as `error`.
+The record's stop table lists seven values — the spec heading above it says six, and this chapter follows the table — and chapter 13 established that none is a verdict. What the second harness settles is whether that list describes one product or is a vocabulary wider than any product needs. OpenCode produces `stop` and `tool-calls` as step reasons and nothing else — no step-budget stop, no token-budget stop, no cancelled. Exactly one of the seven is reachable from its end event: the adapter's entire mapping is `{{num:ad_stop_map}}`. Every other reason ends the run with no verdict, which the adapter writes as `error`.
 
 The omission is deliberate. `tool-calls` inside a run means the assistant's turn ended by asking for tools and the loop continues — a step's reason, not a run's ending. A run whose last reason is still `tool-calls` stopped in the middle of its own loop, with no answer produced; the harness has no word for it and the adapter does not invent one. A schema that grew a stop value per harness would be a union of products, and a report built on a union says nothing about a third.
 
@@ -134,4 +134,4 @@ The program is unimpressive on purpose: it imports both adapter modules from the
 
 ## How this chapter connects
 
-This is the last chapter of the book, so the forward pointer is to your own second product rather than to a page. The concept handed off is the capability declaration: a schema is a vocabulary only once a second implementation has tested it, and what makes that implementation evidence is that it was written without reading the schema. Chapter 13 gave you the attempt it fills, chapter 14 the task it copies, chapter 17 the cost column the two harnesses split, chapter 25 the milestone arc.
+The forward pointer here goes to your own second product rather than to a page; the chapters after this one audit a whole evaluation (chapter 30), take other agent shapes (chapter 31), and ask what changes when the weights do (chapter 32). The concept handed off is the capability declaration: a schema is a vocabulary only once a second implementation has tested it, and what makes that implementation evidence is that it was written without reading the schema. Chapter 13 gave you the attempt it fills, chapter 14 the task it copies, chapter 17 the cost column the two harnesses split, chapter 25 the milestone arc.

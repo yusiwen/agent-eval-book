@@ -1,4 +1,4 @@
-<!-- status: draft -->
+<!-- status: review -->
 <!-- evidence: M/D -->
 <!-- lab: labs/08-sampling-and-uncertainty/lab8_intervals.py -->
 
@@ -13,8 +13,6 @@
 Chapter 1 ended on two numbers that looked unfinished: `flash` solved {{num:m4_s2_flash_solved}} and its report printed a 95% interval of {{num:m4_flash_interval}}; `local` solved {{num:m4_s2_local_solved}} and printed {{num:m4_local_interval}}. The intervals are wide. This chapter is about where that width comes from and what it is made of.
 
 Start with the discomfort. A report says an arm solved ten of twelve tasks. Written as a decimal that looks precise, but the denominator cannot carry the precision: one task swinging either way moves the answer by a twelfth of the range. The report does not print that decimal alone; it prints a range. The question of this chapter is what that range is a range of, how to compute it, and why the same rows can produce two different widths depending on a decision the score never mentions.
-
-The chapter derives one interval formula by hand, because Wilson's interval is the one a reader can check with a pencil. It then introduces the bootstrap, which computes intervals for any statistic, and shows that the bootstrap has one decisive choice: what a resampling unit is. It ends with the two failure modes that a flat table invites and the six fields that make an interval a reportable result rather than an opinion.
 
 - [ ] What an interval is: the estimate redrawn
 - [ ] Wilson's score interval, inverted by hand
@@ -77,7 +75,7 @@ The procedure has no algebra to get wrong and one decision that is easy to get w
 |---|---|---|
 | unit | what one observation is | a task |
 | resample | draw n units with replacement | 12 tasks; all repetitions travel with the task |
-| statistic | what is recomputed on each draw | the rate over attempts of the drawn tasks |
+| statistic | what is recomputed on each draw | the task solved rate in the report's interval (the attempt pass rate in `booklab.wilson`'s cluster lines) |
 | repeat | how many copies | {{num:m4_resamples}} resamples with seed 0 |
 | percentiles | where the range is cut | 2.5th and 97.5th percentiles |
 

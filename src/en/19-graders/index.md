@@ -1,4 +1,4 @@
-<!-- status: draft -->
+<!-- status: review -->
 <!-- evidence: M -->
 <!-- lab: labs/19-graders/lab19_tamper.py -->
 
@@ -10,7 +10,7 @@
 
 ## What this chapter is about
 
-Every report in this book counts one field: `solved`. Chapter 4 wrote the definition that produces it — the grade command exits 0 on a work copy, the task's test files are hashed before and after, and a changed hash scores the attempt as failure. This chapter builds the machine that executes that sentence.
+Every report in this book counts one verdict per attempt: the row's `pass` field (the grade block's `solved` carries the same verdict after the hash check). Chapter 4 wrote the definition that produces it — the grade command exits 0 on a work copy, the task's test files are hashed before and after, and a changed hash scores the attempt as failure. This chapter builds the machine that executes that sentence.
 
 The alternatives do not fail in the same direction. A test returns the same verdict on the same end state every time; a model asked to judge returns a verdict that can differ between two identical runs, and again the next day. That is a variance source added to the score at the moment grading got cheaper. Chapter 5 showed one thing measuring differently twice; a judge is that phenomenon installed on purpose, in the grader.
 
@@ -58,7 +58,7 @@ The grader the companion's corpus runs is `heval/graders/command.py`. It does on
 
 Four fields, two decisions. The first is the rule in code: `{{num:grader_solved_rule}}`. The second is the field beside it: `{{num:grader_tampered_field}}`, not `False`.
 
-`solved` and `exit_code` are separate fields because they answer separate questions: the exit code is what the command returned, solved is whether the attempt counts as passing. A command that could not run at all — a missing binary, a timeout — returns no code: the dict records `None`, sets a `timeout` flag, and leaves solved false, as for a suite that ran and failed. With one field a reader cannot tell "the work failed the suite" from "the environment never reached the suite". Chapter 28 sorts such findings into failure classes; the grader must not merge them on the way in. The verdict field is what the three rates of chapter 16 are counted over.
+`solved` and `exit_code` are separate fields because they answer separate questions: the exit code is what the command returned, solved is whether the attempt counts as passing. A command that times out returns no code: the dict records `None`, sets a `timeout` flag, and leaves solved false, as for a suite that ran and failed; a missing binary under the shell returns exit code 127, a non-zero exit rather than `None`. With one field a reader cannot tell "the work failed the suite" from "the environment never reached the suite". Chapter 28 sorts such findings into failure classes; the grader must not merge them on the way in. That `pass` verdict is what the three rates of chapter 16 are counted over.
 
 `tampered` starts as unknown because the grader cannot know it. It runs the command, but what it can see is the tree as the agent left it; only the driver holds the map from before the attempt started. Defaulting that field to `False` would be claiming a hash nobody took. `None` means not measured, and the caller replaces it after computing the diff.
 
@@ -117,7 +117,7 @@ The companion lists three iron rules for judges. Each exists because breaking it
 2. Use a stronger, different model as the judge. A judge weaker than the agent under test cannot see the failures that separate a good attempt from a bad one, and its verdict tracks fluency instead; a sibling model from the same family shares style and blind spots as well.
 3. Give the judge an `insufficient evidence` return. A judge with two options must pick one, and a trajectory that does not contain what the rubric asks about gets a verdict with the reason invented after it. Let it decline, then read the decline rate as a measurement of the rubric: too many declines means the rubric asks about things the trajectories do not show.
 
-With the rules in place a judge is still an instrument of unknown accuracy until you calibrate it. The protocol is short: start from {{num:ou_calib_samples}} human-labelled samples, measure the judge's per-item agreement with them, and if it sits below {{num:ou_t2_calib}}, fix the rubric, not the threshold. The threshold is the standard; lowering it makes a number cross a bar while the instrument is unchanged, and what was calibrated is the paperwork. Fixing the rubric means naming the disagreement class and writing a criterion for it, or splitting one criterion into two. Then label a fresh batch: a rubric rewritten against the first sample is fitted to that sample, and the agreement you read off the items you tuned on is a training score.
+With the rules in place a judge is still an instrument of unknown accuracy until you calibrate it. The protocol is short: start from {{num:ou_calib_samples}} human-labelled samples, measure the judge's per-item agreement with them, and if it fails the {{num:ou_t2_calib}} bar, fix the rubric, not the threshold. The threshold is the standard; lowering it makes a number cross a bar while the instrument is unchanged, and what was calibrated is the paperwork. Fixing the rubric means naming the disagreement class and writing a criterion for it, or splitting one criterion into two. Then label a fresh batch: a rubric rewritten against the first sample is fitted to that sample, and the agreement you read off the items you tuned on is a training score.
 
 **Named failure mode — a threshold lowered until the judge passes.** Symptom: the agreement rate crosses {{num:ou_t2_calib}} in the run where the rubric was left alone and the acceptance bar was edited, and the same judge on the same items is now declared calibrated. Fix: freeze the threshold in the protocol and the rubric in version control; change the rubric, re-measure on held-out items, and record which of the two moved.
 

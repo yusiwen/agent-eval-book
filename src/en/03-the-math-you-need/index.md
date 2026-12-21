@@ -1,10 +1,10 @@
-<!-- status: draft -->
+<!-- status: review -->
 <!-- evidence: D -->
 <!-- lab: labs/03-the-math-you-need/lab3_prob.py -->
 
 # Chapter 3 — The Smallest Statistics Toolkit This Book Needs
 
-> **Thesis**: Four independent tasks, each solved with probability 0.60, produce one list of outcomes and weights, and everything this book quotes about a score — its mean, its spread, a tail, a standard error — is a weighted average over that list, so a number with no list behind it is a quotation rather than a measurement.
+> **Thesis**: Four independent tasks, each solved with probability 0.60, produce one list of outcomes and weights, and everything this book quotes about a score — its mean, its spread, a tail, a standard error — is computed from that list by weighted sums (the spread takes a square root of one), so a number with no list behind it is a quotation rather than a measurement.
 >
 > **Deliverable**: the weight list of a four-task corpus derived on paper, one hand computation you can redo on an envelope, and one command that prints the whole chain.
 
@@ -113,7 +113,7 @@ What a report prints is not X, the count on the corpus that happened to run, but
 
 Its mean is p, and its standard deviation has its own name, the standard error. Two lines of arithmetic: the count has variance n · p(1 − p), dividing the count by n divides a variance by n², so the variance of the rate is n · p(1 − p) over n², which is p(1 − p)/n. With n = 12: p(1 − p) is 0.24, 0.24/12 is 0.02, and the square root of 0.02 is {{num:prob_se}}. That is the standard error of a pass rate measured on twelve tasks at 0.60, and it is the unit chapter 1's interval is built out of.
 
-Because n sits inside a square root, the error falls like one over the square root of n: triple the corpus and it falls by about 1.73, quadruple it and it halves, double it and you buy only about 1.41. The table applies the same formula to larger corpora, and the slow growth is the point.
+Because n sits inside a square root, the error falls like one over the square root of n: triple the corpus and the error drops by a factor of about 1.73, quadruple it and it halves, double it and you gain only a factor of about 1.41. The table applies the same formula to larger corpora, and the slow growth is the point.
 
 | tasks in the corpus, n | standard error of the rate |
 |---|---|
@@ -145,7 +145,7 @@ P(X >= 1) = 0.9744
 sd[Xbar] over 12 tasks = 0.1414
 ```
 
-The program printing those lines is the code that filled the tables, and the lab at `labs/03-the-math-you-need/lab3_prob.py` asserts five of them, exiting non-zero when a formula and its printed value disagree. The last line is the one that changes how a chapter 1 result reads: on twelve tasks a rate at 0.60 has a standard error of {{num:prob_se}}, about fourteen points of rate, and no small difference between two arms can be read on top of that without an interval.
+The program printing those lines is the code that filled the tables, and the lab at `labs/03-the-math-you-need/lab3_prob.py` asserts five of them, exiting non-zero when a formula and its printed value disagree. The last line is the one that changes how a chapter 1 result reads: on twelve tasks a rate at 0.60 has a standard error of {{num:prob_se}}, about 14 percentage points, and no small difference between two arms can be read on top of that without an interval.
 
 **Named failure mode — counting attempts under the square root.** Symptom: an arm repeated twice over twelve tasks is reported with a standard error computed from twenty-four attempts, smaller by about 1.41 than the formula allows, and the sentence concludes that the estimate is sharper than it is. The fix is to put independent units — tasks — where n sits and to print that count beside every standard error, because attempts within a task are not independent draws and repetitions add no corpus.
 
@@ -155,7 +155,7 @@ The chapter owes one counter-example, and it is the mistake that looks most like
 
 Take a case of the shape chapter 1 met: five tasks on which two configurations disagree, and under the hypothesis that the configurations are equal, each disagreement is a coin flip. A sweep — all five going to the newer configuration — has probability 0.5⁵ = 1/32 = 0.031. An exact one-sided test reports p = 0.031 and the slide says significant.
 
-**Counter-example — the sweep that says less than a rate would.** Imagine the lab has run a thousand such corpora. In nine hundred the configurations were genuinely equal, so a sweep came in one corpus of thirty-two: 900/32 = 28 sweeps. In the other hundred the newer configuration was genuinely better and swept every time: 100 sweeps. Seeing a sweep, you are looking at one of about 128 such events, and 28 came from a world where the two are equal — the probability that they are equal, given the sweep, is 28/128, about 0.22. Not 3%: twenty-two percent. Make the history nine hundred and ninety equal corpora against ten superior ones and the same sweep leaves 31 of 41 events from the equal world, about 0.76. The tail is 0.031 either way; the answer to "are they equal?" moves from about a fifth to about three quarters on a base rate the tail cannot see. Those numbers are invented to show the shape of the arithmetic.
+**Invented counter-example — the sweep that says less than a rate would.** Imagine the lab has run a thousand such corpora. In nine hundred the configurations were genuinely equal, so a sweep came in one corpus of thirty-two: 900/32 = 28 sweeps. In the other hundred the newer configuration was genuinely better and swept every time: 100 sweeps. Seeing a sweep, you are looking at one of about 128 such events, and 28 came from a world where the two are equal — the probability that they are equal, given the sweep, is 28/128, about 0.22. Not 3%: twenty-two percent. Make the history nine hundred and ninety equal corpora against ten superior ones and the same sweep leaves 31 of 41 events from the equal world, about 0.76. The tail is 0.031 either way; the answer to "are they equal?" moves from about a fifth to about three quarters on a base rate the tail cannot see. Those numbers are invented to show the shape of the arithmetic.
 
 So "the models are equal with a 3% chance" is not a loose paraphrase of p; it is another quantity, computed from a prior the experiment did not measure. What p = 0.031 says is: if the configurations were equal, a sweep or something more extreme would happen in about three runs of a hundred — a claim about runs, with no mention of the chance that the configurations are equal. The same error runs the other way: the flat result in chapter 1 is not evidence of equality, only a statement about how often a corpus this size produces a sweep-sized difference when there is none. Chapter 10 does this properly.
 
@@ -169,4 +169,4 @@ So "the models are equal with a 3% chance" is not a loose paraphrase of p; it is
 
 ## How this chapter connects
 
-Chapter 4 takes 0.60 apart and asks where a rate comes from at all — what counts as solved, on which corpus, graded by which command, fixed before the run; that is the operational definition this arithmetic assumes. Chapter 8 turns the standard error of point 5 into an interval, and the square root of the task count is why the interval on a twelve-task corpus was as wide as chapter 1 reported. Chapter 10 turns point 6 into an exact test and a power calculation, and states what a tail may say about a pair of configurations. The sweep of point 4 is where that starts: a corpus can only reach the tail through a sweep, so how often a sweep happens when nothing differs is the ceiling on what the corpus can find.
+Chapter 4 takes 0.60 apart and asks where a rate comes from at all — what counts as solved, on which corpus, graded by which command, fixed before the run; that is the operational definition this arithmetic assumes. Chapter 8 turns the standard error of point 5 into an interval, and the square root of the task count is why the interval on a twelve-task corpus was as wide as chapter 1 reported. Chapter 10 turns point 6 into an exact test and a power calculation, and states what a tail may say about a pair of configurations. The sweep of point 6 is where that starts: a corpus can only reach the tail through a sweep, so how often a sweep happens when nothing differs is the ceiling on what the corpus can find.

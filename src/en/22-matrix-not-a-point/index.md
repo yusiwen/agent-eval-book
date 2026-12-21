@@ -1,10 +1,10 @@
-<!-- status: draft -->
+<!-- status: review -->
 <!-- evidence: M -->
 <!-- lab: labs/22-matrix-not-a-point/lab22_matrix.py -->
 
 # Chapter 22 — A Matrix, Not a Point
 
-> **Thesis**: A single point score cannot answer "is this the shell or the model", because averaging over the second axis deletes the interaction term the answer lives in; a matrix is the smallest object that keeps that term, and a merged report is a concatenation of attempts that has to be recomputable from the parts it names — a part that is a copy of the marked report is not a part.
+> **Thesis**: A single point score cannot answer "is this the shell or the model", because averaging over the second axis deletes the interaction term the answer lives in; a matrix is the smallest object that keeps that term, and a merged report is a concatenation of attempts that has to be recomputable from the parts it names — a source that is the report's own copy is not a part.
 >
 > **Deliverable**: one command that checks a merged report against the batch files it names, row by row, and two tables that separate merging by attempt from merging batch means.
 
@@ -46,7 +46,7 @@ Read that table from the bottom up: the first three rows are questions chosen wh
 
 The m4 matrix is on disk twice over: `reports/m4-2026-11-21/report.json` is the rows, and `report.md` is the same rows rendered as tables. As built it is one harness, two arms, the same twelve tasks, two repetitions each. The re-measured pass reads {{num:m4_s2_flash_solved}} for `flash` and {{num:m4_s2_local_solved}} for `local`, and those two figures are computed over the {{num:plan_m4_attempts}} attempts that the design fixed before the first one ran.
 
-The two rows are one task apart — the whole of what the ranking column can say, and the reason a one-row-per-arm view is the wrong object for this report: the distance between the arms is smaller than the distance between two rounds of one arm. What the {{num:plan_m4_attempts}} attempts produced instead is a per-task table, and chapter 1 read it: the arms are indistinguishable on this corpus, and the corpus was short of resolving power before the run started.
+The two rows are one task apart — the whole of what the ranking column can say, and the reason a one-row-per-arm view is the wrong object for this report: the distance between the arms (one task) is no larger than the distance between two rounds of one arm. What the {{num:plan_m4_attempts}} attempts produced instead is a per-task table, and the report prints it under `Per task`: the arms are indistinguishable on this corpus, and the corpus was short of resolving power before the run started.
 
 A second axis in that table is the repetition, and it is the first thing a point score deletes. With two reps per task, every task has an attempt pair, and the report can say whether a configuration agreed with itself — a claim about the rep axis, not the arm axis, and the only reason to run a rep at all. An arm that solves a task on one rep and fails the next is a different object from an arm that solves it twice; with a single rep both are one row at the same rate. The agreement column exists because the matrix has that axis, and it disappears the moment the design is reduced to one row per arm.
 
@@ -66,7 +66,7 @@ So the comparison a matrix supports is not one sentence but a small set of them,
 |---|---|---|
 | Which vendor solves more of these sixteen tasks? | only "the larger rate", with the pairing gone | per task, per arm: how many tasks each solved alone |
 | Is the difference the shell or the model? | no — the shell is held fixed and so is invisible | partly: one harness level only; the rest is chapter 26 |
-| Would the answer repeat? | no — one rep hides it | the rep axis reports agreement wherever it was run |
+| Would the answer repeat? | no — one rep hides it | no — one rep per task, so the axis is present and empty: agreement prints full agreement because one draw agrees with itself (chapter 16) |
 | Which attempts produced the number? | no | the {{num:batch_rows_merged}} rows, each a whole attempt record |
 | Do the named parts support the total? | no | the sources, matched row by row |
 
@@ -131,7 +131,7 @@ Two counter-examples close the chapter, and both are the same file.
 
 The first is the m7 merged report as it stands. Its `sources` list reads like a receipt: {{num:batch_sources}} files, all in the same directory, all JSON. Read the rows instead: one of the four has {{num:batch_rows_merged}} rows and is the report itself; the other three have {{num:batch_rows_b2}}, {{num:batch_rows_b3}} and {{num:batch_rows_b4}} rows, {{num:batch_rows_surviving}} in total; the check matched {{num:batch_matched}}. A reader who counted the source list would say the report rests on {{num:batch_sources}} parts. It rests on {{num:batch_surviving}}, and four of its rows — the two arms on `book-store` and `bowling` — are not supported by a surviving file. The total is not corrupt; it is partly unverifiable, and those are different things.
 
-The second is what happens if you re-cut those rows and merge means. Split the same {{num:batch_rows_surviving}} surviving rows into batches of a different size and average their rates: the pooled figure moves, because the sizes move with it, and is now a function of a formatting choice. A rate that changes when the files are reorganised measures the filing, not the configuration. Merging by attempt has no such freedom: the sum over rows is the same whatever the batch boundaries were, because the unit is the attempt in both cases.
+The second is what happens if you re-cut those rows and merge means. Split the same {{num:batch_rows_surviving}} surviving rows into batches of a different size and average their rates: a pooled mean over batch rates is a function of the batch boundaries, not of the configuration. A rate that changes when the files are reorganised measures the filing, not the configuration. Merging by attempt has no such freedom: the sum over rows is the same whatever the batch boundaries were, because the unit is the attempt in both cases.
 
 **Named failure mode — merging reports as if they were numbers.** Symptom: a merged total is asserted and then the batch rows add up to less than it, or the total changes when batches are re-cut, or `sources` includes a rendered report. Fix: merge rows, key them by attempt, keep each part beside the report, and run the check after every merge.
 

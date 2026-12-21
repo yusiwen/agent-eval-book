@@ -1,4 +1,4 @@
-<!-- status: draft -->
+<!-- status: review -->
 <!-- evidence: R -->
 <!-- lab: none -->
 
@@ -10,7 +10,7 @@
 
 ## What this chapter is about
 
-A leaderboard row says: model X, 68%. Three words and a number, and nearly every reader finishes the sentence the same way — X is that good. The row contains a model's name, so the score looks like a property of the model. This chapter is about the rest of what was in the row: the scaffold that drove the model, the tasks it was given, and the environment it ran in. None of those words are in the sentence, and chapter 7 already measured which axis carries the spread: the harness, by a wide margin, with the model a rounding error beside it.
+A leaderboard row says: model X, 68%. Three words and a number, and nearly every reader finishes the sentence the same way — X is that good. The row contains a model's name, so the score looks like a property of the model. This chapter is about the rest of what was in the row: the scaffold that drove the model, the tasks it was given, and the environment it ran in. None of those words are in the sentence, and chapter 7 already measured which axis carries the spread: the harness at {{num:var_harness_share}}, the task at {{num:var_task_share}}, with the model a rounding error at {{num:var_model_share}}.
 
 The way out is to stop reading a score as a property and start reading it as an output. Write the sentence as a function. A score is what a configuration returns; the configuration is four inputs; nothing in the score is attributed to a variable until the other three are held fixed and printed beside it. That sentence is short enough to fit in a report row, and it is also a scientific claim, because a claim about four inputs can be checked by varying them.
 
@@ -60,9 +60,9 @@ What makes this falsifiable is that the grid can produce an answer the model-onl
 
 ### Point 3 · The reversal: one pair, two harnesses, two signs
 
-Here is the consequence in one number pair. Take two models, one benchmark, one task set, one grader version, and run the pair under two harnesses. On Terminal-Bench 4 the difference reads {{num:ev_rank_up}} under OpenHands and {{num:ev_rank_down}} under PI. The sign flips; the magnitude moves by an amount that no interval on either arm could absorb. Same models, same tasks, same environment caps; only the scaffold differs, and the scaffold decides which model is ahead and by how much.
+Here is the consequence in one number pair. Take two models, one benchmark, one task set, one grader version, and run the pair under two harnesses. On Terminal-Bench 4, in one harness the difference reads {{num:ev_rank_up}} and in the other it reads {{num:ev_rank_down}} (the pair is OpenHands vs PI). The sign flips; the gap moves from eight points in one direction to thirty in the other. Same models, same tasks, same environment caps; only the scaffold differs, and the scaffold decides which model is ahead and by how much.
 
-The second reading is the one that matters for the thesis. In one row, model A is ahead by a comfortable margin and B is badly behind; in the other row, A is ahead by a little and the ordering is nearly a tie. A reader who saw only the second row would report a close call; a reader who saw only the first would report a rout. Both would be quoting a real measurement of the same pair. When a comparison reverses its sign across the axis you did not think you were varying, the sign is not a property of either model; it is a property of the pair. Chapter 15 takes the mechanism — evaluation is fit, not ability — and asks what a harness is fitted to.
+The second reading is the one that matters for the thesis. In one row, model A is ahead by a comfortable margin and B is badly behind; in the other row the ordering has flipped and B is ahead by a wider margin still. A reader who saw only the second row would name B the winner; a reader who saw only the first would name A — two reports of one pair, disagreeing. Both would be quoting a real measurement of the same pair. When a comparison reverses its sign across the axis you did not think you were varying, the sign is not a property of either model; it is a property of the pair. Chapter 15 takes the mechanism — evaluation is fit, not ability — and asks what a harness is fitted to.
 
 This is also the answer to a familiar complaint that two labs disagree about two models. They are not necessarily measuring badly, and no error analysis of their intervals will reconcile them. They ran different harnesses. The right report is not a single sign but a per-harness sign and its range, printed with the harness names; a number averaged over harnesses is an average over configurations that may not exist.
 
