@@ -24,18 +24,18 @@ Chinese; code, tables and blockquotes are not counted.
 | [Chapter 8 — Sampling and Uncertainty: Where an Interval Comes From](08-sampling-and-uncertainty/index.md) | M/D | draft | 2356 | ok |
 | [Chapter 9 — Design of Experiments: Controls, Pairing, Randomisation, Ablation](09-design-of-experiments/index.md) | M/R | draft | 2411 | ok |
 | [Chapter 10 — Hypothesis Testing: p, Exact McNemar, and Power](10-testing-and-power/index.md) | M/D | draft | 2683 | ok |
-| [Chapter 11 — An Agent Is a Model Plus a Harness](11-model-plus-harness/index.md) | R | outline | 12 | LOW |
-| [Chapter 12 — A Score Belongs to a Configuration](12-a-score-belongs-to-a-configuration/index.md) | R | outline | 10 | LOW |
-| [Chapter 13 — One Attempt, Recorded in a Neutral Vocabulary](13-one-attempt/index.md) | D | outline | 11 | LOW |
-| [Chapter 14 — One Task, and the Corpus That Owns It](14-one-task/index.md) | D | outline | 12 | LOW |
-| [Chapter 15 — Why Rankings Reverse: Evaluation Is Fit, Not Ability](15-fit-not-ability/index.md) | R | outline | 12 | LOW |
-| [Chapter 16 — Three Rates, Not One: pass@k, pass^k, Agreement](16-three-rates/index.md) | M | outline | 11 | LOW |
-| [Chapter 17 — Cost Is Part of the Score](17-cost-and-pareto/index.md) | M | outline | 10 | LOW |
-| [Chapter 18 — The Budget Is Specification](18-budget-is-specification/index.md) | M | outline | 8 | LOW |
-| [Chapter 19 — Grade by Tests First, Judges Last](19-graders/index.md) | M | outline | 10 | LOW |
-| [Chapter 20 — Six Dimensions, None Optional](20-six-dimensions/index.md) | M | outline | 8 | LOW |
+| [Chapter 11 — An Agent Is a Model Plus a Harness](11-model-plus-harness/index.md) | R | draft | 2783 | ok |
+| [Chapter 12 — A Score Belongs to a Configuration](12-a-score-belongs-to-a-configuration/index.md) | R | draft | 2596 | ok |
+| [Chapter 13 — One Attempt, Recorded in a Neutral Vocabulary](13-one-attempt/index.md) | D | draft | 2826 | ok |
+| [Chapter 14 — One Task, and the Corpus That Owns It](14-one-task/index.md) | D | draft | 2706 | ok |
+| [Chapter 15 — Why Rankings Reverse: Evaluation Is Fit, Not Ability](15-fit-not-ability/index.md) | R | draft | 2840 | ok |
+| [Chapter 16 — Three Rates, Not One: pass@k, pass^k, Agreement](16-three-rates/index.md) | M | draft | 2876 | ok |
+| [Chapter 17 — Cost Is Part of the Score](17-cost-and-pareto/index.md) | M | draft | 2832 | ok |
+| [Chapter 18 — The Budget Is Specification](18-budget-is-specification/index.md) | M | draft | 2623 | ok |
+| [Chapter 19 — Grade by Tests First, Judges Last](19-graders/index.md) | M | draft | 2865 | ok |
+| [Chapter 20 — Six Dimensions, None Optional](20-six-dimensions/index.md) | M | draft | 2536 | ok |
 
-21 pages · status: draft 11, outline 10 · evidence: D 4, M 6, M/D 2, M/R 3, R 4, R/M 1, — 1
+21 pages · status: draft 21 · evidence: D 4, M 6, M/D 2, M/R 3, R 4, R/M 1, — 1
 <!-- progress:end -->
 
 How to read the evidence column: `M` measured (a number from a committed report in the

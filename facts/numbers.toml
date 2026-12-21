@@ -1099,15 +1099,6 @@ cwd = "companion"
 allow_exit = 1
 note = "exit 1 is the verdict: at least one arm is unstable"
 
-[[number]]
-key = "budget_no_drift"
-value = "No setting differs from the reference."
-kind = "command"
-source = "python3 -m heval repro reports/m4-2026-11-21/report.json"
-cwd = "companion"
-allow_exit = 1
-note = "exit 1 is the verdict: at least one arm is unstable"
-
 # --- Chapter 19: graders (evidence.md §5 + command.py + lab19) -----------------
 
 [[number]]
@@ -1185,19 +1176,19 @@ source = "python3 labs/19-graders/lab19_tamper.py"
 
 [[number]]
 key = "six_flash_pass"
-value = "pass rate 91.7%"
+value = "91.7%"
 kind = "booklab"
 source = "booklab.sixdim reports/m4-2026-11-21/report.json"
 
 [[number]]
 key = "six_flash_hat2"
-value = "pass^2 83.3%"
+value = "83.3%"
 kind = "booklab"
 source = "booklab.sixdim reports/m4-2026-11-21/report.json"
 
 [[number]]
 key = "six_flash_median"
-value = "median 37889 tokens"
+value = "37889"
 kind = "booklab"
 source = "booklab.sixdim reports/m4-2026-11-21/report.json"
 
@@ -1209,25 +1200,25 @@ source = "booklab.sixdim reports/m4-2026-11-21/report.json"
 
 [[number]]
 key = "six_flash_p50"
-value = "p50 18.7s"
+value = "18.7s"
 kind = "booklab"
 source = "booklab.sixdim reports/m4-2026-11-21/report.json"
 
 [[number]]
 key = "six_flash_p95"
-value = "p95 58.5s"
+value = "58.5s"
 kind = "booklab"
 source = "booklab.sixdim reports/m4-2026-11-21/report.json"
 
 [[number]]
 key = "six_flash_stable"
-value = "stable tasks 8/12"
+value = "8/12"
 kind = "booklab"
 source = "booklab.sixdim reports/m4-2026-11-21/report.json"
 
 [[number]]
 key = "six_tampered"
-value = "tampered 0/24"
+value = "0/24"
 kind = "booklab"
 source = "booklab.sixdim reports/m4-2026-11-21/report.json"
 
@@ -1239,31 +1230,31 @@ source = "booklab.sixdim reports/m4-2026-11-21/report.json"
 
 [[number]]
 key = "six_local_pass"
-value = "pass rate 95.8%"
+value = "95.8%"
 kind = "booklab"
 source = "booklab.sixdim reports/m4-2026-11-21/report.json"
 
 [[number]]
 key = "six_local_hat2"
-value = "pass^2 91.7%"
+value = "91.7%"
 kind = "booklab"
 source = "booklab.sixdim reports/m4-2026-11-21/report.json"
 
 [[number]]
 key = "six_local_p50"
-value = "p50 70.4s"
+value = "70.4s"
 kind = "booklab"
 source = "booklab.sixdim reports/m4-2026-11-21/report.json"
 
 [[number]]
 key = "six_local_p95"
-value = "p95 330.5s"
+value = "330.5s"
 kind = "booklab"
 source = "booklab.sixdim reports/m4-2026-11-21/report.json"
 
 [[number]]
 key = "six_local_stable"
-value = "stable tasks 9/12"
+value = "9/12"
 kind = "booklab"
 source = "booklab.sixdim reports/m4-2026-11-21/report.json"
 
@@ -1273,8 +1264,71 @@ value = "error 1, final 23"
 kind = "booklab"
 source = "booklab.sixdim reports/m4-2026-11-21/report.json"
 
+# --- Chapter 17 addendum: m7 Pareto rows (booklab.cost on m7) ---------------------
 [[number]]
-key = "six_robustness"
-value = "robustness     not measured"
+key = "cost_m7_flash_tps"
+value = "137123"
+kind = "booklab"
+source = "booklab.cost reports/m7-2026-11-24/report.json"
+
+[[number]]
+key = "cost_m7_glm_tps"
+value = "167184"
+kind = "booklab"
+source = "booklab.cost reports/m7-2026-11-24/report.json"
+
+[[number]]
+key = "cost_m7_flash_median"
+value = "102908"
+kind = "booklab"
+source = "booklab.cost reports/m7-2026-11-24/report.json"
+
+# --- Chapter 19 addendum: judge calibration rungs (OUTLINE §5) --------------------
+[[number]]
+key = "ou_t2_calib"
+value = "≥85%"
+kind = "companion"
+source = "OUTLINE.md"
+sha256 = "4704dab59bdf7e79bbf4e3fcbb09d9f250b97c4023afa47f2b0ecc6d78c58a3f"
+note = "OUTLINE §5: T2 calibration ≥85% agreement with humans"
+
+[[number]]
+key = "ou_calib_samples"
+value = "~100"
+kind = "companion"
+source = "OUTLINE.md"
+sha256 = "4704dab59bdf7e79bbf4e3fcbb09d9f250b97c4023afa47f2b0ecc6d78c58a3f"
+note = "OUTLINE §5: calibration protocol starts from ~100 human-labelled samples"
+
+# --- M4 addendum: counts + missing sixdim/cost/evidence keys ----------------------
+[[number]]
+key = "rates_flash_passes"
+value = "22/24"
+kind = "booklab"
+source = "booklab.rates"
+
+[[number]]
+key = "rates_local_passes"
+value = "23/24"
+kind = "booklab"
+source = "booklab.rates"
+
+[[number]]
+key = "six_local_median"
+value = "50764"
 kind = "booklab"
 source = "booklab.sixdim reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "six_local_tps"
+value = "122598"
+kind = "booklab"
+source = "booklab.sixdim reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "ev_judge_time"
+value = "2%"
+kind = "companion"
+source = "references/evidence.md"
+sha256 = "fb8a79eb078d40143fb3b3a947da1a2d4d49d8be3b9a0db0011b7d8fc6d2541d"
+note = "evidence.md §5: about 2% of human time"
