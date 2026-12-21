@@ -33,4 +33,12 @@
 - [第 19 章　先让测试判，最后才请裁判](19-graders/index.md)
 - [第 20 章　六个维度，一个都不能省](20-six-dimensions/index.md)
 
+# 第 IV 部分 — 设计实验
+- [第 21 章　先写下主张，再跑数据](21-write-the-claim-first/index.md)
+- [第 22 章　要矩阵，不要一个点](22-matrix-not-a-point/index.md)
+- [第 23 章　语料算术：为什么是二十道](23-the-corpus-arithmetic/index.md)
+- [第 24 章　重复买不来把握度](24-tasks-not-repetitions/index.md)
+- [第 25 章　一个项目的九步：把整条经过读回来](25-the-milestone-arc/index.md)
+- [第 26 章　第二个 harness 抓出三个假设](26-a-second-harness/index.md)
+
 - [进度](progress.md)

@@ -28,8 +28,14 @@
 | [第 18 章　预算即规格](18-budget-is-specification/index.md) | M | draft | 3779 | ok |
 | [第 19 章　先让测试判，最后才请裁判](19-graders/index.md) | M | draft | 4158 | ok |
 | [第 20 章　六个维度，一个都不能省](20-six-dimensions/index.md) | M | draft | 3699 | ok |
+| [第 21 章　先写下主张，再跑数据](21-write-the-claim-first/index.md) | M | outline | 11 | LOW |
+| [第 22 章　要矩阵，不要一个点](22-matrix-not-a-point/index.md) | M | outline | 10 | LOW |
+| [第 23 章　语料算术：为什么是二十道](23-the-corpus-arithmetic/index.md) | M | outline | 13 | LOW |
+| [第 24 章　重复买不来把握度](24-tasks-not-repetitions/index.md) | D | outline | 10 | LOW |
+| [第 25 章　一个项目的九步：把整条经过读回来](25-the-milestone-arc/index.md) | M | outline | 17 | LOW |
+| [第 26 章　第二个 harness 抓出三个假设](26-a-second-harness/index.md) | M | outline | 11 | LOW |
 
-21 页 · 状态: draft 21 · 证据: D 4, M 6, M/D 2, M/R 3, R 4, R/M 1, — 1
+27 页 · 状态: draft 21, outline 6 · 证据: D 5, M 11, M/D 2, M/R 3, R 4, R/M 1, — 1
 <!-- progress:end -->
 
 证据一栏怎么读：`M` 测量（数字来自钉住的伴随仓库里提交过的报告），`D` 演示（能跑的命令），`R` 文献（纯路由），`—` 本页不测量任何东西。

@@ -33,4 +33,12 @@
 - [Chapter 19 — Grade by Tests First, Judges Last](19-graders/index.md)
 - [Chapter 20 — Six Dimensions, None Optional](20-six-dimensions/index.md)
 
+# Part IV — Designing the experiment
+- [Chapter 21 — Write the Claim Before the Run](21-write-the-claim-first/index.md)
+- [Chapter 22 — A Matrix, Not a Point](22-matrix-not-a-point/index.md)
+- [Chapter 23 — The Corpus Arithmetic: Why Twenty Tasks](23-the-corpus-arithmetic/index.md)
+- [Chapter 24 — Repetitions Do Not Buy Power](24-tasks-not-repetitions/index.md)
+- [Chapter 25 — One Project, Nine Milestones: The Whole Run Read Back](25-the-milestone-arc/index.md)
+- [Chapter 26 — A Second Harness Catches Three Assumptions](26-a-second-harness/index.md)
+
 - [Progress](progress.md)

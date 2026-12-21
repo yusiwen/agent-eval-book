@@ -34,8 +34,14 @@ Chinese; code, tables and blockquotes are not counted.
 | [Chapter 18 — The Budget Is Specification](18-budget-is-specification/index.md) | M | draft | 2623 | ok |
 | [Chapter 19 — Grade by Tests First, Judges Last](19-graders/index.md) | M | draft | 2865 | ok |
 | [Chapter 20 — Six Dimensions, None Optional](20-six-dimensions/index.md) | M | draft | 2536 | ok |
+| [Chapter 21 — Write the Claim Before the Run](21-write-the-claim-first/index.md) | M | outline | 10 | LOW |
+| [Chapter 22 — A Matrix, Not a Point](22-matrix-not-a-point/index.md) | M | outline | 9 | LOW |
+| [Chapter 23 — The Corpus Arithmetic: Why Twenty Tasks](23-the-corpus-arithmetic/index.md) | M | outline | 10 | LOW |
+| [Chapter 24 — Repetitions Do Not Buy Power](24-tasks-not-repetitions/index.md) | D | outline | 9 | LOW |
+| [Chapter 25 — One Project, Nine Milestones: The Whole Run Read Back](25-the-milestone-arc/index.md) | M | outline | 13 | LOW |
+| [Chapter 26 — A Second Harness Catches Three Assumptions](26-a-second-harness/index.md) | M | outline | 10 | LOW |
 
-21 pages · status: draft 21 · evidence: D 4, M 6, M/D 2, M/R 3, R 4, R/M 1, — 1
+27 pages · status: draft 21, outline 6 · evidence: D 5, M 11, M/D 2, M/R 3, R 4, R/M 1, — 1
 <!-- progress:end -->
 
 How to read the evidence column: `M` measured (a number from a committed report in the

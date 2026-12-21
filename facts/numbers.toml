@@ -1332,3 +1332,287 @@ kind = "companion"
 source = "references/evidence.md"
 sha256 = "fb8a79eb078d40143fb3b3a947da1a2d4d49d8be3b9a0db0011b7d8fc6d2541d"
 note = "evidence.md §5: about 2% of human time"
+
+# --- Chapter 21: the claim before the run (companion PLAN) ----------------------
+
+[[number]]
+key = "plan_claim_flat"
+value = "corpus insufficient"
+kind = "companion"
+source = "PLAN.md"
+sha256 = "31a895335b2ae9051750d31a8e9f5b54a2c53b58c10e868760de74c6d9660fd3"
+note = "PLAN M4 lesson: the flat-result sentence"
+
+[[number]]
+key = "plan_claim_never"
+value = "models equivalent"
+kind = "companion"
+source = "PLAN.md"
+sha256 = "31a895335b2ae9051750d31a8e9f5b54a2c53b58c10e868760de74c6d9660fd3"
+note = "PLAN M4 lesson: the flat-result sentence"
+
+# --- Chapter 22: a matrix not a point (booklab.batches + PLAN) -----------------
+
+[[number]]
+key = "batch_sources"
+value = "4"
+kind = "booklab"
+source = "booklab.batches"
+
+[[number]]
+key = "batch_surviving"
+value = "3"
+kind = "booklab"
+source = "booklab.batches"
+
+[[number]]
+key = "batch_rows_b2"
+value = "4"
+kind = "booklab"
+source = "booklab.batches"
+
+[[number]]
+key = "batch_rows_b3"
+value = "4"
+kind = "booklab"
+source = "booklab.batches"
+
+[[number]]
+key = "batch_rows_b4"
+value = "20"
+kind = "booklab"
+source = "booklab.batches"
+
+[[number]]
+key = "batch_rows_merged"
+value = "32"
+kind = "booklab"
+source = "booklab.batches"
+
+[[number]]
+key = "batch_rows_surviving"
+value = "28"
+kind = "booklab"
+source = "booklab.batches"
+
+[[number]]
+key = "batch_matched"
+value = "28/32"
+kind = "booklab"
+source = "booklab.batches"
+
+[[number]]
+key = "plan_m4_attempts"
+value = "48"
+kind = "companion"
+source = "PLAN.md"
+sha256 = "31a895335b2ae9051750d31a8e9f5b54a2c53b58c10e868760de74c6d9660fd3"
+note = "PLAN M4 row: 48 attempts"
+
+# --- Chapter 23: the corpus arithmetic (booklab.power + PLAN) -----------------
+
+[[number]]
+key = "pow_threshold"
+value = "6"
+kind = "booklab"
+source = "booklab.power"
+
+[[number]]
+key = "pow_n_q10"
+value = "60"
+kind = "booklab"
+source = "booklab.power"
+
+[[number]]
+key = "pow_n_q20"
+value = "30"
+kind = "booklab"
+source = "booklab.power"
+
+[[number]]
+key = "pow_n_q30"
+value = "20"
+kind = "booklab"
+source = "booklab.power"
+
+[[number]]
+key = "pow_n_q50"
+value = "12"
+kind = "booklab"
+source = "booklab.power"
+
+[[number]]
+key = "pow_authored"
+value = "200"
+kind = "booklab"
+source = "booklab.power"
+
+[[number]]
+key = "pow_expected_12"
+value = "3.6"
+kind = "booklab"
+source = "booklab.power"
+
+[[number]]
+key = "pow_headroom_rate"
+value = "10%"
+kind = "booklab"
+source = "booklab.power"
+
+[[number]]
+key = "plan_headroom_rate"
+value = "10%"
+kind = "companion"
+source = "PLAN.md"
+sha256 = "31a895335b2ae9051750d31a8e9f5b54a2c53b58c10e868760de74c6d9660fd3"
+note = "PLAN: headroom appeared in roughly 10% of written tasks"
+
+[[number]]
+key = "plan_headroom_two"
+value = "2"
+kind = "companion"
+source = "PLAN.md"
+sha256 = "31a895335b2ae9051750d31a8e9f5b54a2c53b58c10e868760de74c6d9660fd3"
+note = "PLAN: 2 in the 18"
+
+[[number]]
+key = "plan_tasks_written"
+value = "18"
+kind = "companion"
+source = "PLAN.md"
+sha256 = "31a895335b2ae9051750d31a8e9f5b54a2c53b58c10e868760de74c6d9660fd3"
+note = "PLAN: 2 in the 18"
+
+# --- Chapter 24: repetitions do not buy power (booklab.resample) --------------
+
+[[number]]
+key = "res_w200"
+value = "0.167"
+kind = "booklab"
+source = "booklab.resample"
+
+[[number]]
+key = "res_w2000"
+value = "0.208"
+kind = "booklab"
+source = "booklab.resample"
+
+[[number]]
+key = "res_drift"
+value = "0.042"
+kind = "booklab"
+source = "booklab.resample"
+
+[[number]]
+key = "res_p"
+value = "1.000"
+kind = "booklab"
+source = "booklab.resample"
+
+[[number]]
+key = "res_wrong_p"
+value = "0.688"
+kind = "booklab"
+source = "booklab.resample"
+
+# --- Chapter 25: the milestone arc (booklab.milestones) -----------------------
+
+[[number]]
+key = "ms_count"
+value = "9"
+kind = "booklab"
+source = "booklab.milestones"
+
+[[number]]
+key = "ms_done"
+value = "9"
+kind = "booklab"
+source = "booklab.milestones"
+
+[[number]]
+key = "ms_days"
+value = "30"
+kind = "booklab"
+source = "booklab.milestones"
+
+[[number]]
+key = "ms_reports_dirs"
+value = "9"
+kind = "booklab"
+source = "booklab.milestones"
+
+[[number]]
+key = "ms_reports_json"
+value = "18"
+kind = "booklab"
+source = "booklab.milestones"
+
+[[number]]
+key = "ms_m1_attempts"
+value = "108"
+kind = "booklab"
+source = "booklab.milestones"
+
+[[number]]
+key = "ms_grep"
+value = "9"
+kind = "booklab"
+source = "booklab.milestones"
+
+# --- Chapter 26: a second harness (booklab.adapters + PLAN) -------------------
+
+[[number]]
+key = "ad_adapters"
+value = "2"
+kind = "booklab"
+source = "booklab.adapters"
+
+[[number]]
+key = "ad_contract"
+value = "5"
+kind = "booklab"
+source = "booklab.adapters"
+
+[[number]]
+key = "ad_tinycode_mic"
+value = "True"
+kind = "booklab"
+source = "booklab.adapters"
+
+[[number]]
+key = "ad_opencode_mic"
+value = "False"
+kind = "booklab"
+source = "booklab.adapters"
+
+[[number]]
+key = "ad_stop_map"
+value = "stop -> final"
+kind = "booklab"
+source = "booklab.adapters"
+
+[[number]]
+key = "ad_tc_steps"
+value = "28"
+kind = "booklab"
+source = "booklab.adapters"
+
+[[number]]
+key = "ad_oc_steps"
+value = "5"
+kind = "booklab"
+source = "booklab.adapters"
+
+[[number]]
+key = "ad_steps_ratio"
+value = "5.6x"
+kind = "booklab"
+source = "booklab.adapters"
+
+[[number]]
+key = "plan_m5_version"
+value = "v2.3.2"
+kind = "companion"
+source = "PLAN.md"
+sha256 = "31a895335b2ae9051750d31a8e9f5b54a2c53b58c10e868760de74c6d9660fd3"
+note = "PLAN M5: OpenCode v2.3.2"
