@@ -25,8 +25,12 @@ repository for measured numbers, `booklab/` for the book's own arithmetic.
 ## Verify it
 
 ```bash
-bash scripts/verify.sh     # gate selftest → number markers → number sources → gate → labs → build
+bash scripts/verify.sh     # gate + numbers selftests → markers → sources → gate → labs → build
 ```
+
+Where the book stands is `src/en/progress.md` / `src/zh/progress.md`: a generated table
+of each page's status, evidence badge, prose length and band, rewritten by
+`python3 scripts/probe.py --progress` and checked by the gate.
 
 The companion is pinned in `facts/pins.toml` (`../agent-harness-eval` at `87c4dc8`). Put it
 there, or set `AGENT_HARNESS_EVAL=/path/to/agent-harness-eval`.
@@ -40,6 +44,7 @@ labs/NN-slug/labN_*.py    runnable labs; exit code is the verdict
 facts/                    numbers.toml (pinned numbers), refs.toml, pending.toml, pins.toml
 data/terms.tsv            bilingual term table
 scripts/                  gate.py, probe.py, expand-numbers.py, check-numbers.py, build/serve/verify
+src/*/progress.md         the generated status table (hand-written framing only)
 AUTHORING.md, REVIEW.md   the writing contract and the cold-read checklist
 ```
 

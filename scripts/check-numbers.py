@@ -44,13 +44,94 @@ def run(cmd: str, cwd: Path) -> tuple[int, str]:
     return proc.returncode, proc.stdout + proc.stderr
 
 
+def _records(path: Path, table: str) -> tuple[list[dict], list[str]]:
+    if not path.exists():
+        return [], [f"{path.name} is missing"]
+    try:
+        data = tomllib.loads(path.read_text(encoding="utf-8"))
+    except tomllib.TOMLDecodeError as exc:
+        return [], [f"{path.name}: {exc}"]
+    return data.get(table, []), []
+
+
+def validate_refs(root: Path) -> list[str]:
+    """Every literature record carries the fields a citation needs to be checkable."""
+    out: list[str] = []
+    refs, errors = _records(root / "facts" / "refs.toml", "ref")
+    out.extend(errors)
+    for rec in refs:
+        rid = rec.get("id") or "?"
+        for field in ("id", "citation", "scope", "rechecked"):
+            if not str(rec.get(field, "")).strip():
+                out.append(f"refs.toml: {rid} is missing {field}")
+        rechecked = str(rec.get("rechecked", ""))
+        if rechecked and not (len(rechecked) == 10 and rechecked[4] == "-" and rechecked[7] == "-"):
+            out.append(f"refs.toml: {rid} rechecked {rechecked!r} is not YYYY-MM-DD")
+    return out
+
+
+def validate_pending(root: Path) -> list[str]:
+    """Every pending source names what it would support and what is still unchecked."""
+    out: list[str] = []
+    pending, errors = _records(root / "facts" / "pending.toml", "pending")
+    out.extend(errors)
+    for rec in pending:
+        pid = rec.get("id") or "?"
+        for field in ("id", "what", "why_pending"):
+            if not str(rec.get(field, "")).strip():
+                out.append(f"pending.toml: {pid} is missing {field}")
+    return out
+
+
+def selftest() -> int:
+    import tempfile
+
+    failures = 0
+
+    def expect(label: str, needles: list[str], files: dict[str, str]) -> None:
+        nonlocal failures
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "facts").mkdir()
+            for name, text in files.items():
+                (root / "facts" / name).write_text(text, encoding="utf-8")
+            found = validate_refs(root) + validate_pending(root)
+            ok = not found if not needles else all(any(n in line for line in found) for n in needles)
+            if ok:
+                print(f"ok   {label}")
+            else:
+                print(f"FAIL {label}: reported {found}")
+                failures += 1
+
+    good = {
+        "refs.toml": '[[ref]]\nid = "r"\ncitation = "c"\nscope = "s"\nrechecked = "2026-12-21"\n',
+        "pending.toml": '[[pending]]\nid = "p"\nwhat = "w"\nwhy_pending = "why"\n',
+    }
+    expect("a clean refs/pending pair passes", [], good)
+    expect("a ref without a scope is reported", ["missing scope"],
+           {"refs.toml": '[[ref]]\nid = "r"\ncitation = "c"\nrechecked = "2026-12-21"\n',
+            "pending.toml": good["pending.toml"]})
+    expect("a ref with a malformed recheck date is reported", ["YYYY-MM-DD"],
+           {"refs.toml": '[[ref]]\nid = "r"\ncitation = "c"\nscope = "s"\nrechecked = "Dec 21"\n',
+            "pending.toml": good["pending.toml"]})
+    expect("a pending source with no reason is reported", ["missing why_pending"],
+           {"refs.toml": good["refs.toml"],
+            "pending.toml": '[[pending]]\nid = "p"\nwhat = "w"\n'})
+    expect("missing files are reported", ["refs.toml is missing", "pending.toml is missing"], {})
+    return 1 if failures else 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--allow-missing-sibling", action="store_true",
                     help="skip companion checks when the companion is not checked out")
     ap.add_argument("--quiet", action="store_true")
-    ap.add_argument("--check-pin", action="store_true", default=True)
+    ap.add_argument("--selftest", action="store_true",
+                    help="prove the refs/pending validators can fail")
     args = ap.parse_args()
+
+    if args.selftest:
+        return selftest()
 
     companion, pinned = pins()
     have_sibling = companion.is_dir()
@@ -73,6 +154,9 @@ def main() -> int:
         print("[FAIL] facts/numbers.toml is missing", file=sys.stderr)
         return 1
     records = tomllib.loads(path.read_text(encoding="utf-8")).get("number", [])
+
+    errors.extend(validate_refs(ROOT))
+    errors.extend(validate_pending(ROOT))
 
     checked = skipped = 0
     for rec in records:
@@ -133,6 +217,9 @@ def main() -> int:
         return 1
     if not args.quiet:
         print(f"number sources: {checked} checked, {skipped} skipped, 0 failed")
+        refs, _ = _records(ROOT / "facts" / "refs.toml", "ref")
+        pending, _ = _records(ROOT / "facts" / "pending.toml", "pending")
+        print(f"refs/pending: {len(refs)} ref(s) validated, {len(pending)} pending source(s) listed")
     return 0
 
 

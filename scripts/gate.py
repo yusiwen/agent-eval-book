@@ -36,6 +36,11 @@ BANDS = {
 }
 HANZI = re.compile(r"[\u4e00-\u9fff]")
 CODE_RE = re.compile(r"```.*?```", re.S)
+LAB_RE = re.compile(r"^labs/[0-9]{2}-[a-z0-9]+(?:-[a-z0-9]+)*/lab[0-9]+_[a-z0-9_]+\.py$")
+DEEP_FACTOR = 1.15
+HIGH_FACTOR = 1.35
+PROGRESS_START = "<!-- progress:start -->"
+PROGRESS_END = "<!-- progress:end -->"
 
 SKELETON = {
     "en": {
@@ -81,6 +86,8 @@ def problems_structure(root: Path) -> list[str]:
             page = path.parent / target
             if not page.exists():
                 out.append(f"{lang}: SUMMARY links a missing page {target}")
+            if target == "progress.md":
+                continue
             slug = Path(target).parent.name
             if not SLUG_RE.match(slug):
                 out.append(f"{lang}: bad slug {slug!r}")
@@ -147,6 +154,16 @@ def problems_front(root: Path) -> list[str]:
             out.append(f"{page.relative_to(root)}: header needs <!-- evidence: M | D | R | ... -->")
         elif evidence not in EVIDENCE:
             out.append(f"{page.relative_to(root)}: unknown evidence badge {evidence!r}")
+        slug = page.parent.name
+        lab = fields.get("lab")
+        if kind_of(slug) == "chapter":
+            if lab is None:
+                out.append(
+                    f"{page.relative_to(root)}: chapter header needs "
+                    "<!-- lab: labs/<slug>/labN_*.py | none -->"
+                )
+            elif lab != "none" and not LAB_RE.match(lab):
+                out.append(f"{page.relative_to(root)}: bad lab declaration {lab!r}")
     return out
 
 
@@ -172,6 +189,17 @@ def prose(text: str) -> str:
 def count(lang: str, text: str) -> int:
     body = prose(text)
     return len(HANZI.findall(body)) if lang == "zh" else len(body.split())
+
+
+def band_label(n: int, band: tuple[int, int]) -> str:
+    low, high = band
+    if n < low:
+        return "LOW"
+    if n <= high:
+        return "ok"
+    if n <= int(high * DEEP_FACTOR):
+        return "deep"
+    return "HIGH"
 
 
 def problems_length(root: Path) -> list[str]:
@@ -331,6 +359,119 @@ def problems_numbers(root: Path) -> list[str]:
     return out
 
 
+def problems_labs(root: Path) -> list[str]:
+    """Lab declarations and lab files agree.
+
+    A chapter declares its lab in the header (`<!-- lab: labs/<slug>/labN_*.py -->`
+    or `none`); both editions must carry the same declaration. Every declared file
+    must exist under its own chapter's directory, and every lab file in the tree
+    must be declared by exactly one chapter — an orphan lab is a program with no
+    reader, and a declared one that is missing is a promise with no program.
+    """
+    out: list[str] = []
+    declared: dict[str, str] = {}
+    for page in sorted((root / "src" / "en").glob("*/index.md")):
+        slug = page.parent.name
+        lab = front(page.read_text(encoding="utf-8")).get("lab")
+        other = root / "src" / "zh" / slug / "index.md"
+        other_lab = front(other.read_text(encoding="utf-8")).get("lab") if other.exists() else None
+        if lab != other_lab:
+            out.append(f"{slug}: lab declaration differs between editions (en {lab!r}, zh {other_lab!r})")
+        if not lab or lab == "none":
+            continue
+        if not lab.startswith(f"labs/{slug}/"):
+            out.append(f"{slug}: declared lab {lab!r} is not under labs/{slug}/")
+        if not (root / lab).is_file():
+            out.append(f"{slug}: declared lab {lab} does not exist")
+        declared[lab] = slug
+    for lab in sorted((root / "labs").glob("*/lab*.py")):
+        rel = str(lab.relative_to(root))
+        if rel not in declared:
+            out.append(f"{rel}: lab file is not declared by any chapter")
+    return out
+
+
+PROGRESS_LABELS = {
+    "en": {
+        "heading": "# Progress",
+        "page": "Page", "evidence": "Evidence", "status": "Status",
+        "units": "Units", "band": "Band",
+        "pages": "pages", "status_word": "status", "evidence_word": "evidence",
+    },
+    "zh": {
+        "heading": "# 进度",
+        "page": "页面", "evidence": "证据", "status": "状态",
+        "units": "字数", "band": "档位",
+        "pages": "页", "status_word": "状态", "evidence_word": "证据",
+    },
+}
+
+
+def _title_of(text: str, fallback: str) -> str:
+    for line in text.splitlines():
+        if line.startswith("# "):
+            return line[2:].strip()
+    return fallback
+
+
+def render_progress(root: Path, lang: str) -> str:
+    """The generated block of `src/<lang>/progress.md` — one table, derived counts."""
+    labels = PROGRESS_LABELS[lang]
+    rows: list[str] = []
+    status_tally: dict[str, int] = {}
+    evidence_tally: dict[str, int] = {}
+    pages = sorted((root / "src" / lang).glob("*/index.md"))
+    for page in pages:
+        slug = page.parent.name
+        text = page.read_text(encoding="utf-8")
+        fields = front(text)
+        status = fields.get("status", "?")
+        evidence = fields.get("evidence", "?")
+        band = BANDS[kind_of(slug)]
+        n = count(lang, text)
+        label = "n/a" if band is None else band_label(n, band[lang])
+        title = _title_of(text, slug).replace("|", "\\|")
+        rows.append(f"| [{title}]({slug}/index.md) | {evidence} | {status} | {n} | {label} |")
+        status_tally[status] = status_tally.get(status, 0) + 1
+        evidence_tally[evidence] = evidence_tally.get(evidence, 0) + 1
+    lines = [
+        f"| {labels['page']} | {labels['evidence']} | {labels['status']} | {labels['units']} | {labels['band']} |",
+        "| --- | --- | --- | --- | --- |",
+    ]
+    lines.extend(rows)
+    status_part = ", ".join(f"{k} {v}" for k, v in sorted(status_tally.items()))
+    evidence_part = ", ".join(f"{k} {v}" for k, v in sorted(evidence_tally.items()))
+    lines.append("")
+    lines.append(
+        f"{len(rows)} {labels['pages']} · {labels['status_word']}: {status_part}"
+        f" · {labels['evidence_word']}: {evidence_part}"
+    )
+    return "\n".join(lines)
+
+
+def problems_progress(root: Path) -> list[str]:
+    """The progress page exists and its generated block equals what the tree says now.
+
+    The block is the one page nobody types: regenerate it with
+    `scripts/probe.py --progress` after the last chapter edit of a commit.
+    """
+    out: list[str] = []
+    for lang in LANGS:
+        path = root / "src" / lang / "progress.md"
+        if not path.exists():
+            out.append(f"missing src/{lang}/progress.md (run scripts/probe.py --progress)")
+            continue
+        text = path.read_text(encoding="utf-8")
+        if PROGRESS_START not in text or PROGRESS_END not in text:
+            out.append(f"src/{lang}/progress.md: progress markers are missing")
+            continue
+        current = text.split(PROGRESS_START, 1)[1].split(PROGRESS_END, 1)[0].strip("\n")
+        expected = render_progress(root, lang).strip("\n")
+        if current != expected:
+            out.append(f"src/{lang}/progress.md: generated block is out of date (run scripts/probe.py --progress)")
+    return out
+
+
 CHECKS = {
     "structure": problems_structure,
     "front": problems_front,
@@ -339,6 +480,8 @@ CHECKS = {
     "terms": problems_terms,
     "skeleton": problems_skeleton,
     "numbers": problems_numbers,
+    "labs": problems_labs,
+    "progress": problems_progress,
 }
 
 
@@ -367,17 +510,24 @@ def body_for(lang: str, filler: str = "word") -> str:
 
 
 def _write_tree(root: Path, *, status="draft", body=None, en=True, code=None,
-                evidence="M", markers=("t",), drop_point=False, bad_key=False) -> None:
+                evidence="M", markers=("t",), drop_point=False, bad_key=False,
+                lab="labs/01-a-thing/lab1_thing.py", orphan_lab=False,
+                terms_text=None, stale_progress=False) -> None:
     for lang in LANGS:
         summary = root / "src" / lang / "SUMMARY.md"
         summary.parent.mkdir(parents=True, exist_ok=True)
+        entry = "- [x](01-a-thing/index.md)\n"
+        progress_link = "- [p](progress.md)\n"
         if en or lang == "zh":
-            summary.write_text("# Summary\n- [x](01-a-thing/index.md)\n", encoding="utf-8")
+            summary.write_text("# Summary\n" + entry + progress_link, encoding="utf-8")
         else:
-            summary.write_text("# Summary\n", encoding="utf-8")
+            summary.write_text("# Summary\n" + progress_link, encoding="utf-8")
         page = root / "src" / lang / "01-a-thing" / "index.md"
         page.parent.mkdir(parents=True, exist_ok=True)
-        text = f"<!-- status: {status} -->\n<!-- evidence: {evidence} -->\n\n# Chapter 1 — X\n\n"
+        head = f"<!-- status: {status} -->\n<!-- evidence: {evidence} -->\n"
+        if lab is not None:
+            head += f"<!-- lab: {lab} -->\n"
+        text = head + "\n# Chapter 1 — X\n\n"
         text += body if body is not None else body_for(lang)
         if drop_point and lang == "en":
             text = text.replace("### Point 2 · second point", "### Second point")
@@ -394,10 +544,27 @@ def _write_tree(root: Path, *, status="draft", body=None, en=True, code=None,
         (root / "src" / "en" / "01-a-thing" / "index.md").unlink()
     terms = root / "data" / "terms.tsv"
     terms.parent.mkdir(parents=True, exist_ok=True)
-    terms.write_text("zh\ten\n测试\tTest\n", encoding="utf-8")
+    terms.write_text(terms_text or "zh\ten\n测试\tTest\n", encoding="utf-8")
     facts = root / "facts" / "numbers.toml"
     facts.parent.mkdir(parents=True, exist_ok=True)
     facts.write_text('[[number]]\nkey = "t"\nvalue = "1"\nkind = "literature"\n', encoding="utf-8")
+    if lab and lab != "none" and not lab.endswith("missing.py"):
+        lab_path = root / lab
+        lab_path.parent.mkdir(parents=True, exist_ok=True)
+        lab_path.write_text("print('ok')\n", encoding="utf-8")
+    if orphan_lab:
+        orphan = root / "labs" / "01-a-thing" / "lab9_orphan.py"
+        orphan.parent.mkdir(parents=True, exist_ok=True)
+        orphan.write_text("print('orphan')\n", encoding="utf-8")
+    for lang in LANGS:
+        block = render_progress(root, lang)
+        if stale_progress:
+            block = block.replace("| M |", "| R |")
+        progress = root / "src" / lang / "progress.md"
+        progress.write_text(
+            "# Progress\n\n" + PROGRESS_START + "\n" + block + "\n" + PROGRESS_END + "\n",
+            encoding="utf-8",
+        )
 
 
 def selftest() -> int:
@@ -425,7 +592,31 @@ def selftest() -> int:
     expect("an unknown number key is reported", "numbers", "unknown number key", bad_key=True)
     expect("marker parity between editions is reported", "numbers", "markers differ",
            markers=("t", "other"))
+    expect("a duplicate glossary term is reported", "terms", "duplicate",
+           terms_text="zh\ten\n测试\tTest\n测试\tDup\n")
+    expect("a declared lab that does not exist is reported", "labs", "does not exist",
+           lab="labs/01-a-thing/lab1_missing.py")
+    expect("an undeclared lab file is reported", "labs", "not declared", orphan_lab=True)
+    expect("a stale progress page is reported", "progress", "out of date", stale_progress=True)
 
+    # The shape that cost a sibling book its five appendices: a link written without a
+    # list marker, glued to the line above. mdBook swallows it into the previous entry.
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        _write_tree(root)
+        for lang in LANGS:
+            summary = root / "src" / lang / "SUMMARY.md"
+            summary.write_text(
+                "# Summary\n- [x](01-a-thing/index.md)\n[y](progress.md)\n",
+                encoding="utf-8",
+            )
+        found = problems_structure(root)
+        if any("without a list marker" in line for line in found):
+            print("ok   a SUMMARY link glued to the line above is reported")
+        else:
+            print(f"FAIL glued SUMMARY link: check reported {found}")
+            failures += 1
+    # And the clean tree must pass everything, or the checks above prove nothing.
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         _write_tree(root)

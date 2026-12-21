@@ -1,5 +1,6 @@
 <!-- status: draft -->
 <!-- evidence: D -->
+<!-- lab: labs/02-run-it-yourself/lab2_run_it_yourself.py -->
 
 # Chapter 2 — Run It Yourself, Offline
 

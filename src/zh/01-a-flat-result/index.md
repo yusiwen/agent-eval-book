@@ -1,5 +1,6 @@
 <!-- status: draft -->
 <!-- evidence: M -->
+<!-- lab: labs/01-a-flat-result/lab1_recount.py -->
 
 # 第 1 章　一次真实的无差别结果
 

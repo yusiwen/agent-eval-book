@@ -21,8 +21,9 @@ run() {
 
 # The selftest runs first: a checker that has quietly stopped being able to fail reports
 # success for every step after it.
-run "gate selftest"  $PY scripts/gate.py --selftest
-run "number markers" $PY scripts/expand-numbers.py --check --quiet
+run "gate selftest"   $PY scripts/gate.py --selftest
+run "numbers selftest" $PY scripts/check-numbers.py --selftest
+run "number markers"  $PY scripts/expand-numbers.py --check --quiet
 
 if [ -d ../agent-harness-eval ]; then
   run "number sources" $PY scripts/check-numbers.py --quiet
@@ -56,6 +57,8 @@ assert "test \"\$(ls book/en/*/index.html | wc -l)\" = \"\$(ls book/zh/*/index.h
 assert "test \"\$(ls book/en/*/index.html | wc -l)\" = \"\$(ls src/en/*/index.md | wc -l)\"" "every en page reached the site"
 assert "test \"\$(ls book/zh/*/index.html | wc -l)\" = \"\$(ls src/zh/*/index.md | wc -l)\"" "every zh page reached the site"
 assert "grep -q '63.5' book/en/01-a-flat-result/index.html" "chapter 1 carries an expanded number"
+assert "test -f book/en/progress.html && test -f book/zh/progress.html" "progress page in both builds"
+assert "grep -q '01-a-flat-result' book/en/progress.html && grep -q '01-a-flat-result' book/zh/progress.html" "progress table links the pages"
 
 echo
 if [ "$FAIL" -ne 0 ]; then

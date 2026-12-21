@@ -88,16 +88,22 @@ preface is exempt from the skeleton.
 
 ## 4. Front matter and evidence badge
 
-First two lines of every page:
+First lines of every page:
 
 ```
 <!-- status: outline | draft | review | done -->
 <!-- evidence: M | D | R | M/R | M/D | R/D | M/R/D | — -->
+<!-- lab: labs/NN-slug/labN_name.py | none -->
 ```
 
 - `status`: only `draft` and beyond are measured against the length band.
 - `evidence`: `M` measured (a committed report number), `D` demo (a runnable command),
   `R` route (literature only), `—` for a page that measures nothing (the preface).
+- `lab` (required on every chapter, meaning every `NN-` page except the preface): the
+  path of the chapter's lab under `labs/<slug>/`, or `none` when the chapter declares
+  no program. Both editions carry the identical declaration; the gate fails on a
+  mismatch, on a declared file that does not exist, and on a lab file no chapter
+  declares.
 
 ## 5. Length band — prose only
 
@@ -139,7 +145,10 @@ The English floor is tight on chapter 1 — a rewrite should aim 1,900 and up.
 - A lab lives at `labs/NN-slug/labN_*.py`, runs with no arguments (or the one declared
   in the chapter), prints the numbers its chapter claims, and exits non-zero on
   mismatch. The exit code is the only verdict.
-- A paper exercise carries `labs/NN-slug/NO_CODE.md` instead of a script.
+- A paper exercise carries `labs/NN-slug/NO_CODE.md` instead of a script, and the
+  chapter's header line says `<!-- lab: none -->`.
+- The chapter header declares the lab (`<!-- lab: labs/<slug>/labN_name.py -->`);
+  gate check `labs` enforces declared == existing in both editions.
 - `scripts/verify.sh` runs every `labs/*/lab*.py`.
 
 ## 8. Figures
@@ -155,11 +164,27 @@ one geometry with two label editions). Never an external SVG through `<img>`.
   other chapters, `AUTHORING.md`, `REVIEW.md`.
 - A chapter that needs a fact edited reports it; it does not edit `facts/`.
 
+## 9b. The progress pages
+
+`src/en/progress.md` and `src/zh/progress.md` carry hand-written framing prose and one
+generated block between `<!-- progress:start -->` and `<!-- progress:end -->` — a table
+of every page's title, evidence, status, prose units and band label, plus a one-line
+tally. Never edit the block by hand:
+
+```bash
+env -u PYTHONPATH python3 scripts/probe.py --progress
+```
+
+Run it **after the last chapter edit of a commit** (any edit to a page's status, title
+or length changes the block). Gate check `progress` compares the block with what the
+tree says now and fails with the command to re-run.
+
 ## 10. Acceptance
 
 ```bash
-bash scripts/verify.sh          # gate selftest → numbers → gate → labs → build
-env -u PYTHONPATH python3 scripts/probe.py   # per-page counts and band labels
+bash scripts/verify.sh          # gate + numbers selftests → markers → sources → gate → labs → build
+env -u PYTHONPATH python3 scripts/probe.py             # per-page counts and band labels
+env -u PYTHONPATH python3 scripts/probe.py --progress  # regenerate both progress pages
 ```
 
 Green is the definition of done. On red, read the class: `structure`, `front`,

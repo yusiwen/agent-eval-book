@@ -1,5 +1,6 @@
 <!-- status: draft -->
 <!-- evidence: D -->
+<!-- lab: labs/02-run-it-yourself/lab2_run_it_yourself.py -->
 
 # 第 2 章　先把它跑起来：零花费的第一次测量
 
