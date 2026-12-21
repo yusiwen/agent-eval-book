@@ -1616,3 +1616,217 @@ kind = "companion"
 source = "PLAN.md"
 sha256 = "31a895335b2ae9051750d31a8e9f5b54a2c53b58c10e868760de74c6d9660fd3"
 note = "PLAN M5: OpenCode v2.3.2"
+
+# --- Chapter 27: flat has three meanings (heval paired + compare) --------------
+
+[[number]]
+key = "paired_m7_tasks"
+value = "16"
+kind = "command"
+source = "python3 -m heval paired reports/m7-2026-11-24/arm-flash.json reports/m7-2026-11-24/arm-glm.json"
+cwd = "companion"
+
+[[number]]
+key = "paired_not_comparable"
+value = "Not comparable"
+kind = "command"
+source = "python3 -m heval compare reports/m4-2026-11-21/report.json reports/m5-2026-11-22/merged.json"
+cwd = "companion"
+
+# --- Chapter 28: failure classes (heval headroom on m6 + m7) ------------------
+
+[[number]]
+key = "h6_headroom"
+value = "5"
+kind = "command"
+source = "python3 -m heval headroom reports/m6-2026-11-21/merged.json"
+cwd = "companion"
+
+[[number]]
+key = "h6_total"
+value = "15"
+kind = "command"
+source = "python3 -m heval headroom reports/m6-2026-11-21/merged.json"
+cwd = "companion"
+
+[[number]]
+key = "h6_wrong"
+value = "3"
+kind = "command"
+source = "python3 -m heval headroom reports/m6-2026-11-21/merged.json"
+cwd = "companion"
+
+[[number]]
+key = "h6_budget"
+value = "2"
+kind = "command"
+source = "python3 -m heval headroom reports/m6-2026-11-21/merged.json"
+cwd = "companion"
+
+[[number]]
+key = "h7_wrong"
+value = "1"
+kind = "command"
+source = "python3 -m heval headroom reports/m7-2026-11-24/merged.json"
+cwd = "companion"
+allow_exit = 1
+note = "exit 1 is the verdict: an arm is too saturated / below the floor"
+
+[[number]]
+key = "plan_m4_failed"
+value = "3 failed attempts"
+kind = "companion"
+source = "PLAN.md"
+sha256 = "31a895335b2ae9051750d31a8e9f5b54a2c53b58c10e868760de74c6d9660fd3"
+cwd = "PLAN M4 log row"
+
+[[number]]
+key = "plan_m4_zero_wrong"
+value = "0 wrong fixes"
+kind = "companion"
+source = "PLAN.md"
+sha256 = "31a895335b2ae9051750d31a8e9f5b54a2c53b58c10e868760de74c6d9660fd3"
+cwd = "PLAN M4 log row"
+
+[[number]]
+key = "m7_glm_stop"
+value = "timeout 3"
+kind = "companion"
+source = "reports/m7-2026-11-24/report.md"
+sha256 = "fadca9ba8c87b6e7c24f2d4c12d1058b297c26e684435ea5748db2a85aed6611"
+
+[[number]]
+key = "m7_flash_stop"
+value = "error 1"
+kind = "companion"
+source = "reports/m7-2026-11-24/report.md"
+sha256 = "fadca9ba8c87b6e7c24f2d4c12d1058b297c26e684435ea5748db2a85aed6611"
+
+# --- Chapter 29: whose latency is it (booklab.latency + PLAN) -----------------
+
+[[number]]
+key = "lat_flash_calls"
+value = "179"
+kind = "booklab"
+source = "booklab.latency"
+
+[[number]]
+key = "lat_flash_empty"
+value = "1"
+kind = "booklab"
+source = "booklab.latency"
+
+[[number]]
+key = "lat_flash_share"
+value = "3.5%"
+kind = "booklab"
+source = "booklab.latency"
+
+[[number]]
+key = "lat_flash_total"
+value = "563.5s"
+kind = "booklab"
+source = "booklab.latency"
+
+[[number]]
+key = "lat_glm_calls"
+value = "189"
+kind = "booklab"
+source = "booklab.latency"
+
+[[number]]
+key = "lat_glm_empty"
+value = "48"
+kind = "booklab"
+source = "booklab.latency"
+
+[[number]]
+key = "lat_glm_empty_s"
+value = "1533.9s"
+kind = "booklab"
+source = "booklab.latency"
+
+[[number]]
+key = "lat_glm_total_s"
+value = "2453.6s"
+kind = "booklab"
+source = "booklab.latency"
+
+[[number]]
+key = "lat_glm_share"
+value = "62.5%"
+kind = "booklab"
+source = "booklab.latency"
+
+[[number]]
+key = "lat_comp"
+value = "4096"
+kind = "booklab"
+source = "booklab.latency"
+
+[[number]]
+key = "plan_lat_share"
+value = "63%"
+kind = "companion"
+source = "PLAN.md"
+sha256 = "31a895335b2ae9051750d31a8e9f5b54a2c53b58c10e868760de74c6d9660fd3"
+
+[[number]]
+key = "plan_lat_streak"
+value = "331 s"
+kind = "companion"
+source = "PLAN.md"
+sha256 = "31a895335b2ae9051750d31a8e9f5b54a2c53b58c10e868760de74c6d9660fd3"
+
+[[number]]
+key = "plan_lat_budget"
+value = "420 s"
+kind = "companion"
+source = "PLAN.md"
+sha256 = "31a895335b2ae9051750d31a8e9f5b54a2c53b58c10e868760de74c6d9660fd3"
+
+[[number]]
+key = "plan_lat_81"
+value = "81-token"
+kind = "companion"
+source = "PLAN.md"
+sha256 = "31a895335b2ae9051750d31a8e9f5b54a2c53b58c10e868760de74c6d9660fd3"
+
+[[number]]
+key = "plan_issue_range"
+value = "#369\u2013#371"
+kind = "companion"
+source = "PLAN.md"
+sha256 = "31a895335b2ae9051750d31a8e9f5b54a2c53b58c10e868760de74c6d9660fd3"
+
+[[number]]
+key = "roman_steps_before"
+value = "16"
+kind = "companion"
+source = "PLAN.md"
+sha256 = "31a895335b2ae9051750d31a8e9f5b54a2c53b58c10e868760de74c6d9660fd3"
+cwd = "PLAN log: roman HOME/mise fix"
+
+[[number]]
+key = "roman_tokens_before"
+value = "117,127"
+kind = "companion"
+source = "PLAN.md"
+sha256 = "31a895335b2ae9051750d31a8e9f5b54a2c53b58c10e868760de74c6d9660fd3"
+cwd = "PLAN log: roman HOME/mise fix"
+
+[[number]]
+key = "roman_steps_after"
+value = "5"
+kind = "companion"
+source = "PLAN.md"
+sha256 = "31a895335b2ae9051750d31a8e9f5b54a2c53b58c10e868760de74c6d9660fd3"
+cwd = "PLAN log: roman HOME/mise fix"
+
+[[number]]
+key = "roman_tokens_after"
+value = "23,657"
+kind = "companion"
+source = "PLAN.md"
+sha256 = "31a895335b2ae9051750d31a8e9f5b54a2c53b58c10e868760de74c6d9660fd3"
+cwd = "PLAN log: roman HOME/mise fix"

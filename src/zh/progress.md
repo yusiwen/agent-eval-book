@@ -34,8 +34,12 @@
 | [第 24 章　重复买不来把握度](24-tasks-not-repetitions/index.md) | D | draft | 3876 | ok |
 | [第 25 章　一个项目的九步：把整条经过读回来](25-the-milestone-arc/index.md) | M | draft | 3970 | ok |
 | [第 26 章　第二个 harness 抓出三个假设](26-a-second-harness/index.md) | M | draft | 4104 | ok |
+| [第 27 章　平有三种](27-three-kinds-of-flat/index.md) | M | outline | 6 | LOW |
+| [第 28 章　解出数说不出原因：失败分类](28-failure-classes/index.md) | M | outline | 14 | LOW |
+| [第 29 章　延迟是谁的](29-whose-latency/index.md) | M | outline | 7 | LOW |
+| [第 30 章　审计一份评估：六个检查，三句话可以拒绝](30-audit-an-evaluation/index.md) | D | outline | 19 | LOW |
 
-27 页 · 状态: draft 27 · 证据: D 5, M 11, M/D 2, M/R 3, R 4, R/M 1, — 1
+31 页 · 状态: draft 27, outline 4 · 证据: D 6, M 14, M/D 2, M/R 3, R 4, R/M 1, — 1
 <!-- progress:end -->
 
 证据一栏怎么读：`M` 测量（数字来自钉住的伴随仓库里提交过的报告），`D` 演示（能跑的命令），`R` 文献（纯路由），`—` 本页不测量任何东西。

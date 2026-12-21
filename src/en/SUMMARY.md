@@ -41,4 +41,10 @@
 - [Chapter 25 — One Project, Nine Milestones: The Whole Run Read Back](25-the-milestone-arc/index.md)
 - [Chapter 26 — A Second Harness Catches Three Assumptions](26-a-second-harness/index.md)
 
+# Part V — Reading the result
+- [Chapter 27 — Flat Has Three Meanings](27-three-kinds-of-flat/index.md)
+- [Chapter 28 — A Solved Count Cannot Tell You Why: Failure Classes](28-failure-classes/index.md)
+- [Chapter 29 — Whose Latency Is It?](29-whose-latency/index.md)
+- [Chapter 30 — Audit an Evaluation, and Refuse Three Sentences](30-audit-an-evaluation/index.md)
+
 - [Progress](progress.md)

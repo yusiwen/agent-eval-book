@@ -40,8 +40,12 @@ Chinese; code, tables and blockquotes are not counted.
 | [Chapter 24 — Repetitions Do Not Buy Power](24-tasks-not-repetitions/index.md) | D | draft | 2571 | ok |
 | [Chapter 25 — One Project, Nine Milestones: The Whole Run Read Back](25-the-milestone-arc/index.md) | M | draft | 2772 | ok |
 | [Chapter 26 — A Second Harness Catches Three Assumptions](26-a-second-harness/index.md) | M | draft | 2670 | ok |
+| [Chapter 27 — Flat Has Three Meanings](27-three-kinds-of-flat/index.md) | M | outline | 8 | LOW |
+| [Chapter 28 — A Solved Count Cannot Tell You Why: Failure Classes](28-failure-classes/index.md) | M | outline | 13 | LOW |
+| [Chapter 29 — Whose Latency Is It?](29-whose-latency/index.md) | M | outline | 8 | LOW |
+| [Chapter 30 — Audit an Evaluation, and Refuse Three Sentences](30-audit-an-evaluation/index.md) | D | outline | 11 | LOW |
 
-27 pages · status: draft 27 · evidence: D 5, M 11, M/D 2, M/R 3, R 4, R/M 1, — 1
+31 pages · status: draft 27, outline 4 · evidence: D 6, M 14, M/D 2, M/R 3, R 4, R/M 1, — 1
 <!-- progress:end -->
 
 How to read the evidence column: `M` measured (a number from a committed report in the

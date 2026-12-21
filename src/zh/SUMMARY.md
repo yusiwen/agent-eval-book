@@ -41,4 +41,10 @@
 - [第 25 章　一个项目的九步：把整条经过读回来](25-the-milestone-arc/index.md)
 - [第 26 章　第二个 harness 抓出三个假设](26-a-second-harness/index.md)
 
+# 第 V 部分 — 读结果
+- [第 27 章　平有三种](27-three-kinds-of-flat/index.md)
+- [第 28 章　解出数说不出原因：失败分类](28-failure-classes/index.md)
+- [第 29 章　延迟是谁的](29-whose-latency/index.md)
+- [第 30 章　审计一份评估：六个检查，三句话可以拒绝](30-audit-an-evaluation/index.md)
+
 - [进度](progress.md)
