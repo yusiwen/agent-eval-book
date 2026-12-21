@@ -1,0 +1,34 @@
+<svg viewBox="0 0 800 344" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{figure-title}}">
+
+  <text class="fig-small" x="32" y="52" data-en="how the attempt ended" data-zh="这次尝试怎么结束">how the attempt ended</text>
+  <text class="fig-small" x="371" y="52" text-anchor="middle" data-en="the suite passed" data-zh="测试通过">the suite passed</text>
+  <text class="fig-small" x="639" y="52" text-anchor="middle" data-en="the suite failed" data-zh="测试不过">the suite failed</text>
+
+  <rect class="fig-box" x="32" y="70" width="200" height="95"/>
+  <text class="fig-label" x="132" y="104" text-anchor="middle" data-en="reached final" data-zh="走到 final">reached final</text>
+  <text class="fig-small" x="132" y="124" text-anchor="middle" data-en="agent gave an answer" data-zh="模型给出了回答">agent gave an answer</text>
+
+  <rect class="fig-box" x="32" y="175" width="200" height="95"/>
+  <text class="fig-label" x="132" y="206" text-anchor="middle" data-en="early stop" data-zh="提前结束">early stop</text>
+  <text class="fig-small" x="132" y="226" text-anchor="middle" data-en="step_limit, timeout," data-zh="步数用尽、超时">step_limit, timeout,</text>
+  <text class="fig-small" x="132" y="244" text-anchor="middle" data-en="budget, error" data-zh="预算、调用错误">budget, error</text>
+
+  <rect class="fig-box" x="242" y="70" width="258" height="95"/>
+  <text class="fig-label" x="371" y="113" text-anchor="middle" data-en="solved" data-zh="解出">solved</text>
+  <text class="fig-small" x="371" y="133" text-anchor="middle" data-en="pass rate counts it" data-zh="通过率把它算上">pass rate counts it</text>
+
+  <rect class="fig-box-em" x="510" y="70" width="258" height="95"/>
+  <text class="fig-label" x="639" y="113" text-anchor="middle" data-en="wrong answer" data-zh="答错">wrong answer</text>
+  <text class="fig-small" x="639" y="133" text-anchor="middle" data-en="capability evidence" data-zh="唯一关于能力的证据">capability evidence</text>
+
+  <rect class="fig-box" x="242" y="175" width="258" height="95"/>
+  <text class="fig-label" x="371" y="218" text-anchor="middle" data-en="solved, stop hidden" data-zh="解出，结束值被藏起">solved, stop hidden</text>
+  <text class="fig-small" x="371" y="238" text-anchor="middle" data-en="a call failed, work passed" data-zh="调用出错，工作通过">a call failed, work passed</text>
+
+  <rect class="fig-box" x="510" y="175" width="258" height="95"/>
+  <text class="fig-label" x="639" y="218" text-anchor="middle" data-en="budget or harness defeat" data-zh="预算或执行壳击败">budget or harness defeat</text>
+  <text class="fig-small" x="639" y="238" text-anchor="middle" data-en="reports a limit" data-zh="报告的是一条限制">reports a limit</text>
+
+  <text class="fig-label" x="32" y="302" data-en="no stop recorded → never attempted: a gap in the run" data-zh="没有结束记录 → 从未尝试：运行里的一个缺口">no stop recorded → never attempted: a gap in the run</text>
+  <text class="fig-small" x="32" y="326" data-en="a stop is not a verdict: a class is read from the stop and the grade together" data-zh="结束分类不是裁决：类别由结束值和判分两列一起读出来">a stop is not a verdict: a class is read from the stop and the grade together</text>
+</svg>

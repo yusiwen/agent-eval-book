@@ -1,0 +1,53 @@
+<svg viewBox="0 0 800 336" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{figure-title}}">
+  <defs>
+    <marker id="f14-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+    </marker>
+  </defs>
+
+  <rect x="24" y="20" width="300" height="46" class="fig-box"/>
+  <text x="174" y="48" text-anchor="middle" class="fig-label" data-en="n × q = expected discordant" data-zh="n × q = 期望分歧数">n × q = expected discordant</text>
+
+  <line x1="332" y1="43" x2="356" y2="43" class="fig-line" marker-end="url(#f14-arrow)"/>
+
+  <rect x="364" y="20" width="412" height="46" class="fig-box"/>
+  <text x="570" y="48" text-anchor="middle" class="fig-label" data-en="need k = 6 all one way → n = ceil(6 / q)" data-zh="需要 k = 6 道全同向 → n = ceil(6 / q)">need k = 6 all one way → n = ceil(6 / q)</text>
+
+  <rect x="24" y="92" width="176" height="72" class="fig-box"/>
+  <text x="112" y="118" text-anchor="middle" class="fig-mono" data-en="q = 10%" data-zh="q = 10%">q = 10%</text>
+  <text x="112" y="146" text-anchor="middle" class="fig-title" data-en="60 tasks" data-zh="60 道题">60 tasks</text>
+
+  <rect x="208" y="92" width="176" height="72" class="fig-box"/>
+  <text x="296" y="118" text-anchor="middle" class="fig-mono" data-en="q = 20%" data-zh="q = 20%">q = 20%</text>
+  <text x="296" y="146" text-anchor="middle" class="fig-title" data-en="30 tasks" data-zh="30 道题">30 tasks</text>
+
+  <rect x="392" y="92" width="176" height="72" class="fig-box-em"/>
+  <text x="480" y="118" text-anchor="middle" class="fig-mono" data-en="q = 30%" data-zh="q = 30%">q = 30%</text>
+  <text x="480" y="146" text-anchor="middle" class="fig-title" data-en="20 tasks" data-zh="20 道题">20 tasks</text>
+
+  <rect x="576" y="92" width="176" height="72" class="fig-box-em"/>
+  <text x="664" y="118" text-anchor="middle" class="fig-mono" data-en="q = 50%" data-zh="q = 50%">q = 50%</text>
+  <text x="664" y="146" text-anchor="middle" class="fig-title" data-en="12 tasks" data-zh="12 道题">12 tasks</text>
+
+  <text x="400" y="188" text-anchor="middle" class="fig-small" data-en="smallest corpus expected to reach k = 6" data-zh="期望达到 k = 6 的最小语料">smallest corpus expected to reach k = 6</text>
+
+  <text x="400" y="220" text-anchor="middle" class="fig-small" data-en="exact McNemar p = 2^(1 − k), all one way" data-zh="精确 McNemar p = 2^(1 − k)，全部同向">exact McNemar p = 2^(1 − k), all one way</text>
+
+  <rect x="24" y="230" width="170" height="54" class="fig-box"/>
+  <text x="109" y="252" text-anchor="middle" class="fig-label" data-en="k = 3" data-zh="k = 3">k = 3</text>
+  <text x="109" y="272" text-anchor="middle" class="fig-mono" data-en="p = 0.250" data-zh="p = 0.250">p = 0.250</text>
+
+  <rect x="206" y="230" width="170" height="54" class="fig-box"/>
+  <text x="291" y="252" text-anchor="middle" class="fig-label" data-en="k = 4" data-zh="k = 4">k = 4</text>
+  <text x="291" y="272" text-anchor="middle" class="fig-mono" data-en="p = 0.125" data-zh="p = 0.125">p = 0.125</text>
+
+  <rect x="388" y="230" width="170" height="54" class="fig-box"/>
+  <text x="473" y="252" text-anchor="middle" class="fig-label" data-en="k = 5" data-zh="k = 5">k = 5</text>
+  <text x="473" y="272" text-anchor="middle" class="fig-mono" data-en="p = 0.062" data-zh="p = 0.062">p = 0.062</text>
+
+  <rect x="570" y="230" width="170" height="54" class="fig-box-fill"/>
+  <text x="655" y="252" text-anchor="middle" class="fig-label" data-en="k = 6" data-zh="k = 6">k = 6</text>
+  <text x="655" y="272" text-anchor="middle" class="fig-mono" data-en="p = 0.031" data-zh="p = 0.031">p = 0.031</text>
+
+  <text x="400" y="312" text-anchor="middle" class="fig-small" data-en="the 0.05 line sits between k = 5 and k = 6" data-zh="0.05 这条线落在 k = 5 和 k = 6 之间">the 0.05 line sits between k = 5 and k = 6</text>
+</svg>

@@ -17,7 +17,7 @@ preferred-dark-theme = "navy"
 # The two editions carry code blocks byte-identical, and the Chinese edition quotes
 # ASCII markers on purpose; smart punctuation would rewrite them in code comments.
 smart-punctuation = false
-additional-css = ["theme/lang.css"]
+additional-css = ["theme/lang.css", "theme/figures.css"]
 additional-js = ["theme/lang.js"]
 no-section-label = true
 

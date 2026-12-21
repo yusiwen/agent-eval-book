@@ -51,7 +51,9 @@ m7 was the milestone that put a second vendor's arm in the same table: `glm-5.3-
 | `flash` | {{num:lat_flash_calls}} | {{num:lat_flash_empty}} | {{num:lat_flash_total}} | {{num:lat_flash_share}} |
 | `glm` | {{num:lat_glm_calls}} | {{num:lat_glm_empty}} | {{num:lat_glm_total_s}} | {{num:lat_glm_share}} |
 
-Read the columns in the right order. The two arms make a similar number of calls; their empty counts are not close. `glm` spent {{num:lat_glm_empty_s}} of its {{num:lat_glm_total_s}} of model time — {{num:lat_glm_share}} — in calls that returned no body. The companion's own plan, written from the same records before this lab existed, rounds that share to {{num:plan_lat_share}}, and it is the same number. `flash` spent {{num:lat_flash_share}} of {{num:lat_flash_total}} the same way, a single empty call.
+{{figure:19}}
+
+Figure 19 draws the two arms to scale: the empty class is a sliver on `flash` and the largest block on `glm`. Read the columns in the right order. The two arms make a similar number of calls; their empty counts are not close. `glm` spent {{num:lat_glm_empty_s}} of its {{num:lat_glm_total_s}} of model time — {{num:lat_glm_share}} — in calls that returned no body. The companion's own plan, written from the same records before this lab existed, rounds that share to {{num:plan_lat_share}}, and it is the same number. `flash` spent {{num:lat_flash_share}} of {{num:lat_flash_total}} the same way, a single empty call.
 
 An empty response might sound like a model that answered too fast. The token counts say the opposite. Every empty call in both arms carries `completion_tokens` of {{num:lat_comp}}: the model generated a full reasoning block that the harness never received as content or a tool call. The response has an empty body and a full completion budget behind it. That is a retry condition, not a model taking its time to write an answer.
 

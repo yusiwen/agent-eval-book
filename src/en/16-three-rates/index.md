@@ -49,7 +49,9 @@ The two k-orders get introduced as one metric with a typo. They are two metrics 
 
 pass@k = 1 − C(n−c, k) / C(n, k), and pass^k = C(c, k) / C(n, k),
 
-with C(a, b) the binomial coefficient, zero when b exceeds a. Two behaviours follow from the formulas. At k = 1 both reduce to c/n, the task's pass fraction. And when a task's passes run out, the two estimators sit at opposite ends: take n = 2 with one pass, and pass@2 = 1 − C(1, 2)/C(2, 2) = 1, while pass^2 = C(1, 2)/C(2, 2) = 0. One task, the same two rows, 100% and 0%. No reading of that table makes them one claim.
+with C(a, b) the binomial coefficient, zero when b exceeds a. Two behaviours follow from the formulas. At k = 1 both reduce to c/n, the task's pass fraction. And when a task's passes run out, the two estimators sit at opposite ends: take n = 2 with one pass, and pass@2 = 1 − C(1, 2)/C(2, 2) = 1, while pass^2 = C(1, 2)/C(2, 2) = 0. One task, the same two rows, 100% and 0%. No reading of that table makes them one claim. Figure 11 draws that task: one of two attempts passes, so the two columns sit at opposite ends.
+
+{{figure:11}}
 
 On the committed report both arms read the same pass@2 and different pass^2:
 
@@ -58,7 +60,7 @@ On the committed report both arms read the same pass@2 and different pass^2:
 | `flash` | {{num:rates_flash_pa2}} | {{num:rates_flash_ph2}} |
 | `local` | the same figure, printed in point 5 | {{num:rates_local_ph2}} |
 
-Every one of the twelve tasks passed at least once under both configurations, so the "at least one" column is saturated at the top of its scale. The "all of them" column is not saturated, and the distance between the two columns is the whole distance between can and does.
+All twelve tasks passed at least once under both configurations, so the "at least one" column is saturated at the top of its scale. The "all of them" column is not saturated, and the distance between the two columns is the whole distance between can and does.
 
 With two repetitions, pass@1 and pass^1 are both c/n averaged over tasks — the pass rate printed on the summary line — and pass^2 is 1 exactly for the tasks that passed twice, which is the solved rate. So on a two-repetition report the four k-columns reduce to two known numbers and one new one, pass@2. The block in point 5 prints all four, and you can check those identities against it.
 
@@ -77,7 +79,7 @@ The worked example here is not the two-arm report but the companion's TinyCode b
 
 Take the `build` row. {{num:m2_build_rate}} of attempts passed, {{num:m2_solved}} tasks were solved in every repetition, and pass^2 reads {{num:m2_build_hat}} — the two task-level figures agree to rounding, because on two repetitions pass^2 is the solved rate. The attempt-level figure sits above them both. What separates it is the tasks that passed once and failed once: the times a second draw on the same task did not repeat the first. That quantity appears in no table that prints only the pass@k column. The `limited` row loses more: {{num:m2_limited_rate}} of attempts passed while pass^2 reads {{num:m2_limited_hat}}.
 
-The missing column costs one line of arithmetic, computed from the same n and c. That is what makes the omission expensive: a table perfectly correct about attempts gets read as a table about tasks. And the byte-identical reproduction sharpens the point instead of softening it. It says the two programs agree on pass@k and nothing about the column neither prints. A diff that comes back empty certifies agreement between two programs, not reliability of an arm.
+The missing column costs one line of arithmetic, computed from the same n and c. That is what makes the omission expensive: a table perfectly correct about attempts gets read as a table about tasks. The byte-identical reproduction sharpens the point. It says the two programs agree on pass@k and nothing about the column neither prints. A diff that comes back empty certifies agreement between two programs, not reliability of an arm.
 
 **Named failure mode — a summary row with pass@k only.** Symptom: `pass@1` at {{num:m2_build_rate}} is on the slide, the pass^k column is absent from the tool's output, and the reader concludes the arm can be relied on to pass. Fix: print pass^k beside pass@k for every arm, and when a table is copied from a tool that prints only one, notice that its caption describes a ceiling.
 
@@ -89,7 +91,7 @@ The definition says it as soon as it is stated in full. A task agrees when all i
 
 That equality is a fact about this corpus and this design, not an identity. Put the two columns on a harder corpus, or on an arm with a task that fails every time, and they separate by exactly the tasks the arm fails every time — the arm's headroom. Agreed counts those tasks; solved does not. How many tasks are free to disagree is also the quantity that decides whether a pair of arms can be separated on this corpus at all; chapter 10 derives that count.
 
-Agreement is also the column that goes vacuous first. An arm that solves every task in every repetition has nothing for its repetitions to disagree about, so it prints a perfect agreement that has measured nothing: the figure is produced by the design having no headroom, not found in the data. A design that gives each task a single draw does the same for a cheaper reason, since one draw agrees with itself. That is why agreement quoted without its repetitions-per-task is not a number you can use.
+Agreement is also the column that goes vacuous first. An arm that solves every task in every repetition has nothing for its repetitions to disagree about, so it prints a perfect agreement that has measured nothing: the figure is produced by the design having no headroom, not found in the data. A design that gives each task one draw does the same: one draw agrees with itself. That is why agreement quoted without its repetitions-per-task is not a number you can use.
 
 **Named failure mode — agreement quoted as a success rate.** Symptom: "the arm is 100% reliable" appears beside a solved count of ten of twelve, or a one-draw design is reported as the best agreement in the book, or an arm that fails every task every time is called consistent. Fix: read agreement beside solved from the same rows; if they are equal, say why (no task failed twice); if agreement is perfect, print the repetitions per task and the headroom before calling it reliability.
 
@@ -112,7 +114,7 @@ Read each arm's first line before its second. The first is the three rates with 
 
 So the `flash` block reads in full: ten of twelve tasks solved twice, twenty-two of twenty-four attempts passed, ten of twelve tasks agreed; allow two attempts and every task is solved at least once, require both and ten of twelve are solved. The `local` block reads the same way with its own two task-level figures, {{num:rates_local_solved}} solved and {{num:rates_local_ph2}}.
 
-The printout also answers the question a reader is usually too polite to ask — which of these printed figures is the report's score — with none, since all of them are printed. The companion's summary row carries solved, pass rate and agreement for the same reason this chapter keeps repeating: printing one of them is how the other two get quoted under its name.
+The printout also answers which of these printed figures is the report's score — none, since all of them are printed. The companion's summary row carries solved, pass rate and agreement for the same reason this chapter keeps repeating: printing one of them is how the other two get quoted under its name.
 
 The chapter's lab, `labs/16-three-rates/lab16_three_rates.py`, reruns the same recomputation, prints the three rates and the k-columns per arm, checks each against its expected value, and exits non-zero if a solved rate and a pass rate ever come out identical for an arm — which would mean the claims had collapsed inside the program and not only on the slide. The exit code is the only verdict.
 

@@ -1,0 +1,36 @@
+<svg viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{figure-title}}">
+  <defs>
+    <marker id="f08-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+    </marker>
+  </defs>
+
+  <rect class="fig-box" x="32" y="36" width="160" height="76"/>
+  <text class="fig-label" text-anchor="middle" x="112" y="64" data-en="Model" data-zh="模型">Model</text>
+  <text class="fig-small" text-anchor="middle" x="112" y="90" data-en="weights + policy" data-zh="权重与采样策略">weights + policy</text>
+
+  <rect class="fig-box" x="224" y="36" width="160" height="76"/>
+  <text class="fig-label" text-anchor="middle" x="304" y="64" data-en="Harness" data-zh="执行壳">Harness</text>
+  <text class="fig-small" text-anchor="middle" x="304" y="90" data-en="loop, template" data-zh="脚手架与循环">loop, template</text>
+
+  <rect class="fig-box" x="416" y="36" width="160" height="76"/>
+  <text class="fig-label" text-anchor="middle" x="496" y="64" data-en="Task" data-zh="任务">Task</text>
+  <text class="fig-small" text-anchor="middle" x="496" y="90" data-en="item and grader" data-zh="条目与判分器">item and grader</text>
+
+  <rect class="fig-box" x="608" y="36" width="160" height="76"/>
+  <text class="fig-label" text-anchor="middle" x="688" y="64" data-en="Environment" data-zh="环境">Environment</text>
+  <text class="fig-small" text-anchor="middle" x="688" y="90" data-en="caps and room" data-zh="预算与容器">caps and room</text>
+
+  <line class="fig-line" x1="112" y1="112" x2="112" y2="156"/>
+  <line class="fig-line" x1="304" y1="112" x2="304" y2="156"/>
+  <line class="fig-line" x1="496" y1="112" x2="496" y2="156"/>
+  <line class="fig-line" x1="688" y1="112" x2="688" y2="156"/>
+  <line class="fig-line" x1="112" y1="156" x2="688" y2="156"/>
+  <line class="fig-line" x1="400" y1="156" x2="400" y2="192" marker-end="url(#f08-arrow)"/>
+
+  <rect class="fig-box-em" x="130" y="196" width="540" height="64" rx="8"/>
+  <text class="fig-mono" text-anchor="middle" x="400" y="233" data-en="score = f(Model, Harness, Task, Environment)" data-zh="score = f(模型, 执行壳, 任务, 环境)">score = f(Model, Harness, Task, Environment)</text>
+
+  <text class="fig-small" text-anchor="middle" x="400" y="292" data-en="A score is a property of the four-tuple, not of one input" data-zh="分数属于这个四元组，不属于其中任何一个输入">A score is a property of the four-tuple, not of one input</text>
+  <text class="fig-small" text-anchor="middle" x="400" y="318" data-en="One pair, two harnesses: +7.94pp then −30.16pp" data-zh="同一对模型、两个 harness：+7.94pp 与 −30.16pp">One pair, two harnesses: +7.94pp then −30.16pp</text>
+</svg>

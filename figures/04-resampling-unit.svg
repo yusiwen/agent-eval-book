@@ -1,0 +1,66 @@
+<svg viewBox="0 0 800 362" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{figure-title}}">
+  <text x="44" y="30" class="fig-label" data-en="12 tasks × 2 identical repetitions: ten pass twice, two fail twice" data-zh="12 道任务 × 2 次相同重复：十道两次都过，两道两次都挂">12 tasks × 2 identical repetitions: ten pass twice, two fail twice</text>
+
+  <rect x="44" y="44" width="52" height="60" class="fig-box"/>
+  <rect x="62" y="52" width="16" height="16" class="fig-box-fill"/>
+  <rect x="62" y="76" width="16" height="16" class="fig-box-fill"/>
+  <rect x="106" y="44" width="52" height="60" class="fig-box"/>
+  <rect x="124" y="52" width="16" height="16" class="fig-box-fill"/>
+  <rect x="124" y="76" width="16" height="16" class="fig-box-fill"/>
+  <rect x="168" y="44" width="52" height="60" class="fig-box"/>
+  <rect x="186" y="52" width="16" height="16" class="fig-box-fill"/>
+  <rect x="186" y="76" width="16" height="16" class="fig-box-fill"/>
+  <rect x="230" y="44" width="52" height="60" class="fig-box"/>
+  <rect x="248" y="52" width="16" height="16" class="fig-box-fill"/>
+  <rect x="248" y="76" width="16" height="16" class="fig-box-fill"/>
+  <rect x="292" y="44" width="52" height="60" class="fig-box"/>
+  <rect x="310" y="52" width="16" height="16" class="fig-box-fill"/>
+  <rect x="310" y="76" width="16" height="16" class="fig-box-fill"/>
+  <rect x="354" y="44" width="52" height="60" class="fig-box"/>
+  <rect x="372" y="52" width="16" height="16" class="fig-box-fill"/>
+  <rect x="372" y="76" width="16" height="16" class="fig-box-fill"/>
+  <rect x="416" y="44" width="52" height="60" class="fig-box"/>
+  <rect x="434" y="52" width="16" height="16" class="fig-box-fill"/>
+  <rect x="434" y="76" width="16" height="16" class="fig-box-fill"/>
+  <rect x="478" y="44" width="52" height="60" class="fig-box"/>
+  <rect x="496" y="52" width="16" height="16" class="fig-box-fill"/>
+  <rect x="496" y="76" width="16" height="16" class="fig-box-fill"/>
+  <rect x="540" y="44" width="52" height="60" class="fig-box"/>
+  <rect x="558" y="52" width="16" height="16" class="fig-box-fill"/>
+  <rect x="558" y="76" width="16" height="16" class="fig-box-fill"/>
+  <rect x="602" y="44" width="52" height="60" class="fig-box"/>
+  <rect x="620" y="52" width="16" height="16" class="fig-box-fill"/>
+  <rect x="620" y="76" width="16" height="16" class="fig-box-fill"/>
+  <rect x="664" y="44" width="52" height="60" class="fig-box"/>
+  <rect x="682" y="52" width="16" height="16" class="fig-box"/>
+  <rect x="682" y="76" width="16" height="16" class="fig-box"/>
+  <rect x="726" y="44" width="52" height="60" class="fig-box"/>
+  <rect x="744" y="52" width="16" height="16" class="fig-box"/>
+  <rect x="744" y="76" width="16" height="16" class="fig-box"/>
+
+  <text x="349" y="122" class="fig-small" text-anchor="middle" data-en="pass twice" data-zh="两次都过">pass twice</text>
+  <text x="721" y="122" class="fig-small" text-anchor="middle" data-en="fail twice" data-zh="两次都挂">fail twice</text>
+
+  <text x="44" y="154" class="fig-label" data-en="Resample tasks" data-zh="按任务重采样">Resample tasks</text>
+  <rect x="44" y="164" width="120" height="48" class="fig-box"/>
+  <rect x="84" y="180" width="16" height="16" class="fig-box-fill"/>
+  <rect x="108" y="180" width="16" height="16" class="fig-box-fill"/>
+  <text x="44" y="230" class="fig-small" data-en="both reps stay together" data-zh="两次重复一起抽">both reps stay together</text>
+
+  <text x="412" y="154" class="fig-label" data-en="Resample attempts" data-zh="按尝试重采样">Resample attempts</text>
+  <rect x="412" y="164" width="80" height="48" class="fig-box"/>
+  <rect x="444" y="180" width="16" height="16" class="fig-box-fill"/>
+  <rect x="502" y="164" width="80" height="48" class="fig-box"/>
+  <rect x="534" y="180" width="16" height="16" class="fig-box-fill"/>
+  <text x="412" y="230" class="fig-small" data-en="pairs split apart" data-zh="成对拆开">pairs split apart</text>
+
+  <text x="44" y="258" class="fig-small" data-en="Interval width on the same rows" data-zh="同一批行上的区间宽度">Interval width on the same rows</text>
+  <text x="44" y="283" class="fig-label" data-en="by task" data-zh="按任务">by task</text>
+  <rect x="200" y="266" width="459" height="24" class="fig-box-em"/>
+  <text x="667" y="283" class="fig-label" data-en="0.417" data-zh="0.417">0.417</text>
+  <text x="44" y="317" class="fig-label" data-en="by attempt" data-zh="按尝试">by attempt</text>
+  <rect x="200" y="300" width="321" height="24" class="fig-box-fill"/>
+  <text x="529" y="317" class="fig-label" data-en="0.292" data-zh="0.292">0.292</text>
+
+  <text x="44" y="342" class="fig-small" data-en="Same rows, same statistic; the resampling unit is the only choice" data-zh="同一批行、同一个统计量；唯一的差别是重采样单位">Same rows, same statistic; the resampling unit is the only choice</text>
+</svg>

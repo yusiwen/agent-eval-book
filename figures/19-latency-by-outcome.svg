@@ -1,0 +1,32 @@
+<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{figure-title}}">
+
+  <rect class="fig-box-fill" x="132" y="22" width="18" height="14"/>
+  <text class="fig-small" x="156" y="34" data-en="empty" data-zh="empty（空响应）">empty</text>
+  <rect class="fig-box-em" x="320" y="22" width="18" height="14"/>
+  <text class="fig-small" x="344" y="34" data-en="final" data-zh="final（最终回答）">final</text>
+  <rect class="fig-box" x="520" y="22" width="18" height="14"/>
+  <text class="fig-small" x="544" y="34" data-en="tool_calls" data-zh="tool_calls（工具调用）">tool_calls</text>
+
+  <text class="fig-mono" x="124" y="112" text-anchor="end" data-en="flash" data-zh="flash">flash</text>
+  <text class="fig-small" x="124" y="130" text-anchor="end" data-en="563.5s" data-zh="563.5s">563.5s</text>
+  <rect class="fig-box-fill" x="132" y="96" width="5" height="40"/>
+  <rect class="fig-box-em" x="137" y="96" width="12" height="40"/>
+  <rect class="fig-box" x="149" y="96" width="122" height="40"/>
+  <line class="fig-dash" x1="134" y1="96" x2="134" y2="82"/>
+  <text class="fig-small" x="142" y="76" data-en="empty: 1 call, 20.0s (3.5%)" data-zh="空调用：1 次，20.0s（3.5%）">empty: 1 call, 20.0s (3.5%)</text>
+  <text class="fig-small" x="284" y="121" data-en="final 49.8s · tool_calls 493.8s" data-zh="final 49.8s · tool_calls 493.8s">final 49.8s · tool_calls 493.8s</text>
+
+  <text class="fig-mono" x="124" y="192" text-anchor="end" data-en="glm" data-zh="glm">glm</text>
+  <text class="fig-small" x="124" y="210" text-anchor="end" data-en="2453.6s" data-zh="2453.6s">2453.6s</text>
+  <rect class="fig-box-fill" x="132" y="176" width="379" height="40"/>
+  <rect class="fig-box-em" x="511" y="176" width="21" height="40"/>
+  <rect class="fig-box" x="532" y="176" width="206" height="40"/>
+  <text class="fig-label" x="321" y="193" text-anchor="middle" data-en="empty 1533.9s" data-zh="空响应 1533.9s">empty 1533.9s</text>
+  <text class="fig-small" x="321" y="210" text-anchor="middle" data-en="62.5% of model time" data-zh="占模型时间 62.5%">62.5% of model time</text>
+  <text class="fig-label" x="635" y="193" text-anchor="middle" data-en="tool_calls" data-zh="tool_calls">tool_calls</text>
+  <text class="fig-small" x="635" y="210" text-anchor="middle" data-en="835.3s" data-zh="835.3s">835.3s</text>
+  <line class="fig-dash" x1="521" y1="216" x2="521" y2="230"/>
+  <text class="fig-small" x="521" y="244" text-anchor="middle" data-en="final 84.5s" data-zh="final 84.5s">final 84.5s</text>
+
+  <text class="fig-small" x="32" y="274" data-en="bar length = model time, summed over calls; one segment per outcome class" data-zh="条长 = 模型时间，按调用求和；每一段是一个结果类别">bar length = model time, summed over calls; one segment per outcome class</text>
+</svg>

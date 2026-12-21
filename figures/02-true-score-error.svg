@@ -1,0 +1,17 @@
+<svg viewBox="0 0 800 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{figure-title}}">
+  <text class="fig-mono" x="400" y="34" text-anchor="middle" data-en="observed = true + error" data-zh="观测 = 真分数 + 误差">observed = true + error</text>
+  <text class="fig-small" x="400" y="58" text-anchor="middle" data-en="Var(observed) = Var(true) + Var(error)" data-zh="Var(观测) = Var(真) + Var(误差)">Var(observed) = Var(true) + Var(error)</text>
+
+  <text class="fig-small" x="203" y="88" text-anchor="middle" data-en="between-task: the true part" data-zh="组间：真分数部分">between-task: the true part</text>
+  <text class="fig-small" x="563" y="88" text-anchor="middle" data-en="within-task: the error part" data-zh="组内：误差部分">within-task: the error part</text>
+
+  <rect class="fig-box-em" x="40" y="98" width="327" height="40"/>
+  <rect class="fig-box-fill" x="367" y="98" width="393" height="40"/>
+  <text class="fig-mono" x="203" y="123" text-anchor="middle" data-en="0.0347" data-zh="0.0347">0.0347</text>
+  <text class="fig-mono" x="563" y="123" text-anchor="middle" data-en="0.0417" data-zh="0.0417">0.0417</text>
+
+  <text class="fig-small" x="400" y="162" text-anchor="middle" data-en="flash, Var(observed) = 0.0764: between-task 0.0347 + within-task 0.0417" data-zh="flash 的 Var(观测) = 0.0764：组间 0.0347 + 组内 0.0417">flash, Var(observed) = 0.0764: between-task 0.0347 + within-task 0.0417</text>
+
+  <text class="fig-label" x="400" y="192" text-anchor="middle" data-en="reliability = 1 − within-share = 1 − 54.5%" data-zh="信度 = 1 − 组内占比 = 1 − 54.5%">reliability = 1 − within-share = 1 − 54.5%</text>
+  <text class="fig-small" x="400" y="218" text-anchor="middle" data-en="the within-task share is the part that repetition moves" data-zh="组内那部分，就是重复一遍会换来换去的东西">the within-task share is the part that repetition moves</text>
+</svg>

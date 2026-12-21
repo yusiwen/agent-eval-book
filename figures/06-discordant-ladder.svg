@@ -1,0 +1,29 @@
+<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{figure-title}}">
+  <text x="44" y="30" class="fig-small" data-en="exact two-sided McNemar p: k discordant of 12, all one way" data-zh="精确双侧 McNemar p：十二道题里 k 道分歧，全朝同一方向">exact two-sided McNemar p: k discordant of 12, all one way</text>
+
+  <text x="188" y="68" class="fig-label" text-anchor="end" data-en="3 of 12" data-zh="3 / 12 道">3 of 12</text>
+  <rect x="200" y="48" width="480" height="30" class="fig-box-em"/>
+  <text x="688" y="68" class="fig-label" data-en="p = 0.250" data-zh="p = 0.250">p = 0.250</text>
+
+  <text x="188" y="118" class="fig-label" text-anchor="end" data-en="4 of 12" data-zh="4 / 12 道">4 of 12</text>
+  <rect x="200" y="98" width="240" height="30" class="fig-box-em"/>
+  <text x="448" y="118" class="fig-label" data-en="p = 0.125" data-zh="p = 0.125">p = 0.125</text>
+
+  <text x="188" y="168" class="fig-label" text-anchor="end" data-en="5 of 12" data-zh="5 / 12 道">5 of 12</text>
+  <rect x="200" y="148" width="119" height="30" class="fig-box-em"/>
+  <text x="327" y="168" class="fig-label" data-en="p = 0.062" data-zh="p = 0.062">p = 0.062</text>
+
+  <text x="188" y="218" class="fig-label" text-anchor="end" data-en="6 of 12" data-zh="6 / 12 道">6 of 12</text>
+  <rect x="200" y="198" width="60" height="30" class="fig-box-fill"/>
+  <text x="268" y="218" class="fig-label" data-en="p = 0.031" data-zh="p = 0.031">p = 0.031</text>
+  <text x="372" y="218" class="fig-small" data-en="the first rung under 0.05" data-zh="0.05 以下的第一级">the first rung under 0.05</text>
+
+  <line x1="296" y1="42" x2="296" y2="198" class="fig-dash"/>
+  <line x1="296" y1="230" x2="296" y2="252" class="fig-dash"/>
+  <line x1="200" y1="252" x2="760" y2="252" class="fig-line"/>
+  <line x1="200" y1="252" x2="200" y2="258" class="fig-line"/>
+  <line x1="680" y1="252" x2="680" y2="258" class="fig-line"/>
+  <text x="200" y="276" class="fig-small" text-anchor="middle" data-en="0" data-zh="0">0</text>
+  <text x="296" y="276" class="fig-small" text-anchor="middle" data-en="p = 0.05" data-zh="p = 0.05">p = 0.05</text>
+  <text x="680" y="276" class="fig-small" text-anchor="middle" data-en="0.25" data-zh="0.25">0.25</text>
+</svg>

@@ -52,7 +52,7 @@ The word splits into three questions worth keeping apart, because a corpus can p
 | Criterion | Does the score agree with an outcome measured another way? | Do these solved counts predict solved counts on a holdout not used to build the harness? |
 | Construct | Does the score mean the mechanism the sentence names? | Does solving mean producing the fix, or finding the answer the tests already encode? |
 
-Kapoor et al. (2024), *AI Agents That Matter*, argue from the criterion side: a benchmark score is a prediction about future use, and a prediction is worth something only when it was validated on data the harness was not tuned against. They also argue for cost control and for baselines strong enough to be worth beating — the same point this book made about a corpus whose baseline solves almost everything. The third flavour is the one agents break most often, because the graded artifact sits in the environment the agent reads, and the shortest path to a passing test is not always a solution.
+Kapoor et al. (2024)[^ai-agents-that-matter], *AI Agents That Matter*, argue from the criterion side: a benchmark score is a prediction about future use, and a prediction is worth something only when it was validated on data the harness was not tuned against. They also argue for cost control and for baselines strong enough to be worth beating — the same point this book made about a corpus whose baseline solves almost everything. The third flavour is the one agents break most often, because the graded artifact sits in the environment the agent reads, and the shortest path to a passing test is not always a solution.
 
 **Named failure mode — a band named as a population.** Symptom: the sentence after the score names a domain the corpus never sampled, while every task comes from one band of one corpus. The fix is to write the population down first, sample the corpus from it, and say in one sentence which slice was left out.
 
@@ -112,7 +112,7 @@ lab6: ok
 
 ### Point 4 · Benchmarks decay, and agents find shortcuts
 
-A corpus is not a constant. Buchanan et al. (2026), in *Benchmarks as Software*, audit a benchmark that had been human-reviewed and red-teamed before release and find {{num:ev_tasks_defective}} of its tasks defective on later audit; repairing them moved accuracy by {{num:ev_accuracy_shift}}, shifted leaderboard positions by up to {{num:ev_ranks_shift}}, while the overall ranking stayed highly correlated (Spearman {{num:ev_spearman}}). Those magnitudes are statements about the benchmark they audited, not a defect rate or a rank shift to expect on another benchmark.
+A corpus is not a constant. Buchanan et al. (2026)[^benchmarks-as-software], in *Benchmarks as Software*, audit a benchmark that had been human-reviewed and red-teamed before release and find {{num:ev_tasks_defective}} of its tasks defective on later audit; repairing them moved accuracy by {{num:ev_accuracy_shift}}, shifted leaderboard positions by up to {{num:ev_ranks_shift}}, while the overall ranking stayed highly correlated (Spearman {{num:ev_spearman}}). Those magnitudes are statements about the benchmark they audited, not a defect rate or a rank shift to expect on another benchmark.
 
 Both halves of that finding have to be quoted together. The high correlation is the comforting half: the leaderboard, read whole, still orders the arms roughly as it did. The other half settles it: a leaderboard is used at the margin — this model against that one, one place apart — and a repair that moves a position by {{num:ev_ranks_shift}} has moved exactly the decision the benchmark exists to inform. A benchmark with {{num:ev_tasks_defective}} defective tasks and a correlation of {{num:ev_spearman}} is not a broken benchmark; it is a benchmark: software with versions, bugs and repair commits, whose scores are dated.
 
@@ -149,3 +149,6 @@ A second counter-example is not constructed at all, it is recorded: the corpus's
 ## How this chapter connects
 
 Chapter 7 takes the headroom count computed here and asks whose fluctuation is in the score: if a score belongs to a configuration, its variance decomposes over model, harness, task and repetition, and a saturated corpus is the case where the task component disappears. The corpus arithmetic that predicts a paired verdict from a baseline is chapter 23; the three kinds of flat table — a corpus that cannot see, models that agree, a run that was not an experiment — are separated in chapter 27; and what validity asks of an agent that is not a coding harness is the subject of chapter 31.
+
+[^ai-agents-that-matter]: Kapoor, S., Stroebl, B., Siegel, Z. S., et al. (2024). AI Agents That Matter. arXiv:2407.01502. <https://arxiv.org/abs/2407.01502>
+[^benchmarks-as-software]: Buchanan, E. K., Zhou, C., & Linderman, S. W. (2026). Benchmarks as Software: Terminal-Bench and the Case for Continuous Benchmarks. arXiv:2611.08417. <https://arxiv.org/abs/2611.08417>

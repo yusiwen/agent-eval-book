@@ -1,0 +1,34 @@
+<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{figure-title}}">
+  <defs>
+    <marker id="f01-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+  </defs>
+
+  <rect class="fig-box" x="26" y="30" width="140" height="76" rx="6"/>
+  <text class="fig-label" x="96" y="60" text-anchor="middle" data-en="Attribute" data-zh="属性">Attribute</text>
+  <text class="fig-small" x="96" y="84" text-anchor="middle" data-en="not a number" data-zh="不是一个数字">not a number</text>
+
+  <line class="fig-line" x1="169" y1="68" x2="184" y2="68" marker-end="url(#f01-arrow)"/>
+
+  <rect class="fig-box" x="188" y="30" width="220" height="76" rx="6"/>
+  <text class="fig-label" x="298" y="60" text-anchor="middle" data-en="Operational definition" data-zh="操作定义">Operational definition</text>
+  <text class="fig-small" x="298" y="84" text-anchor="middle" data-en="one executable rule" data-zh="一条可执行的规则">one executable rule</text>
+
+  <line class="fig-line" x1="411" y1="68" x2="426" y2="68" marker-end="url(#f01-arrow)"/>
+
+  <rect class="fig-box" x="430" y="30" width="146" height="76" rx="6"/>
+  <text class="fig-label" x="503" y="60" text-anchor="middle" data-en="Indicator" data-zh="指标">Indicator</text>
+  <text class="fig-small" x="503" y="84" text-anchor="middle" data-en="you can observe" data-zh="能观察到的">you can observe</text>
+
+  <line class="fig-line" x1="579" y1="68" x2="594" y2="68" marker-end="url(#f01-arrow)"/>
+
+  <rect class="fig-box-em" x="598" y="30" width="176" height="76" rx="6"/>
+  <text class="fig-label" x="686" y="60" text-anchor="middle" data-en="Score" data-zh="分数">Score</text>
+  <text class="fig-small" x="686" y="84" text-anchor="middle" data-en="1 or 0 per attempt" data-zh="每次尝试 1 或 0">1 or 0 per attempt</text>
+
+  <rect class="fig-dash" x="26" y="130" width="748" height="140" rx="6"/>
+  <text class="fig-title" x="48" y="156" data-en="Every link drops something" data-zh="每一环都会丢掉东西">Every link drops something</text>
+  <text class="fig-label" x="48" y="188" data-en="Definition drops what it will not look at" data-zh="操作定义丢掉它选择不看的部分">Definition drops what it will not look at</text>
+  <text class="fig-label" x="48" y="212" data-en="Indicator drops the rest of the construct" data-zh="指标丢掉构念的其余部分">Indicator drops the rest of the construct</text>
+  <text class="fig-label" x="48" y="236" data-en="Scale drops the arithmetic it cannot support" data-zh="量表丢掉它支撑不了的算术">Scale drops the arithmetic it cannot support</text>
+  <text class="fig-small" x="48" y="260" data-en="Change the definition and you change the thing measured." data-zh="换掉定义，就换掉了被测量的东西。">Change the definition and you change the thing measured.</text>
+</svg>

@@ -170,11 +170,14 @@ def problems_front(root: Path) -> list[str]:
 def prose(text: str) -> str:
     """Everything the reader actually reads.
 
-    Code, tables, HTML comments and blockquote meta lines are excluded, so a chapter
-    cannot hit its band by pasting output or adding a table.
+    Code, tables, HTML comments, blockquote meta lines, figure markers and the
+    footnote apparatus (definitions and `[^label]` markers) are excluded, so a
+    chapter cannot hit its band by pasting output, adding a table, or attaching
+    full citations as footnotes.
     """
     text = CODE_RE.sub(" ", text)
     text = re.sub(r"<!--.*?-->", " ", text, flags=re.S)
+    text = re.sub(r"\{\{figure:\d+\}\}", " ", text)
     lines = []
     for line in text.splitlines():
         stripped = line.strip()
@@ -182,8 +185,11 @@ def prose(text: str) -> str:
             continue
         if stripped.startswith(">"):
             continue
+        if re.match(r"^\[\^[A-Za-z0-9_-]+\]:", stripped):
+            continue
         lines.append(line)
-    return "\n".join(lines)
+    body = "\n".join(lines)
+    return re.sub(r"\[\^[A-Za-z0-9_-]+\]", "", body)
 
 
 def count(lang: str, text: str) -> int:
@@ -391,6 +397,161 @@ def problems_labs(root: Path) -> list[str]:
     return out
 
 
+FIGURE_MARKER_RE = re.compile(r"\{\{figure:(\d+)\}\}")
+FOOTNOTE_DEF_RE = re.compile(r"^\[\^([A-Za-z0-9_-]+)\]:\s*(.+)$")
+FOOTNOTE_REF_RE = re.compile(r"\[\^([A-Za-z0-9_-]+)\]")
+
+
+def problems_figures(root: Path) -> list[str]:
+    """The figure registry, its masters, and the markers in both editions agree.
+
+    One master per figure (geometry + `data-en`/`data-zh` labels) is expanded
+    inline by scripts/expand-numbers.py, so the two editions can only differ in
+    which marker a page carries. This check keeps the manifest sequential, each
+    figure in its declared chapter exactly once per edition, both editions using
+    the same marker set, and each figure named in the chapter's prose
+    (`Figure N` / `图 N`).
+    """
+    out: list[str] = []
+    manifest = root / "figures" / "manifest.toml"
+    if not manifest.is_file():
+        return out
+    data = tomllib.loads(manifest.read_text(encoding="utf-8"))
+    figures = data.get("figure", [])
+    by_num: dict[int, dict] = {}
+    seen_slugs: set[str] = set()
+    for index, rec in enumerate(figures, 1):
+        num = rec.get("num")
+        if num != index:
+            out.append(f"figures/manifest.toml: figure numbers must run 1..N in order (found {num} at position {index})")
+        if not isinstance(num, int):
+            continue
+        if num in by_num:
+            out.append(f"figures/manifest.toml: figure {num} defined twice")
+            continue
+        for field in ("slug", "file", "title_en", "title_zh"):
+            if not rec.get(field):
+                out.append(f"figures/manifest.toml: figure {num} is missing {field}")
+        slug = rec.get("slug", "")
+        if slug in seen_slugs:
+            out.append(f"figures/manifest.toml: slug {slug!r} carries more than one figure")
+        seen_slugs.add(slug)
+        if not (root / "src" / "en" / slug / "index.md").is_file():
+            out.append(f"figures/manifest.toml: figure {num} names a missing chapter {slug!r}")
+        master = root / rec.get("file", "")
+        if not master.is_file():
+            out.append(f"figures/manifest.toml: figure {num} master {rec.get('file')!r} is missing")
+        else:
+            svg = master.read_text(encoding="utf-8")
+            for bad in ("<image", "href=\"http", "xlink:href"):
+                if bad in svg:
+                    out.append(f"{rec.get('file')}: forbidden external reference {bad!r}")
+        by_num[num] = rec
+
+    markers_by: dict[tuple[str, str], list[int]] = {}
+    for lang in LANGS:
+        for page in sorted((root / "src" / lang).glob("*/index.md")):
+            slug = page.parent.name
+            where = page.relative_to(root)
+            text = page.read_text(encoding="utf-8")
+            nums = [int(n) for n in FIGURE_MARKER_RE.findall(text)]
+            markers_by[(lang, slug)] = nums
+            for n in nums:
+                if n not in by_num:
+                    out.append(f"{where}: unknown figure marker {{{{figure:{n}}}}}")
+                elif by_num[n].get("slug") != slug:
+                    out.append(f"{where}: figure {n} belongs to {by_num[n].get('slug')!r}")
+            if len(set(nums)) != len(nums):
+                out.append(f"{where}: a figure marker appears twice on one page")
+    for slug in sorted({s for _, s in markers_by}):
+        en = sorted(markers_by.get(("en", slug), []))
+        zh = sorted(markers_by.get(("zh", slug), []))
+        if en != zh:
+            out.append(f"{slug}: figure markers differ between editions: en {en} zh {zh}")
+    for num, rec in sorted(by_num.items()):
+        slug = rec.get("slug", "")
+        for lang in LANGS:
+            page = root / "src" / lang / slug / "index.md"
+            if not page.is_file():
+                continue
+            where = page.relative_to(root)
+            text = page.read_text(encoding="utf-8")
+            if text.count(f"{{{{figure:{num}}}}}") != 1:
+                out.append(f"{where}: figure {num} needs exactly one {{{{figure:{num}}}}} marker")
+            pattern = rf"\bFigure {num}\b" if lang == "en" else rf"图\s*{num}(?!\d)"
+            if not re.search(pattern, text):
+                hint = f"Figure {num}" if lang == "en" else f"图 {num}"
+                out.append(f"{where}: prose never names {hint} (the figure needs a sentence pointing at it)")
+    return out
+
+
+def problems_footnotes(root: Path) -> list[str]:
+    """Footnotes carry the full citation at the chapter where the citation is made.
+
+    A footnote label is a `facts/refs.toml` id; its definition must equal that
+    record's `citation` (URLs may be wrapped in angle brackets), every reference
+    needs a definition on the same page and every definition a reference, both
+    editions carry the same label set per page, and each ref is footnoted in at
+    least one chapter (not only in an appendix).
+    """
+    out: list[str] = []
+    refs_path = root / "facts" / "refs.toml"
+    if not refs_path.is_file():
+        return out
+    data = tomllib.loads(refs_path.read_text(encoding="utf-8"))
+    citations: dict[str, str] = {}
+    for rec in data.get("ref", []):
+        rid = rec.get("id")
+        if rid:
+            citations[rid] = str(rec.get("citation", ""))
+
+    def norm(value: str) -> str:
+        value = value.replace("<", "").replace(">", "")
+        return re.sub(r"\s+", " ", value).strip()
+
+    defs_by: dict[tuple[str, str], set[str]] = {}
+    for lang in LANGS:
+        for page in sorted((root / "src" / lang).glob("*/index.md")):
+            slug = page.parent.name
+            where = page.relative_to(root)
+            text = page.read_text(encoding="utf-8")
+            defs: dict[str, str] = {}
+            body: list[str] = []
+            for line in text.splitlines():
+                match = FOOTNOTE_DEF_RE.match(line.strip())
+                if match:
+                    defs[match.group(1)] = match.group(2).strip()
+                else:
+                    body.append(line)
+            used = FOOTNOTE_REF_RE.findall("\n".join(body))
+            defs_by[(lang, slug)] = set(defs)
+            for label, text_line in defs.items():
+                if label not in citations:
+                    out.append(f"{where}: footnote label {label!r} is not an id in facts/refs.toml")
+                elif norm(text_line) != norm(citations[label]):
+                    out.append(f"{where}: footnote [^{label}]: differs from its facts/refs.toml citation")
+            for label in sorted(set(used) - set(defs)):
+                out.append(f"{where}: footnote reference [^{label}] has no definition on the page")
+            for label in sorted(set(defs) - set(used)):
+                out.append(f"{where}: footnote definition [^{label}] is never referenced")
+    slugs = sorted({slug for _, slug in defs_by})
+    for slug in slugs:
+        en = defs_by.get(("en", slug), set())
+        zh = defs_by.get(("zh", slug), set())
+        if en != zh:
+            out.append(f"{slug}: footnote label sets differ between editions: en {sorted(en)} zh {sorted(zh)}")
+    for rid in sorted(citations):
+        for lang in LANGS:
+            found = any(
+                rid in defs_by.get((lang, slug), set())
+                and kind_of(slug) == "chapter"
+                for _, slug in defs_by
+            )
+            if not found:
+                out.append(f"facts/refs.toml: ref {rid!r} is not footnoted in any chapter ({lang})")
+    return out
+
+
 PROGRESS_LABELS = {
     "en": {
         "heading": "# Progress",
@@ -481,6 +642,8 @@ CHECKS = {
     "skeleton": problems_skeleton,
     "numbers": problems_numbers,
     "labs": problems_labs,
+    "figures": problems_figures,
+    "footnotes": problems_footnotes,
     "progress": problems_progress,
 }
 
@@ -616,6 +779,108 @@ def selftest() -> int:
         else:
             print(f"FAIL glued SUMMARY link: check reported {found}")
             failures += 1
+    # Figures: one master + manifest + marker + a prose sentence naming it.
+    def write_figure(root: Path, marker: str = "{{figure:1}}", en_prose: str = "Figure 1 shows the thing.",
+                     manifest_num: int = 1) -> None:
+        (root / "figures").mkdir(exist_ok=True)
+        (root / "figures" / "01-x.svg").write_text(
+            '<svg viewBox="0 0 10 10" xmlns="http://www.w3.org/2000/svg" role="img" '
+            'aria-label="{{figure-title}}"><text x="1" y="1" data-en="A" data-zh="甲">A</text></svg>\n',
+            encoding="utf-8",
+        )
+        (root / "figures" / "manifest.toml").write_text(
+            f'[[figure]]\nnum = {manifest_num}\nslug = "01-a-thing"\nfile = "figures/01-x.svg"\n'
+            'title_en = "X"\ntitle_zh = "甲"\n',
+            encoding="utf-8",
+        )
+        for lang, prose_line in (("en", en_prose), ("zh", "图 1 说明了这件事。")):
+            page = root / "src" / lang / "01-a-thing" / "index.md"
+            page.write_text(
+                page.read_text(encoding="utf-8") + f"\n{marker}\n\n{prose_line}\n",
+                encoding="utf-8",
+            )
+
+    def footnote_fixture(root: Path) -> None:
+        (root / "facts").mkdir(exist_ok=True)
+        (root / "facts" / "refs.toml").write_text(
+            '[[ref]]\nid = "refx"\ncitation = "Doe, J. (2020). A paper. https://doi.org/10.1/x"\n'
+            'scope = "a thing"\nrechecked = "2026-01-01"\n',
+            encoding="utf-8",
+        )
+        for lang in LANGS:
+            page = root / "src" / lang / "01-a-thing" / "index.md"
+            page.write_text(
+                page.read_text(encoding="utf-8")
+                + "\nSee Doe (2020)[^refx].\n\n"
+                + "[^refx]: Doe, J. (2020). A paper. <https://doi.org/10.1/x>\n",
+                encoding="utf-8",
+            )
+
+    def expect_mutated(label: str, check: str, needle: str, mutate) -> None:
+        nonlocal failures
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _write_tree(root)
+            mutate(root)
+            found = CHECKS[check](root)
+            if found and any(needle in line for line in found):
+                print(f"ok   {label}")
+            else:
+                print(f"FAIL {label}: check reported {found}")
+                failures += 1
+
+    expect_mutated("an unknown figure marker is reported", "figures", "unknown figure marker",
+                   lambda root: write_figure(root, marker="{{figure:2}}"))
+    expect_mutated("a figure its prose never names is reported", "figures", "prose never names",
+                   lambda root: write_figure(root, en_prose="nothing points at it."))
+    expect_mutated("a non-sequential manifest is reported", "figures", "1..N in order",
+                   lambda root: write_figure(root, manifest_num=3))
+
+    def mutate_footnote_text(root: Path) -> None:
+        footnote_fixture(root)
+        page = root / "src" / "zh" / "01-a-thing" / "index.md"
+        page.write_text(page.read_text(encoding="utf-8").replace(
+            "[^refx]: Doe, J. (2020). A paper. <https://doi.org/10.1/x>",
+            "[^refx]: Doe, J. (2020). Another paper."), encoding="utf-8")
+
+    def mutate_footnote_missing(root: Path) -> None:
+        footnote_fixture(root)
+        page = root / "src" / "zh" / "01-a-thing" / "index.md"
+        page.write_text(page.read_text(encoding="utf-8").replace(
+            "[^refx]: Doe, J. (2020). A paper. <https://doi.org/10.1/x>", ""), encoding="utf-8")
+
+    def mutate_footnote_uncited(root: Path) -> None:
+        footnote_fixture(root)
+        refs = root / "facts" / "refs.toml"
+        refs.write_text(refs.read_text(encoding="utf-8") + '\n[[ref]]\nid = "other"\n'
+                         'citation = "Roe, R. (2021). Elsewhere."\nscope = "x"\nrechecked = "2026-01-01"\n',
+                         encoding="utf-8")
+
+    expect_mutated("a footnote text differing from its citation is reported", "footnotes", "differs",
+                   mutate_footnote_text)
+    expect_mutated("a footnote reference without a definition is reported", "footnotes",
+                   "no definition on the page", mutate_footnote_missing)
+    expect_mutated("a ref never footnoted in a chapter is reported", "footnotes",
+                   "not footnoted in any chapter", mutate_footnote_uncited)
+
+    # Each fixture must also pass clean before the mutations mean anything.
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        _write_tree(root)
+        write_figure(root)
+        footnote_fixture(root)
+        for lang in LANGS:
+            block = render_progress(root, lang)
+            progress = root / "src" / lang / "progress.md"
+            progress.write_text("# Progress\n\n" + PROGRESS_START + "\n" + block + "\n" + PROGRESS_END + "\n",
+                                encoding="utf-8")
+        dirty = {name: found for name, found in run(root).items() if found}
+        if dirty:
+            print(f"FAIL figure/footnote clean tree reports {dirty}")
+            failures += 1
+        else:
+            print("ok   figure and footnote fixtures pass clean")
+
     # And the clean tree must pass everything, or the checks above prove nothing.
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)

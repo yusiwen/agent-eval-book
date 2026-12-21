@@ -1,0 +1,40 @@
+<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{figure-title}}">
+  <defs>
+    <marker id="f09-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+    </marker>
+  </defs>
+
+  <rect class="fig-box" x="32" y="48" width="160" height="136"/>
+  <text class="fig-title" text-anchor="middle" x="112" y="78" data-en="Task" data-zh="任务">Task</text>
+  <text class="fig-small" text-anchor="middle" x="112" y="110" data-en="prompt" data-zh="提示词">prompt</text>
+  <text class="fig-small" text-anchor="middle" x="112" y="134" data-en="grade command" data-zh="判分命令">grade command</text>
+  <text class="fig-small" text-anchor="middle" x="112" y="158" data-en="owns the verdict" data-zh="判定归它">owns the verdict</text>
+
+  <line class="fig-line" x1="194" y1="116" x2="222" y2="116" marker-end="url(#f09-arrow)"/>
+
+  <rect class="fig-box" x="224" y="48" width="160" height="136"/>
+  <text class="fig-title" text-anchor="middle" x="304" y="78" data-en="Attempt" data-zh="一次尝试">Attempt</text>
+  <text class="fig-small" text-anchor="middle" x="304" y="110" data-en="one trip" data-zh="走一遍循环">one trip</text>
+  <text class="fig-small" text-anchor="middle" x="304" y="134" data-en="fresh work copy" data-zh="全新工作副本">fresh work copy</text>
+  <text class="fig-small" text-anchor="middle" x="304" y="158" data-en="raw trajectory" data-zh="原始轨迹">raw trajectory</text>
+
+  <line class="fig-line" x1="386" y1="116" x2="414" y2="116" marker-end="url(#f09-arrow)"/>
+
+  <rect class="fig-box-em" x="416" y="48" width="160" height="136"/>
+  <text class="fig-title" text-anchor="middle" x="496" y="78" data-en="Record" data-zh="记录">Record</text>
+  <text class="fig-small" text-anchor="middle" x="496" y="110" data-en="identity" data-zh="身份">identity</text>
+  <text class="fig-small" text-anchor="middle" x="496" y="134" data-en="observation" data-zh="观察">observation</text>
+  <text class="fig-small" text-anchor="middle" x="496" y="158" data-en="one verdict field" data-zh="一个判定字段">one verdict field</text>
+
+  <line class="fig-line" x1="578" y1="116" x2="606" y2="116" marker-end="url(#f09-arrow)"/>
+
+  <rect class="fig-box" x="608" y="48" width="160" height="136"/>
+  <text class="fig-title" text-anchor="middle" x="688" y="78" data-en="Report" data-zh="报告">Report</text>
+  <text class="fig-small" text-anchor="middle" x="688" y="110" data-en="sums attempts" data-zh="对尝试求和">sums attempts</text>
+  <text class="fig-small" text-anchor="middle" x="688" y="134" data-en="pass rate" data-zh="通过率">pass rate</text>
+  <text class="fig-small" text-anchor="middle" x="688" y="158" data-en="per arm" data-zh="按臂汇总">per arm</text>
+
+  <text class="fig-small" text-anchor="middle" x="400" y="232" data-en="A stop is how the loop ended; grade.solved is whether the work copy passed." data-zh="结束分类说的是循环怎么结束；grade.solved 说的是工作副本过没过。">A stop is how the loop ended; grade.solved is whether the work copy passed.</text>
+  <text class="fig-small" text-anchor="middle" x="400" y="262" data-en="The verdict is the task's, not the harness's; everything else is observation." data-zh="判定属于任务，不属于 harness；其余一切都是观察。">The verdict is the task's, not the harness's; everything else is observation.</text>
+</svg>

@@ -1,0 +1,38 @@
+<svg viewBox="0 0 800 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{figure-title}}">
+  <rect class="fig-dash" x="20" y="20" width="760" height="320" rx="12"/>
+  <text class="fig-title" x="40" y="50" data-en="The harness: eight parts, one question each" data-zh="执行壳（harness）的八个部件：每个部件回答一个能力问题">The harness: eight parts, one question each</text>
+
+  <rect class="fig-box" x="40" y="70" width="168" height="112"/>
+  <text class="fig-label" text-anchor="middle" x="124" y="112" data-en="1 Agent loop" data-zh="1 循环/控制流">1 Agent loop</text>
+  <text class="fig-small" text-anchor="middle" x="124" y="148" data-en="plan or branch?" data-zh="单轮还是分支？">plan or branch?</text>
+
+  <rect class="fig-box" x="224" y="70" width="168" height="112"/>
+  <text class="fig-label" text-anchor="middle" x="308" y="112" data-en="2 Context" data-zh="2 上下文管理">2 Context</text>
+  <text class="fig-small" text-anchor="middle" x="308" y="148" data-en="what fills context" data-zh="窗口里放什么">what fills context</text>
+
+  <rect class="fig-box" x="408" y="70" width="168" height="112"/>
+  <text class="fig-label" text-anchor="middle" x="492" y="112" data-en="3 Tool surface" data-zh="3 工具面">3 Tool surface</text>
+  <text class="fig-small" text-anchor="middle" x="492" y="148" data-en="how many, how fine" data-zh="几个工具、多细">how many, how fine</text>
+
+  <rect class="fig-box" x="592" y="70" width="168" height="112"/>
+  <text class="fig-label" text-anchor="middle" x="676" y="112" data-en="4 Sandbox" data-zh="4 执行沙箱">4 Sandbox</text>
+  <text class="fig-small" text-anchor="middle" x="676" y="148" data-en="fresh per task?" data-zh="每题都重置吗">fresh per task?</text>
+
+  <rect class="fig-box" x="40" y="198" width="168" height="112"/>
+  <text class="fig-label" text-anchor="middle" x="124" y="240" data-en="5 Error path" data-zh="5 错误处理">5 Error path</text>
+  <text class="fig-small" text-anchor="middle" x="124" y="276" data-en="error made usable" data-zh="报错能直接用吗">error made usable</text>
+
+  <rect class="fig-box" x="224" y="198" width="168" height="112"/>
+  <text class="fig-label" text-anchor="middle" x="308" y="240" data-en="6 Verification" data-zh="6 内置验证">6 Verification</text>
+  <text class="fig-small" text-anchor="middle" x="308" y="276" data-en="checks the answer" data-zh="提交前查一遍">checks the answer</text>
+
+  <rect class="fig-box" x="408" y="198" width="168" height="112"/>
+  <text class="fig-label" text-anchor="middle" x="492" y="240" data-en="7 Permissions" data-zh="7 权限">7 Permissions</text>
+  <text class="fig-small" text-anchor="middle" x="492" y="276" data-en="what needs a human" data-zh="哪些动作要批准">what needs a human</text>
+
+  <rect class="fig-box" x="592" y="198" width="168" height="112"/>
+  <text class="fig-label" text-anchor="middle" x="676" y="240" data-en="8 Observability" data-zh="8 可观测性">8 Observability</text>
+  <text class="fig-small" text-anchor="middle" x="676" y="276" data-en="can you replay it?" data-zh="后来者能还原吗">can you replay it?</text>
+
+  <text class="fig-small" text-anchor="middle" x="400" y="360" data-en="Same model weights, 64 pairs: median drift 15.6pp, max 48pp" data-zh="同一份权重，64 组配对：中位漂移 15.6pp、最多 48pp">Same model weights, 64 pairs: median drift 15.6pp, max 48pp</text>
+</svg>

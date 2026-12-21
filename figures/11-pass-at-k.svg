@@ -1,0 +1,25 @@
+<svg viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{figure-title}}">
+  <text x="400" y="30" text-anchor="middle" class="fig-small" data-en="One task, n = 2 attempts, c = 1 pass" data-zh="同一道题：n = 2 次尝试，c = 1 次通过">One task, n = 2 attempts, c = 1 pass</text>
+
+  <rect x="140" y="52" width="220" height="54" rx="6" class="fig-box-em"/>
+  <text x="250" y="76" text-anchor="middle" class="fig-label" data-en="Attempt 1" data-zh="第 1 次尝试">Attempt 1</text>
+  <text x="250" y="98" text-anchor="middle" class="fig-small" data-en="pass" data-zh="通过">pass</text>
+
+  <rect x="440" y="52" width="220" height="54" rx="6" class="fig-box"/>
+  <text x="550" y="76" text-anchor="middle" class="fig-label" data-en="Attempt 2" data-zh="第 2 次尝试">Attempt 2</text>
+  <text x="550" y="98" text-anchor="middle" class="fig-small" data-en="fail" data-zh="未通过">fail</text>
+
+  <text x="400" y="130" text-anchor="middle" class="fig-small" data-en="Two readings of the same two attempts" data-zh="同样两次尝试的两种读法">Two readings of the same two attempts</text>
+
+  <rect x="56" y="148" width="320" height="152" rx="6" class="fig-box"/>
+  <text x="216" y="180" text-anchor="middle" class="fig-title" data-en="pass@2" data-zh="pass@2">pass@2</text>
+  <text x="216" y="200" text-anchor="middle" class="fig-small" data-en="at least one of two passes" data-zh="两次里至少有一次通过">at least one of two passes</text>
+  <text x="216" y="240" text-anchor="middle" class="fig-title" data-en="100%" data-zh="100%">100%</text>
+  <text x="216" y="268" text-anchor="middle" class="fig-mono" data-en="1 − C(1,2)/C(2,2) = 1" data-zh="1 − C(1,2)/C(2,2) = 1">1 − C(1,2)/C(2,2) = 1</text>
+
+  <rect x="424" y="148" width="320" height="152" rx="6" class="fig-box"/>
+  <text x="584" y="180" text-anchor="middle" class="fig-title" data-en="pass^2" data-zh="pass^2">pass^2</text>
+  <text x="584" y="200" text-anchor="middle" class="fig-small" data-en="both of two pass" data-zh="两次全部通过">both of two pass</text>
+  <text x="584" y="240" text-anchor="middle" class="fig-title" data-en="0%" data-zh="0%">0%</text>
+  <text x="584" y="268" text-anchor="middle" class="fig-mono" data-en="C(1,2)/C(2,2) = 0" data-zh="C(1,2)/C(2,2) = 0">C(1,2)/C(2,2) = 0</text>
+</svg>

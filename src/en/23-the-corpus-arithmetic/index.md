@@ -51,7 +51,9 @@ Discordant tasks do not appear because a test needs them; they appear because tw
 | 30% | {{num:pow_n_q30}} tasks | the rate the companion quotes: about {{num:m4_twenty_tasks}} tasks |
 | 50% | {{num:pow_n_q50}} tasks | the corpus on your desk, which only works at this rate |
 
-Start at the bottom row and work up. At a discordance rate of one half, {{num:pow_n_q50}} tasks is the threshold exactly — twelve tasks, the size of the corpus in chapter 1 — and it is the threshold only in a world where half the corpus disagrees. The arithmetic and the ladder therefore agree from opposite directions: twelve tasks is big enough precisely when the effect is big enough not to need a test. Move up one row and the same threshold needs {{num:pow_n_q30}} tasks; one more and it needs {{num:pow_n_q20}}, then {{num:pow_n_q10}}. The threshold never moves; only the corpus that can feed it does.
+{{figure:14}}
+
+Figure 14 sets the division at four rates above the exact McNemar ladder. Start at the bottom row and work up. At a discordance rate of one half, {{num:pow_n_q50}} tasks is the threshold exactly — twelve tasks, the size of the corpus in chapter 1 — and it is the threshold only in a world where half the corpus disagrees. The arithmetic and the ladder therefore agree from opposite directions: twelve tasks is big enough precisely when the effect is big enough not to need a test. Move up one row and the same threshold needs {{num:pow_n_q30}} tasks; one more and it needs {{num:pow_n_q20}}, then {{num:pow_n_q10}}. The threshold never moves; only the corpus that can feed it does.
 
 That third row is where the companion's precondition sits. The plan writes it in words — "a realistic difference needs about {{num:m4_twenty_tasks}} tasks" — and the word "about" is doing honest work: the number is the division read at a rate between a fifth and a half. Change the rate you are willing to claim and the precondition changes with it, which is what a precondition should do. A reader who disagrees with twenty can settle the disagreement by naming a different q, and the argument becomes checkable.
 

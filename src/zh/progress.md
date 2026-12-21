@@ -11,39 +11,39 @@
 | [第 1 章　一次真实的无差别结果](01-a-flat-result/index.md) | M | done | 3530 | ok |
 | [第 2 章　先把它跑起来：零花费的第一次测量](02-run-it-yourself/index.md) | D | done | 3075 | ok |
 | [第 3 章　概率与统计的最小工具包](03-the-math-you-need/index.md) | D | done | 4056 | ok |
-| [第 4 章　测量：把一个属性变成数字](04-measurement/index.md) | M/R | done | 4257 | ok |
-| [第 5 章　误差与信度：同一个东西量两次为什么不同](05-error-and-reliability/index.md) | M/R | done | 4295 | ok |
+| [第 4 章　测量：把一个属性变成数字](04-measurement/index.md) | M/R | done | 4274 | ok |
+| [第 5 章　误差与信度：同一个东西量两次为什么不同](05-error-and-reliability/index.md) | M/R | done | 4276 | ok |
 | [第 6 章　效度：你测的是你以为的那个东西吗](06-validity/index.md) | R/M | done | 4105 | ok |
-| [第 7 章　方差分解：分数里的波动属于谁](07-variance-decomposition/index.md) | R | done | 3681 | ok |
-| [第 8 章　抽样与不确定度：区间从哪来](08-sampling-and-uncertainty/index.md) | M/D | done | 3256 | ok |
-| [第 9 章　实验设计：对照、配对、随机化与消融](09-design-of-experiments/index.md) | M/R | done | 3604 | ok |
-| [第 10 章　假设检验：p 值、精确 McNemar 与把握度](10-testing-and-power/index.md) | M/D | done | 3696 | ok |
-| [第 11 章　Agent = 模型 + Harness](11-model-plus-harness/index.md) | R | done | 3765 | ok |
-| [第 12 章　分数属于配置，不属于某个变量](12-a-score-belongs-to-a-configuration/index.md) | R | done | 3982 | ok |
-| [第 13 章　一次尝试：中立记录的最小字段](13-one-attempt/index.md) | D | done | 4083 | ok |
+| [第 7 章　方差分解：分数里的波动属于谁](07-variance-decomposition/index.md) | R | done | 3708 | ok |
+| [第 8 章　抽样与不确定度：区间从哪来](08-sampling-and-uncertainty/index.md) | M/D | done | 3279 | ok |
+| [第 9 章　实验设计：对照、配对、随机化与消融](09-design-of-experiments/index.md) | M/R | done | 3653 | ok |
+| [第 10 章　假设检验：p 值、精确 McNemar 与把握度](10-testing-and-power/index.md) | M/D | done | 3719 | ok |
+| [第 11 章　Agent = 模型 + Harness](11-model-plus-harness/index.md) | R | done | 3789 | ok |
+| [第 12 章　分数属于配置，不属于某个变量](12-a-score-belongs-to-a-configuration/index.md) | R | done | 4000 | ok |
+| [第 13 章　一次尝试：中立记录的最小字段](13-one-attempt/index.md) | D | done | 4100 | ok |
 | [第 14 章　一道任务，和它所属的语料](14-one-task/index.md) | D | done | 3895 | ok |
-| [第 15 章　排名为什么会翻转：评估是适配，不是能力](15-fit-not-ability/index.md) | R | done | 4272 | ok |
-| [第 16 章　三个通过率，不是一个](16-three-rates/index.md) | M | done | 4190 | ok |
-| [第 17 章　成本是分数的一部分](17-cost-and-pareto/index.md) | M | done | 4168 | ok |
+| [第 15 章　排名为什么会翻转：评估是适配，不是能力](15-fit-not-ability/index.md) | R | done | 4292 | ok |
+| [第 16 章　三个通过率，不是一个](16-three-rates/index.md) | M | done | 4213 | ok |
+| [第 17 章　成本是分数的一部分](17-cost-and-pareto/index.md) | M | done | 4189 | ok |
 | [第 18 章　预算即规格](18-budget-is-specification/index.md) | M | done | 3859 | ok |
-| [第 19 章　先让测试判，最后才请裁判](19-graders/index.md) | M | done | 4231 | ok |
+| [第 19 章　先让测试判，最后才请裁判](19-graders/index.md) | M | done | 4246 | ok |
 | [第 20 章　六个维度，一个都不能省](20-six-dimensions/index.md) | M | done | 3833 | ok |
 | [第 21 章　先写下主张，再跑数据](21-write-the-claim-first/index.md) | M | done | 4100 | ok |
 | [第 22 章　要矩阵，不要一个点](22-matrix-not-a-point/index.md) | M | done | 3814 | ok |
-| [第 23 章　语料算术：为什么是二十道](23-the-corpus-arithmetic/index.md) | M | done | 3732 | ok |
+| [第 23 章　语料算术：为什么是二十道](23-the-corpus-arithmetic/index.md) | M | done | 3752 | ok |
 | [第 24 章　重复买不来把握度](24-tasks-not-repetitions/index.md) | M/D | done | 4073 | ok |
-| [第 25 章　一个项目的九步：把整条经过读回来](25-the-milestone-arc/index.md) | M | done | 3978 | ok |
-| [第 26 章　第二个 harness 抓出三个假设](26-a-second-harness/index.md) | M | done | 4163 | ok |
-| [第 27 章　平有三种](27-three-kinds-of-flat/index.md) | M | done | 4058 | ok |
-| [第 28 章　解出数说不出原因：失败分类](28-failure-classes/index.md) | M | done | 4005 | ok |
-| [第 29 章　延迟是谁的](29-whose-latency/index.md) | M | done | 3465 | ok |
+| [第 25 章　一个项目的九步：把整条经过读回来](25-the-milestone-arc/index.md) | M | done | 3997 | ok |
+| [第 26 章　第二个 harness 抓出三个假设](26-a-second-harness/index.md) | M | done | 4184 | ok |
+| [第 27 章　平有三种](27-three-kinds-of-flat/index.md) | M | done | 4087 | ok |
+| [第 28 章　解出数说不出原因：失败分类](28-failure-classes/index.md) | M | done | 4029 | ok |
+| [第 29 章　延迟是谁的](29-whose-latency/index.md) | M | done | 3502 | ok |
 | [第 30 章　审计一份评估：六个检查，三句话可以拒绝](30-audit-an-evaluation/index.md) | M | done | 3754 | ok |
 | [第 31 章　换一种 Agent，哪些结论还站得住](31-other-agent-shapes/index.md) | R | done | 3933 | ok |
 | [第 32 章　评估只读，RL 改权重](32-from-eval-to-rl/index.md) | R | done | 3914 | ok |
 | [附录 A — 术语表](appendix-a-terms/index.md) | D | done | 218 | n/a |
 | [附录 B — 三个契约](appendix-b-spec/index.md) | D | done | 1163 | n/a |
 | [附录 C — 命令参考](appendix-c-commands/index.md) | D | done | 744 | n/a |
-| [附录 D — 文献来源](appendix-d-evidence/index.md) | R | done | 919 | n/a |
+| [附录 D — 文献来源](appendix-d-evidence/index.md) | R | done | 944 | n/a |
 | [附录 E — 本书不测什么](appendix-e-not-measured/index.md) | M | done | 858 | n/a |
 
 38 页 · 状态: done 38 · 证据: D 7, M 16, M/D 3, M/R 3, R 7, R/M 1, — 1

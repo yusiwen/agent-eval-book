@@ -1,0 +1,36 @@
+<svg viewBox="0 0 800 352" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{figure-title}}">
+  <defs>
+    <marker id="f13-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+    </marker>
+  </defs>
+
+  <line x1="40" y1="28" x2="40" y2="296" class="fig-line" marker-end="url(#f13-arrow)"/>
+
+  <rect x="64" y="20" width="712" height="48" class="fig-box-em"/>
+  <text x="96" y="50" text-anchor="middle" class="fig-title" data-en="T4" data-zh="T4">T4</text>
+  <text x="144" y="41" class="fig-label" data-en="human spot-check — the calibration anchor" data-zh="人工抽查 —— 校准的锚">human spot-check — the calibration anchor</text>
+  <text x="144" y="59" class="fig-small" data-en="keep a small sample forever" data-zh="永远保留一小份样本">keep a small sample forever</text>
+
+  <rect x="64" y="76" width="712" height="48" class="fig-box-em"/>
+  <text x="96" y="106" text-anchor="middle" class="fig-title" data-en="T3" data-zh="T3">T3</text>
+  <text x="144" y="97" class="fig-label" data-en="Agent-as-a-Judge — the judge has tools and gathers evidence" data-zh="Agent-as-a-Judge —— 裁判有工具、自己取证">Agent-as-a-Judge — the judge has tools and gathers evidence</text>
+  <text x="144" y="115" class="fig-small" data-en="~90% against a human majority; ~$31 vs ~$1,297 for humans" data-zh="对人类多数票 ~90%；~$31 对 ~$1,297">~90% against a human majority; ~$31 vs ~$1,297 for humans</text>
+
+  <rect x="64" y="132" width="712" height="48" class="fig-box-em"/>
+  <text x="96" y="162" text-anchor="middle" class="fig-title" data-en="T2" data-zh="T2">T2</text>
+  <text x="144" y="153" class="fig-label" data-en="rubric + LLM judge" data-zh="评分表 + LLM 裁判">rubric + LLM judge</text>
+  <text x="144" y="171" class="fig-small" data-en="≥85% agreement with humans; position, length, self-preference bias" data-zh="与人类 ≥85% 一致；位置、长度、自我偏好偏差">≥85% agreement with humans; position, length, self-preference bias</text>
+
+  <rect x="64" y="188" width="712" height="48" class="fig-box-em"/>
+  <text x="96" y="218" text-anchor="middle" class="fig-title" data-en="T1" data-zh="T1">T1</text>
+  <text x="144" y="209" class="fig-label" data-en="reference-trajectory match (strict / unordered / subset / superset)" data-zh="参考轨迹匹配（严格 / 无序 / 子集 / 超集）">reference-trajectory match (strict / unordered / subset / superset)</text>
+  <text x="144" y="227" class="fig-small" data-en="calibration: allow better-than-reference to pass" data-zh="校准：允许「比参考更好」通过">calibration: allow better-than-reference to pass</text>
+
+  <rect x="64" y="244" width="712" height="48" class="fig-box-fill"/>
+  <text x="96" y="274" text-anchor="middle" class="fig-title" data-en="T0" data-zh="T0">T0</text>
+  <text x="144" y="265" class="fig-label" data-en="state assertion / unit test / file or DB diff / API return" data-zh="状态断言 / 单元测试 / 文件或数据库差异 / API 返回值">state assertion / unit test / file or DB diff / API return</text>
+  <text x="144" y="283" class="fig-small" data-en="no calibration: a deterministic check is a rule" data-zh="无需校准：确定性检查是一条规则">no calibration: a deterministic check is a rule</text>
+
+  <text x="400" y="328" text-anchor="middle" class="fig-label" data-en="Rule: descend to T0 wherever a command can observe the end state" data-zh="规则：只要命令能观察到终止状态，就降到 T0">Rule: descend to T0 wherever a command can observe the end state</text>
+</svg>

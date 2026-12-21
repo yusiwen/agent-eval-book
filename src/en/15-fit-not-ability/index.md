@@ -14,7 +14,7 @@ Two leaderboards disagree about which model is better. One puts model A ahead; t
 
 That sentence is easy to agree with in the abstract and hard to use in practice, because rankings arrive stripped of their conditions: "A beats B"; "this harness scores X". The conditions that produced the number sit in an appendix or nowhere. This chapter is about closing that gap.
 
-The working example is a published study of model–harness interactions: Li et al. (2026), *Finding the Right Fit* (arXiv:2610.00917), which ran a matrix of harnesses and models across three task benchmarks and measured what happened to the ordering when the harness changed. A second source, Synopticon Research's 2026 review *The Harness Moves the Score*, documents the same phenomenon in same-model harness pairs collected from public leaderboards. Neither source is about this book's companion project; both are statements about the benchmarks they examined, which is the first thing to keep attached to every number below.
+The working example is a published study of model–harness interactions: Li et al. (2026)[^finding-the-right-fit], *Finding the Right Fit* (arXiv:2610.00917), which ran a matrix of harnesses and models across three task benchmarks and measured what happened to the ordering when the harness changed. A second source, Synopticon Research's 2026 review *The Harness Moves the Score*[^synopticon-harness], documents the same phenomenon in same-model harness pairs collected from public leaderboards. Neither source is about this book's companion project; both are statements about the benchmarks they examined, which is the first thing to keep attached to every number below.
 
 - [ ] Three claims, not one
 - [ ] The reversal: one pair, two signs
@@ -45,7 +45,9 @@ The point is not that one benchmark is wrong; the thing called "the model's scor
 
 The sharpest evidence that a ranking is not a capability ranking is not a smaller gap. It is a change of sign. In the comparison reported by Li et al. (2026) on Terminal-Bench 4, one model pair was measured under two harnesses, OpenHands and PI. In one harness the pair read {{num:ev_rank_up}}: the first model led by that much. In the other harness the same pair read {{num:ev_rank_down}}: the first model trailed by that much. Same benchmark, same pair of models, same task family; only the harness changed.
 
-The sign belongs to the pair. There is no fact of the matter about whether the first model is "better than" the second in the abstract; there is a fact about the two of them inside OpenHands or inside PI on this benchmark. Change the harness and the fact changes sign. That is not noise around a true ordering. Noise would make the margin wobble while keeping its direction; a sign change says the ordering itself was a property of the condition.
+The sign belongs to the pair. There is no fact of the matter about whether the first model is "better than" the second in the abstract; there is a fact about the two of them inside OpenHands or inside PI on this benchmark. Change the harness and the fact changes sign. That is not noise around a true ordering. Noise would make the margin wobble while keeping its direction; a sign change says the ordering itself was a property of the condition. Figure 10 shows the same pair under the two harnesses: the sign flips while the benchmark and the task family stay fixed.
+
+{{figure:10}}
 
 | Reading of the same model pair | Value |
 |---|---|
@@ -121,3 +123,6 @@ The failure mode is named for the missing triple rather than for a missing numbe
 ## How this chapter connects
 
 Chapter 11 gave the object: an agent is a model plus a harness. Chapter 12 gave the ownership rule: a score belongs to a configuration. This chapter draws the consequence for every ranking you will read: the ordering belongs to the pair, and the claim must carry its triple. Chapter 22 turns that into a design — the harness-by-model matrix that lets the interaction appear — and chapter 26 takes up how far a result measured on these benchmarks can travel before it becomes a claim about another system.
+
+[^finding-the-right-fit]: Li, Y., Zhou, Y., & Teng, Y. L. (2026). Finding the Right Fit: Model-Harness Interactions across Agent Tasks. arXiv:2610.00917. <https://arxiv.org/abs/2610.00917>
+[^synopticon-harness]: Synopticon Research (2026, May 11). The Harness Moves the Score. <https://synopticonresearch.com/articles/harness-effect/>

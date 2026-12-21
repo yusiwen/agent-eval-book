@@ -1,0 +1,40 @@
+<svg viewBox="0 0 800 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{figure-title}}">
+  <text class="fig-small" x="24" y="22" data-en="Share of variance, 3 harnesses x 2 models x 4 tasks" data-zh="方差占比：3 个执行壳 × 2 个模型 × 4 个任务">Share of variance, 3 harnesses x 2 models x 4 tasks</text>
+
+  <text class="fig-label" x="24" y="46" data-en="harness" data-zh="执行壳">harness</text>
+  <rect class="fig-box-fill" x="150" y="34" width="420" height="16"/>
+  <text class="fig-small" x="580" y="46" data-en="56.7%" data-zh="56.7%">56.7%</text>
+
+  <text class="fig-label" x="24" y="70" data-en="task" data-zh="任务">task</text>
+  <rect class="fig-box-em" x="150" y="58" width="290" height="16"/>
+  <text class="fig-small" x="450" y="70" data-en="39.1%" data-zh="39.1%">39.1%</text>
+
+  <text class="fig-label" x="24" y="94" data-en="residual" data-zh="残差">residual</text>
+  <rect class="fig-box" x="150" y="82" width="15" height="16"/>
+  <text class="fig-small" x="175" y="94" data-en="2.0%" data-zh="2.0%">2.0%</text>
+
+  <text class="fig-label" x="24" y="118" data-en="interaction" data-zh="交互">interaction</text>
+  <rect class="fig-box" x="150" y="106" width="11" height="16"/>
+  <text class="fig-small" x="171" y="118" data-en="1.5%" data-zh="1.5%">1.5%</text>
+
+  <text class="fig-label" x="24" y="142" data-en="model" data-zh="模型">model</text>
+  <rect class="fig-box" x="150" y="130" width="6" height="16"/>
+  <text class="fig-small" x="166" y="142" data-en="0.7%" data-zh="0.7%">0.7%</text>
+
+  <text class="fig-small" x="24" y="180" data-en="Model-ranking reliability Eρ² as the task count grows" data-zh="模型排名的信度 Eρ²，随任务数增长">Model-ranking reliability Eρ² as the task count grows</text>
+
+  <line class="fig-line" x1="170" y1="336" x2="720" y2="336"/>
+  <line class="fig-line" x1="170" y1="336" x2="170" y2="195"/>
+  <line class="fig-line" x1="200" y1="336" x2="200" y2="344"/>
+  <text class="fig-small" x="200" y="358" text-anchor="middle" data-en="4" data-zh="4">4</text>
+  <text class="fig-small" x="720" y="358" text-anchor="end" data-en="tasks →" data-zh="任务数 →">tasks →</text>
+  <text class="fig-label" x="164" y="210" text-anchor="end" data-en="Eρ²" data-zh="Eρ²">Eρ²</text>
+
+  <path class="fig-dash" d="M 200 283 C 250 272, 300 270, 380 270 L 720 270"/>
+  <circle class="fig-box-fill" cx="200" cy="283" r="4"/>
+  <text class="fig-small" x="712" y="262" text-anchor="end" data-en="one scaffold: 0.24 at 4 tasks, cap 0.30" data-zh="一个脚手架：四个任务 0.24，上限 0.30">one scaffold: 0.24 at 4 tasks, cap 0.30</text>
+
+  <path class="fig-line" d="M 200 228 C 250 215, 300 213, 380 213 L 720 213"/>
+  <circle class="fig-box-fill" cx="200" cy="228" r="4"/>
+  <text class="fig-small" x="712" y="205" text-anchor="end" data-en="three scaffolds: 0.49 at 4 tasks, cap 0.56" data-zh="三个脚手架：四个任务 0.49，上限 0.56">three scaffolds: 0.49 at 4 tasks, cap 0.56</text>
+</svg>

@@ -34,7 +34,9 @@ Write the function out and name each slot. `score = f(Model, Harness, Task, Envi
 | Task | the item, its prompt and its grader | how hard the counted unit is, and what the unit is |
 | Environment | caps on wall-clock, steps and tokens; container; tool versions | how much of the model's ability the score is allowed to see |
 
-Read the table as a list of things that can move a score without anyone changing the model. That is the whole claim, and it is why the formula is testable: each row predicts a direction of effect, and a run that varies one row while holding the other three is a test of it. The claim is falsified — not weakened, falsified — by a model whose score is identical under every harness, on every task, in every environment. Nobody has produced that model; the evidence in this chapter is what happened when people looked. Chapter 11 built the same point from the anatomy of an agent; this chapter makes it an equation and asks what an experiment has to contain before the equation can fail.
+{{figure:8}}
+
+Figure 8 draws the formula as four inputs feeding one score. Read the table as a list of things that can move a score without anyone changing the model. That is the whole claim, and it is why the formula is testable: each row predicts a direction of effect, and a run that varies one row while holding the other three is a test of it. The claim is falsified — not weakened, falsified — by a model whose score is identical under every harness, on every task, in every environment. Nobody has produced that model; the evidence in this chapter is what happened when people looked. Chapter 11 built the same point from the anatomy of an agent; this chapter makes it an equation and asks what an experiment has to contain before the equation can fail.
 
 A corollary catches most real reports. If the four inputs are all free to vary, then a score is a property of a four-tuple, and any comparison that changes two inputs at once measures the pair, not either variable. That is not a nicety of wording; it drives the design in Point 2 and the reversal in Point 3.
 
@@ -42,7 +44,7 @@ A corollary catches most real reports. If the four inputs are all free to vary, 
 
 ### Point 2 · The experiment that makes a model claim falsifiable
 
-A model claim needs a matrix. Hold the tasks and the environment fixed, vary the harness and the model together, and you get a grid whose rows are harnesses and whose columns are models; a model's column can then be compared inside each row, and the comparison can disagree across rows, which is exactly the event the formula predicts and a one-harness design cannot see. The published instance this chapter quotes is Li et al. (2026), *Finding the Right Fit* (arXiv:2610.00917), and it is worth reading the three rows of its summary the way a table of claims should be read — each magnitude with its scope.
+A model claim needs a matrix. Hold the tasks and the environment fixed, vary the harness and the model together, and you get a grid whose rows are harnesses and whose columns are models; a model's column can then be compared inside each row, and the comparison can disagree across rows, which is exactly the event the formula predicts and a one-harness design cannot see. The published instance this chapter quotes is Li et al. (2026)[^finding-the-right-fit], *Finding the Right Fit* (arXiv:2610.00917), and it is worth reading the three rows of its summary the way a table of claims should be read — each magnitude with its scope.
 
 ```
 | Finding | Magnitude | Scope | Source |
@@ -101,3 +103,5 @@ That gives a procedure short enough to run on someone else's table. Name the fou
 ## How this chapter connects
 
 Chapter 15 takes the reversal and asks what it is a fit between: the harness is fitted to a model and a task family, which is why the same pair changes sign across scaffolds. Chapter 13 starts on the other end of the same configuration — one attempt, recorded in a vocabulary that keeps model, harness, task and environment apart.
+
+[^finding-the-right-fit]: Li, Y., Zhou, Y., & Teng, Y. L. (2026). Finding the Right Fit: Model-Harness Interactions across Agent Tasks. arXiv:2610.00917. <https://arxiv.org/abs/2610.00917>

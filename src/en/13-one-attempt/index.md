@@ -25,7 +25,9 @@ This chapter reads that page closely: what one attempt is, what the record aroun
 
 ### Point 1 · One attempt is one trip through the loop
 
-One attempt is one trip through the loop: a prompt, a work copy, a record of what happened, and a verdict. The prompt is the task's instructions plus whatever the arm adds. The work copy is a directory that starts empty of everything the attempt did not put there, plus, for a harness that keeps state in the home directory, a fresh state directory as well. The record is the raw trajectory the harness wrote and the projected record built from it. The verdict is the task's grade command, run in the work copy after the attempt is over.
+One attempt is one trip through the loop: a prompt, a work copy, a record of what happened, and a verdict. The prompt is the task's instructions plus whatever the arm adds. The work copy is a directory that starts empty of everything the attempt did not put there, plus, for a harness that keeps state in the home directory, a fresh state directory as well. The record is the raw trajectory the harness wrote and the projected record built from it. The verdict is the task's grade command, run in the work copy after the attempt is over. Figure 9 draws the shape: task, attempt, record, report.
+
+{{figure:9}}
 
 Read the sentence in the spec again, because its second half is the whole design: *the verdict is the task's, not the harness's; everything else is observation*. The harness reports what it saw — how many steps, how many tokens, how the loop ended, which tool calls were refused. Whether the work copy passes the test is not something the harness is asked. The grade command is specified by the task, run by the adapter in the work copy after the run terminates, and it is the only thing in the record that counts as an answer.
 

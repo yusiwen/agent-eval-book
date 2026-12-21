@@ -14,7 +14,7 @@ You have read a leaderboard the way the table invites you to read it: down the r
 
 The number in that row was not produced by a model. It was produced by a program: a model in the middle of a loop that decides what it sees, what it may do, and what it may try again. Change that program and leave the model's weights untouched, and the score moves — not by a rounding error but by more than most of the gaps leaderboards argue about. So the first job of this chapter is to name that program and its parts; the second is to put a number on how far the score moves when only the program changes, with the scope of that number attached every time it is quoted.
 
-The evidence is literature, not a run of ours — the chapter carries `R` in its header for that reason. Every magnitude below is a statement about particular leaderboard pairs on particular benchmarks, published in 2026, and each one carries a scope that travels with it. The central source is Synopticon Research's [*The Harness Moves the Score*](https://synopticonresearch.com/articles/harness-effect/) (2026), which collected leaderboard entries naming the same model and measured how far apart their scores sat. Kapoor et al. (2024) made the neighbouring argument: an agent's headline number hides the design choices that produced it, and a number printed without them is one nobody can reproduce.
+The evidence is literature, not a run of ours — the chapter carries `R` in its header for that reason. Every magnitude below is a statement about particular leaderboard pairs on particular benchmarks, published in 2026, and each one carries a scope that travels with it. The central source is Synopticon Research's [*The Harness Moves the Score*](https://synopticonresearch.com/articles/harness-effect/) (2026)[^synopticon-harness], which collected leaderboard entries naming the same model and measured how far apart their scores sat. Kapoor et al. (2024)[^ai-agents-that-matter] made the neighbouring argument: an agent's headline number hides the design choices that produced it, and a number printed without them is one nobody can reproduce.
 
 - [ ] A row names a model; the object is a model plus a harness
 - [ ] Same model, different harness: the drift measurement
@@ -40,7 +40,9 @@ To talk about it without hand-waving, the companion's outline fixes the harness 
 | 7. Permissions / human-in-the-loop | Which actions require approval, and where does the run stop and wait? |
 | 8. Observability | Can a later reader reconstruct the decision chain from the trace? |
 
-Not every scaffold implements all eight, and the parts interact: a loop that never replans makes a rich tool surface useless. But the list turns "the harness" into something you can point at — when your score moves after a change, or disagrees with someone else's on the same task set, these are the questions to ask first.
+{{figure:7}}
+
+Figure 7 sets the eight parts out side by side, each with the question it answers. Not every scaffold implements all eight, and the parts interact: a loop that never replans makes a rich tool surface useless. But the list turns "the harness" into something you can point at — when your score moves after a change, or disagrees with someone else's on the same task set, these are the questions to ask first.
 
 **Named failure mode — the invisible column.** Symptom: a comparison table has a column for the model and a column for the score and no column for the harness, so the two rows differ in two things at once and the write-up credits the difference to the model. The fix is to look for the harness where the table keeps it — the paper's methods section, the leaderboard's submission form, the tooltip — and if there is none, to write "harness unstated" beside the row instead of a comparison.
 
@@ -90,7 +92,7 @@ The share needs the same care as the drift. A "share of the score" is not a vari
 
 ### Point 5 · The mechanism: failures handed back in a usable form
 
-If the model does the thinking, why does the program around it move the score so much? A matched-trajectory analysis (Li, Zhou and Teng, 2026) examined the same models inside several harnesses and reports a narrow mechanism: models initiate almost all repairs themselves. The model notices that the command failed and proposes the next attempt without being told to. What separates harnesses is whether they hand the failure back in a form the model can use.
+If the model does the thinking, why does the program around it move the score so much? A matched-trajectory analysis (Li, Zhou and Teng, 2026)[^finding-the-right-fit] examined the same models inside several harnesses and reports a narrow mechanism: models initiate almost all repairs themselves. The model notices that the command failed and proposes the next attempt without being told to. What separates harnesses is whether they hand the failure back in a form the model can use.
 
 That sounds small until you write down what "a form it can use" contains. The exit code, the file and line, the failing assertion, the stderr the tool actually printed, the state the sandbox is left in, and a way to try again — all of these are inputs to the model's next step. A harness that turns a stack trace into the word "error", drops the failing test name, or refuses a retry has not changed the model; it has changed the evidence the model reasons from. And a harness that does the opposite improves what looks like "model capability" while leaving the weights exactly as they were. Two consequences follow. The analysis points at parts three and five of the Point 1 table — the tool surface and the error path — with part six, verification, the same loop pointed at the model's own answer. And the effect is an interaction, not a constant: the same analysis reports that lean scaffolds suit strong models while guided scaffolds suit models that often emit malformed tool calls. A harness that helps one model can cost another, which is the subject of chapter 15.
 
@@ -119,3 +121,7 @@ Which leaves the practical question: what may you still say about a row? You may
 ## How this chapter connects
 
 Chapter 12 turns the object into an experiment design: a score belongs to a configuration, and a configuration is what you write down before the run — model, harness, task family, budget. Chapter 15 takes the interaction further and shows a ranking reversing when the harness changes, which is what "fit, not ability" means. The same question one level out — what a published table licenses you to say when you did not run it — belongs to chapter 30.
+
+[^synopticon-harness]: Synopticon Research (2026, May 11). The Harness Moves the Score. <https://synopticonresearch.com/articles/harness-effect/>
+[^ai-agents-that-matter]: Kapoor, S., Stroebl, B., Siegel, Z. S., et al. (2024). AI Agents That Matter. arXiv:2407.01502. <https://arxiv.org/abs/2407.01502>
+[^finding-the-right-fit]: Li, Y., Zhou, Y., & Teng, Y. L. (2026). Finding the Right Fit: Model-Harness Interactions across Agent Tasks. arXiv:2610.00917. <https://arxiv.org/abs/2610.00917>

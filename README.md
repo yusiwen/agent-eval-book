@@ -12,9 +12,12 @@ every number is recomputable offline: no model, no key, no network.
 [中文](https://yusiwen.cn/agent-eval-book/zh/)
 
 **Status: published.** 38 pages per edition — the preface, 32 chapters in six parts, and
-Appendices A–E — all `status: done`: written, cold-read (M8), and deployed. The prose is
-about 86,000 English words and 126,000 Chinese hanzi (counted by `scripts/probe.py`); the
-cold read and its per-page `WEAK` lines are in `REVIEW-LOG.md`.
+Appendices A–E — all `status: done`: written, cold-read (M8), and deployed, with **19
+schematic inline-SVG figures** (one master geometry, two label editions in `figures/`) and
+**27 footnotes** carrying the full citation of each of the 14 sources at the chapter where
+it is first cited. The prose is about 86,000 English words and 126,000 Chinese hanzi
+(counted by `scripts/probe.py`); the cold read and its per-page `WEAK` lines are in
+`REVIEW-LOG.md`.
 
 ## Read it locally
 
@@ -36,9 +39,10 @@ and a `rechecked` date) and are reproduced for reference only.
 bash scripts/verify.sh     # gate + numbers selftests → markers → sources → gate → probe → 24 labs → both builds
 ```
 
-- `scripts/gate.py` — 9 checks across all 38 pages × 2 editions: structure, front matter,
+- `scripts/gate.py` — 11 checks across all 38 pages × 2 editions: structure, front matter,
   length bands, code-block parity, glossary terms, chapter skeleton, number-marker parity,
-  lab declarations, generated progress blocks.
+  lab declarations, figure registry/markers, footnote labels/citations, generated progress
+  blocks.
 - `scripts/probe.py` — page status, evidence badge, prose length and band; `--progress`
   rewrites the generated table in `src/en/progress.md` / `src/zh/progress.md`.
 - `labs/` — 24 runnable labs whose exit code is the verdict, plus three paper-only
@@ -59,9 +63,10 @@ src/en/, src/zh/          the two editions, same slugs: 00-preface, 01-…, 32-�
 booklab/                  book-owned arithmetic (17 modules: recount, headroom, mcnemar_table, …)
 labs/NN-slug/labN_*.py    runnable labs; exit code is the verdict
 facts/                    numbers.toml (270 pinned numbers), refs.toml, pending.toml, pins.toml
+figures/                  manifest.toml + 19 SVG masters (data-en/data-zh labels), expanded inline
 data/terms.tsv            bilingual term table (13 rows), greppable in both editions
 scripts/                  gate.py, probe.py, expand-numbers.py, check-numbers.py, build/serve/verify
-theme/                    the language switcher (lang.css, lang.js)
+theme/                    the language switcher and figure styles (lang.css, lang.js, figures.css)
 src/*/progress.md         the generated status table (hand-written framing only)
 AUTHORING.md, REVIEW.md   the writing contract and the cold-read checklist
 REVIEW-LOG.md             the M8 cold read: per-page WEAK lines and findings applied

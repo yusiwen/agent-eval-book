@@ -51,7 +51,9 @@ m7 是把第二个厂商的臂放进同一张表的那个里程碑：`glm-5.3-fl
 | `flash` | {{num:lat_flash_calls}} | {{num:lat_flash_empty}} | {{num:lat_flash_total}} | {{num:lat_flash_share}} |
 | `glm` | {{num:lat_glm_calls}} | {{num:lat_glm_empty}} | {{num:lat_glm_total_s}} | {{num:lat_glm_share}} |
 
-按正确的顺序读这些列。两个臂的调用数差不多；空调用数却完全不在一个量级。`glm` 把 {{num:lat_glm_total_s}} 模型时间里的 {{num:lat_glm_empty_s}}——{{num:lat_glm_share}}——花在了没有返回正文的调用上。伴随仓库自己的计划在这份 lab 存在之前就按同一批记录写出这个占比，并把它四舍五入成 {{num:plan_lat_share}}，是同一个数。`flash` 用同样方式花掉 {{num:lat_flash_total}} 里的 {{num:lat_flash_share}}，只有一次空调用。
+{{figure:19}}
+
+图 19 把同样两个臂按比例画成条形：空响应那一类在 `flash` 上只是一条细边，在 `glm` 上却是最大的一块。按正确的顺序读这些列。两个臂的调用数差不多；空调用数却完全不在一个量级。`glm` 把 {{num:lat_glm_total_s}} 模型时间里的 {{num:lat_glm_empty_s}}——{{num:lat_glm_share}}——花在了没有返回正文的调用上。伴随仓库自己的计划在这份 lab 存在之前就按同一批记录写出这个占比，并把它四舍五入成 {{num:plan_lat_share}}，是同一个数。`flash` 用同样方式花掉 {{num:lat_flash_total}} 里的 {{num:lat_flash_share}}，只有一次空调用。
 
 空响应听起来像是模型答得太快。token 数说的正相反。两个臂的每一次空调用都带着 `completion_tokens` 为 {{num:lat_comp}}：模型生成了完整的一整块推理，而 harness 收到的响应里既没有正文，也没有工具调用。这个响应正文为空，背后却是一整份生成预算。那是一个重试条件，不是模型慢慢在写答案。
 

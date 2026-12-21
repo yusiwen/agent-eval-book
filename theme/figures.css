@@ -1,0 +1,89 @@
+/* Figures: inline SVG fragments expanded from figures/*.svg by
+   scripts/expand-numbers.py. All colour comes from the page's own theme
+   variables (currentColor + opacities), so one geometry reads correctly in the
+   light and dark themes and prints without a second palette. */
+
+.book-figure {
+  margin: 1.75rem 0;
+  text-align: center;
+}
+
+.book-figure svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  color: var(--fg);
+}
+
+.book-figure figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.9em;
+  line-height: 1.5;
+  color: var(--icons);
+}
+
+.book-figure .fig-box {
+  fill: currentColor;
+  fill-opacity: 0.06;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.book-figure .fig-box-em {
+  fill: currentColor;
+  fill-opacity: 0.16;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.book-figure .fig-box-fill {
+  fill: currentColor;
+  fill-opacity: 0.32;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.book-figure .fig-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.book-figure .fig-dash {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+.book-figure .fig-label {
+  fill: currentColor;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.book-figure .fig-small {
+  fill: currentColor;
+  font-size: 12px;
+  font-family: inherit;
+}
+
+.book-figure .fig-title {
+  fill: currentColor;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+}
+
+.book-figure .fig-mono {
+  fill: currentColor;
+  font-size: 13px;
+  font-family: var(--mono-font, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+}
+
+@media print {
+  .book-figure {
+    break-inside: avoid;
+  }
+}

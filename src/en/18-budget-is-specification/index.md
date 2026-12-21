@@ -44,7 +44,7 @@ The row people forget is the budget row, because a budget does not look like a p
 
 ### Point 2 · What moving the limit does to a gap
 
-The clearest evidence that a budget is a measurement parameter comes from a benchmark that moved one. Buchanan et al. (2026), in *Benchmarks as Software*, relaxing the wall-clock bound found that the change closed a {{num:ev_budget_gap}} gap between harnesses on one model, and shrank a {{num:ev_budget_gap_wide}} gap on a smaller model to {{num:ev_budget_gap_small}}. The scope of that finding is the benchmarks audited in that paper, not this book's corpus; nothing here says the same number would appear on ours.
+The clearest evidence that a budget is a measurement parameter comes from a benchmark that moved one. Buchanan et al. (2026)[^benchmarks-as-software], in *Benchmarks as Software*, relaxing the wall-clock bound found that the change closed a {{num:ev_budget_gap}} gap between harnesses on one model, and shrank a {{num:ev_budget_gap_wide}} gap on a smaller model to {{num:ev_budget_gap_small}}. The scope of that finding is the benchmarks audited in that paper, not this book's corpus; nothing here says the same number would appear on ours.
 
 Nothing here needs it to. The shape of the result is what transfers: with the same models, the same tasks and the same grader, giving the agent more time made two harnesses that had been a clear distance apart come together, and pulled a third, larger separation down to a fraction of itself. The comparison that had been read as a ranking of harnesses was, to a large extent, a ranking of how well each harness spent a clock it was not being compared on. A gap of that size is not a rounding detail. It is bigger than most of the effects these evaluations are run to detect, which means a table that does not state its budget is not stating an effect size either.
 
@@ -149,3 +149,5 @@ A budget pinned in the run file, printed in the report, and diffed before a tabl
 ## How this chapter connects
 
 Chapter 20 turns the pin into a template: six dimensions a report must declare, none optional, and the budget is the dimension this chapter has been pinning. Chapter 22 takes the last step and reads a result as a matrix of settings rather than a point, which is where a budget column stops being a footnote and becomes an axis.
+
+[^benchmarks-as-software]: Buchanan, E. K., Zhou, C., & Linderman, S. W. (2026). Benchmarks as Software: Terminal-Bench and the Case for Continuous Benchmarks. arXiv:2611.08417. <https://arxiv.org/abs/2611.08417>

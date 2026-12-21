@@ -61,3 +61,31 @@ Remaining known weaknesses are the `WEAK` column: constructed counter-examples i
 theory chapters, second-hand literature magnitudes in 11, 12 and 31 (quoted with scope), and
 the deliberate small corpora (12 and 16 tasks). None is silent: each is stated on the page or
 in Appendix E.
+
+
+---
+
+## Post-publication revision — figures and footnotes (2026-12-21)
+
+Two gaps found in a post-publication audit were closed without rewriting argument:
+
+1. **Figures.** All 19 figures planned in PLAN §10 are now inline SVG, expanded from one
+   master per figure in `figures/` (`figures/manifest.toml` registry; every `<text>` carries
+   `data-en`/`data-zh`; `scripts/expand-numbers.py` writes one geometry with two label
+   editions and a generated `<figcaption>`). Each chapter names its figure in prose
+   (`Figure N` / `图 N`) and the gate checks marker parity, chapter ownership and the prose
+   naming. Numerals inside a master were verified against the chapter's own text (no
+   marker expansion inside SVG); they are schematic, not new measurements.
+2. **Footnotes.** The first author-year citation of each source on a page now carries a
+   footnote `[^ref-id]` with the full citation from `facts/refs.toml` (URLs in angle
+   brackets), defined at the foot of the page — 27 definitions across 15 chapters in each
+   edition, covering all 14 sources. The gate compares each definition against its
+   `refs.toml` record, requires refs and definitions to pair up on the page, requires the
+   same label set in both editions, and requires every ref to be footnoted in at least one
+   chapter. Appendix D stays the provenance table (identifier, scope, recheck date); scope
+   is still stated in the chapter prose, not moved into the footnotes.
+
+`WEAK`: the figures are schematic by design (no data plots); a reader who wants error bars
+on the bars in figures 3, 14, 15 and 19 must recompute them with the labs — the figures
+show the arithmetic the chapters already state, not independent evidence. Footnote scope is
+deliberately one line shorter than Appendix D's scope column.

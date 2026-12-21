@@ -60,7 +60,9 @@ Three discordant tasks, all one way, and the exact p is a quarter. Generalise by
 | 5 of 12 | {{num:mcnemar_p5}} |
 | 6 of 12 | {{num:mcnemar_p6}} |
 
-At twelve tasks the first rung under 0.05 is {{num:mcnemar_min_discordant}} disagreements: six of twelve, all one way. Pause on what that demand means. Half the corpus would have to be solved by exactly one arm, which is not two close models but a different product. The test is McNemar's (McNemar, 1947), evaluated exactly rather than through the chi-square approximation: the approximation is least trustworthy at the small counts where a twelve-task corpus lives. The ladder, printed:
+{{figure:6}}
+
+At twelve tasks the first rung under 0.05 is {{num:mcnemar_min_discordant}} disagreements: six of twelve, all one way. Figure 6 draws that ladder: four rungs, with p = 0.05 the line only the last one clears. Pause on what that demand means. Half the corpus would have to be solved by exactly one arm, which is not two close models but a different product. The test is McNemar's (1947)[^mcnemar1947], evaluated exactly rather than through the chi-square approximation: the approximation is least trustworthy at the small counts where a twelve-task corpus lives. The ladder, printed:
 
 ```bash
 python3 -m booklab.mcnemar_table --n 12
@@ -154,3 +156,6 @@ Put the two habits side by side and the chapter's takeaway is short. A p-value i
 ## How this chapter connects
 
 Chapter 21 makes you write down the claim before the run — the comparison, the threshold and the difference you would accept — so that a flat verdict cannot be reinterpreted after the fact. Chapter 23 turns this ladder into the companion's own corpus arithmetic, and chapter 24 shows why repetitions refine a task's verdict without adding a single unit of evidence. Chapter 27 separates the three kinds of flat that this chapter's threshold can only partly tell apart.
+
+[^mcnemar1947]: McNemar, Q. (1947). Note on the sampling error of the difference between correlated proportions or percentages. Psychometrika, 12(2), 153-157. <https://doi.org/10.1007/BF02295996>
+

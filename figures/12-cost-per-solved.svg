@@ -1,0 +1,19 @@
+<svg viewBox="0 0 800 264" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{figure-title}}">
+  <text x="400" y="32" text-anchor="middle" class="fig-small" data-en="Arm flash, m4: same rows, two definitions" data-zh="flash 的 m4：同一批行，两种定义">Arm flash, m4: same rows, two definitions</text>
+
+  <rect x="24" y="54" width="180" height="48" rx="6" class="fig-box"/>
+  <text x="114" y="83" text-anchor="middle" class="fig-label" data-en="Arm-level" data-zh="臂级">Arm-level</text>
+  <rect x="220" y="54" width="225" height="48" rx="6" class="fig-box-em"/>
+  <text x="455" y="83" class="fig-label" data-en="141174" data-zh="141174">141174</text>
+
+  <line x1="445" y1="102" x2="445" y2="130" class="fig-dash"/>
+  <text x="452" y="122" class="fig-small" data-en="gap 37.4%" data-zh="差距 37.4%">gap 37.4%</text>
+
+  <rect x="24" y="130" width="180" height="48" rx="6" class="fig-box"/>
+  <text x="114" y="159" text-anchor="middle" class="fig-label" data-en="Tier-level, tier 3" data-zh="档位级，tier 3">Tier-level, tier 3</text>
+  <rect x="220" y="130" width="360" height="48" rx="6" class="fig-box-fill"/>
+  <text x="590" y="159" class="fig-label" data-en="225386" data-zh="225386">225386</text>
+
+  <text x="24" y="214" class="fig-small" data-en="Arm-level: all attempt tokens ÷ the arm's solved tasks" data-zh="臂级：所有尝试的 token ÷ 这个臂解出的题">Arm-level: all attempt tokens ÷ the arm's solved tasks</text>
+  <text x="24" y="236" class="fig-small" data-en="Tier-level: per-task medians × reps ÷ the tier's solved tasks" data-zh="档位级：逐题中位数 × 重复次数 ÷ 这个档位解出的题">Tier-level: per-task medians × reps ÷ the tier's solved tasks</text>
+</svg>

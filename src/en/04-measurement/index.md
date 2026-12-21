@@ -12,7 +12,9 @@
 
 Someone asks how good an agent is at fixing small programs. Nothing in the room measures goodness. There is no dial to read; the attribute lives in a sentence and not in the world. The only route is substitution: replace the attribute with a procedure — run a particular command on a particular copy of a task, look at the exit code, write down one verdict. That substitution is what this book calls a measurement, and it is the most consequential decision in the evaluation, because the reader of a report usually sees only the number at the end of the chain and never the choices that put it there.
 
-The companion's rows make the substitution visible. Each attempt record carries the task's name, a `grade` block with a command, exit code, solved flag and tamper flag, and a `stop` field for how the run ended. None of those observes "good at fixing programs" directly. Each is the end of a chain that starts with English and finishes with a machine-checkable verdict, and every link drops something: the definition drops what it will not look at, the indicator drops the rest of the construct, the scale drops the arithmetic it cannot support. A reader who forgets the drops reads a number as if it were the attribute itself.
+The companion's rows make the substitution visible. Each attempt record carries the task's name, a `grade` block with a command, exit code, solved flag and tamper flag, and a `stop` field for how the run ended. None of those observes "good at fixing programs" directly. Each is the end of a chain that starts with English and finishes with a machine-checkable verdict, and every link drops something: the definition drops what it will not look at, the indicator drops the rest of the construct, the scale drops the arithmetic it cannot support. A reader who forgets the drops reads a number as if it were the attribute itself. Figure 1 draws the chain and what each link drops.
+
+{{figure:1}}
 
 - [ ] An attribute is not a number
 - [ ] The operational definition this book uses
@@ -23,7 +25,7 @@ The companion's rows make the substitution visible. Each attempt record carries 
 
 ### Point 1 · An attribute is not a number
 
-The vocabulary for this step comes from Stevens (1946), whose essay defines measurement as the assignment of numerals to objects or events according to rules. The rules matter more than the numerals: they say which comparisons the assignment licenses. Stevens sorts the rules into four scales — nominal, ordinal, interval and ratio — and the sorting is a ladder of permission, not of quality. Each rung up permits one more arithmetic operation, and each rung up also asserts one more thing about the attribute that the lower rung did not.
+The vocabulary for this step comes from Stevens (1946)[^stevens1946], whose essay defines measurement as the assignment of numerals to objects or events according to rules. The rules matter more than the numerals: they say which comparisons the assignment licenses. Stevens sorts the rules into four scales — nominal, ordinal, interval and ratio — and the sorting is a ladder of permission, not of quality. Each rung up permits one more arithmetic operation, and each rung up also asserts one more thing about the attribute that the lower rung did not.
 
 | Scale | What it permits | Evaluation example | Where the arithmetic stops |
 | --- | --- | --- | --- |
@@ -113,3 +115,5 @@ Where the refusals go next is the rest of the book's plan. Chapter 13 keeps the 
 ## How this chapter connects
 
 This chapter hands chapter 5 one operational definition and one discipline: the same definition run twice produces different numbers, and that difference is the reliability question. Chapter 6 asks the next question up the chain — whether this indicator measures the construct it is named for — while the neutral record, the grader and the failure classes get their own chapters later (13, 19 and 28).
+
+[^stevens1946]: Stevens, S. S. (1946). On the theory of scales of measurement. Science, 103(2684), 677-680. <https://doi.org/10.1126/science.103.2684.677>

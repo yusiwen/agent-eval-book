@@ -1,0 +1,59 @@
+<svg viewBox="0 0 800 316" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{figure-title}}">
+
+  <text x="400" y="30" text-anchor="middle" class="fig-title" data-en="9 milestones · 30 days · 9 done" data-zh="9 个里程碑 · 30 天 · 9 个完成">9 milestones · 30 days · 9 done</text>
+
+  <path d="M48,150 Q400,50 752,150" class="fig-line"/>
+
+  <circle cx="48" cy="150" r="5" class="fig-box-fill"/>
+  <text x="48" y="136" text-anchor="middle" class="fig-mono" data-en="M-spec" data-zh="M-spec">M-spec</text>
+  <text x="48" y="172" text-anchor="middle" class="fig-small" data-en="2 d" data-zh="2 天">2 d</text>
+
+  <circle cx="136" cy="128" r="5" class="fig-box-fill"/>
+  <text x="136" y="114" text-anchor="middle" class="fig-mono" data-en="M0" data-zh="M0">M0</text>
+  <text x="136" y="150" text-anchor="middle" class="fig-small" data-en="4 d" data-zh="4 天">4 d</text>
+
+  <circle cx="224" cy="113" r="5" class="fig-box-fill"/>
+  <text x="224" y="99" text-anchor="middle" class="fig-mono" data-en="M1" data-zh="M1">M1</text>
+  <text x="224" y="135" text-anchor="middle" class="fig-small" data-en="4 d" data-zh="4 天">4 d</text>
+
+  <circle cx="312" cy="103" r="5" class="fig-box-fill"/>
+  <text x="312" y="89" text-anchor="middle" class="fig-mono" data-en="M2" data-zh="M2">M2</text>
+  <text x="312" y="125" text-anchor="middle" class="fig-small" data-en="4 d" data-zh="4 天">4 d</text>
+
+  <circle cx="400" cy="100" r="5" class="fig-box-fill"/>
+  <text x="400" y="86" text-anchor="middle" class="fig-mono" data-en="M3" data-zh="M3">M3</text>
+  <text x="400" y="122" text-anchor="middle" class="fig-small" data-en="3 d" data-zh="3 天">3 d</text>
+
+  <circle cx="488" cy="103" r="5" class="fig-box-fill"/>
+  <text x="488" y="89" text-anchor="middle" class="fig-mono" data-en="M4" data-zh="M4">M4</text>
+  <text x="488" y="125" text-anchor="middle" class="fig-small" data-en="3 d" data-zh="3 天">3 d</text>
+
+  <circle cx="576" cy="113" r="5" class="fig-box-fill"/>
+  <text x="576" y="99" text-anchor="middle" class="fig-mono" data-en="M5" data-zh="M5">M5</text>
+  <text x="576" y="135" text-anchor="middle" class="fig-small" data-en="5 d" data-zh="5 天">5 d</text>
+
+  <circle cx="664" cy="128" r="5" class="fig-box-fill"/>
+  <text x="664" y="114" text-anchor="middle" class="fig-mono" data-en="M6" data-zh="M6">M6</text>
+  <text x="664" y="150" text-anchor="middle" class="fig-small" data-en="3 d" data-zh="3 天">3 d</text>
+
+  <circle cx="752" cy="150" r="5" class="fig-box-fill"/>
+  <text x="752" y="136" text-anchor="middle" class="fig-mono" data-en="M7" data-zh="M7">M7</text>
+  <text x="752" y="172" text-anchor="middle" class="fig-small" data-en="2 d" data-zh="2 天">2 d</text>
+
+  <rect x="32" y="190" width="220" height="64" class="fig-box-em"/>
+  <text x="142" y="210" text-anchor="middle" class="fig-label" data-en="M1 acceptance gate" data-zh="M1 验收闸">M1 acceptance gate</text>
+  <text x="142" y="228" text-anchor="middle" class="fig-small" data-en="0 differences over" data-zh="对 108 次尝试">0 differences over</text>
+  <text x="142" y="246" text-anchor="middle" class="fig-small" data-en="108 attempts" data-zh="0 处差异">108 attempts</text>
+
+  <rect x="290" y="190" width="220" height="64" class="fig-box-em"/>
+  <text x="400" y="210" text-anchor="middle" class="fig-label" data-en="M4 acceptance gate" data-zh="M4 验收闸">M4 acceptance gate</text>
+  <text x="400" y="228" text-anchor="middle" class="fig-small" data-en="flat: p = 1.000" data-zh="平：p = 1.000">flat: p = 1.000</text>
+  <text x="400" y="246" text-anchor="middle" class="fig-small" data-en="63.5-minute first pass" data-zh="第一遍 63.5 分钟">63.5-minute first pass</text>
+
+  <rect x="548" y="190" width="220" height="64" class="fig-box-em"/>
+  <text x="658" y="210" text-anchor="middle" class="fig-label" data-en="M7 acceptance gate" data-zh="M7 验收闸">M7 acceptance gate</text>
+  <text x="658" y="228" text-anchor="middle" class="fig-small" data-en="paired p = 0.250" data-zh="配对 p = 0.250">paired p = 0.250</text>
+  <text x="658" y="246" text-anchor="middle" class="fig-small" data-en="a verdict on the corpus" data-zh="裁决说的是这份语料">a verdict on the corpus</text>
+
+  <text x="400" y="288" text-anchor="middle" class="fig-label" data-en="a state changes only when its acceptance command passes" data-zh="状态只在验收命令通过时改变">a state changes only when its acceptance command passes</text>
+</svg>

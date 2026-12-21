@@ -1,0 +1,39 @@
+<svg viewBox="0 0 800 336" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{figure-title}}">
+  <defs>
+    <marker id="f16-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+    </marker>
+  </defs>
+
+  <rect x="200" y="16" width="400" height="78" class="fig-box-em"/>
+  <text x="400" y="40" text-anchor="middle" class="fig-label" data-en="The Attempt record — one schema" data-zh="尝试记录 —— 一套 schema">The Attempt record — one schema</text>
+  <text x="400" y="60" text-anchor="middle" class="fig-mono" data-en="fingerprint · prepare_workcopy · run" data-zh="fingerprint · prepare_workcopy · run">fingerprint · prepare_workcopy · run</text>
+  <text x="400" y="78" text-anchor="middle" class="fig-mono" data-en="install_hidden · attempt_from_run (5 functions)" data-zh="install_hidden · attempt_from_run（5 个函数）">install_hidden · attempt_from_run (5 functions)</text>
+
+  <line x1="194" y1="122" x2="194" y2="98" class="fig-line" marker-end="url(#f16-arrow)"/>
+  <line x1="606" y1="122" x2="606" y2="98" class="fig-line" marker-end="url(#f16-arrow)"/>
+
+  <rect x="24" y="126" width="340" height="88" class="fig-box"/>
+  <text x="194" y="152" text-anchor="middle" class="fig-title" data-en="TinyCode" data-zh="TinyCode">TinyCode</text>
+  <text x="194" y="174" text-anchor="middle" class="fig-mono" data-en="MODEL_IN_CONFIG = True" data-zh="MODEL_IN_CONFIG = True">MODEL_IN_CONFIG = True</text>
+  <text x="194" y="196" text-anchor="middle" class="fig-small" data-en="model in config.json; file in $HOME" data-zh="模型在 config.json；轨迹在 $HOME">model in config.json; file in $HOME</text>
+
+  <rect x="436" y="126" width="340" height="88" class="fig-box"/>
+  <text x="606" y="152" text-anchor="middle" class="fig-title" data-en="OpenCode" data-zh="OpenCode">OpenCode</text>
+  <text x="606" y="174" text-anchor="middle" class="fig-mono" data-en="MODEL_IN_CONFIG = False" data-zh="MODEL_IN_CONFIG = False">MODEL_IN_CONFIG = False</text>
+  <text x="606" y="196" text-anchor="middle" class="fig-small" data-en="model via --model; events on stdout" data-zh="模型靠 --model；事件流写到 stdout">model via --model; events on stdout</text>
+
+  <rect x="24" y="230" width="240" height="60" class="fig-box"/>
+  <text x="144" y="252" text-anchor="middle" class="fig-label" data-en="1 · how the model arrives" data-zh="假设 1 · 模型怎么到达">1 · how the model arrives</text>
+  <text x="144" y="272" text-anchor="middle" class="fig-small" data-en="no config; --model only" data-zh="没有配置文件，只靠 --model">no config; --model only</text>
+
+  <rect x="280" y="230" width="240" height="60" class="fig-box"/>
+  <text x="400" y="252" text-anchor="middle" class="fig-label" data-en="2 · what a run returns" data-zh="假设 2 · 一次运行返回什么">2 · what a run returns</text>
+  <text x="400" y="272" text-anchor="middle" class="fig-small" data-en="both return one RunResult" data-zh="两边都返回同一个 RunResult">both return one RunResult</text>
+
+  <rect x="536" y="230" width="240" height="60" class="fig-box"/>
+  <text x="656" y="252" text-anchor="middle" class="fig-label" data-en="3 · trajectory location" data-zh="假设 3 · 轨迹放在哪里">3 · trajectory location</text>
+  <text x="656" y="272" text-anchor="middle" class="fig-small" data-en="stream kept in a local file" data-zh="把流抓到本地文件再解析">stream kept in a local file</text>
+
+  <text x="400" y="316" text-anchor="middle" class="fig-label" data-en="m5: tied on solved, 5.6x steps, 55.3x tokens" data-zh="m5：解出列打平，步数 5.6x、token 55.3x">m5: tied on solved, 5.6x steps, 55.3x tokens</text>
+</svg>

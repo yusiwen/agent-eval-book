@@ -52,7 +52,7 @@
 | 效标 | 这个分数是否与另一种方式量到的结果一致？ | 这些解出数能否预测一个没有用来调 harness 的留出集上的解出数？ |
 | 构念 | 这个分数是不是句子里那个动词命名的机制？ | 「解出」是写出了修复，还是找到了测试里已经编码的答案？ |
 
-Kapoor et al.（2024）在 *AI Agents That Matter* 里从效标这一侧论证：一个基准分数是对未来用途的预测，而一个预测只有在「不是拿来调 harness 的那份数据上」被验证过才有价值。他们还主张控制成本、主张基线要强到值得被超过——这正是本书关于「基线几乎解出全部题的语料」说过的同一句话。第三种效度是 agent 最常弄坏的那一种，因为在 agent 评估里，被打分的产物就放在 agent 能读的环境里，而通往通过测试的最短路不一定是解法。
+Kapoor et al.（2024）[^ai-agents-that-matter]在 *AI Agents That Matter* 里从效标这一侧论证：一个基准分数是对未来用途的预测，而一个预测只有在「不是拿来调 harness 的那份数据上」被验证过才有价值。他们还主张控制成本、主张基线要强到值得被超过——这正是本书关于「基线几乎解出全部题的语料」说过的同一句话。第三种效度是 agent 最常弄坏的那一种，因为在 agent 评估里，被打分的产物就放在 agent 能读的环境里，而通往通过测试的最短路不一定是解法。
 
 **命名的失败模式——把一个档位说成一个总体。** 症状：分数后面那句句子命名了一个语料从来没抽过的领域，而每道题都来自某份语料的某一个档位。修法是先把总体写下来，再从它里面抽语料，并用一句话说明哪一片被留在了外面。
 
@@ -112,7 +112,7 @@ lab6: ok
 
 ### 要点 4 · 基准会衰变，agent 会找捷径
 
-语料不是常数。Buchanan et al.（2026）在 *Benchmarks as Software* 里审查了一份发布前经过人工审阅与红队测试的基准，在后来的审计里发现它 {{num:ev_tasks_defective}} 的题有缺陷；修好之后，准确率动了 {{num:ev_accuracy_shift}}，排行榜名次最多挪了 {{num:ev_ranks_shift}}，而总体排名仍然高度相关（Spearman {{num:ev_spearman}}）。这些数值是关于他们审查的那份基准的陈述，不是换一份基准就该预期的缺陷率或名次变动。
+语料不是常数。Buchanan et al.（2026）[^benchmarks-as-software]在 *Benchmarks as Software* 里审查了一份发布前经过人工审阅与红队测试的基准，在后来的审计里发现它 {{num:ev_tasks_defective}} 的题有缺陷；修好之后，准确率动了 {{num:ev_accuracy_shift}}，排行榜名次最多挪了 {{num:ev_ranks_shift}}，而总体排名仍然高度相关（Spearman {{num:ev_spearman}}）。这些数值是关于他们审查的那份基准的陈述，不是换一份基准就该预期的缺陷率或名次变动。
 
 这个发现的两半必须一起引。高相关是让人安心的一半：排行榜整张地读，还是大致按原来的顺序排着这些臂。另一半才是定论的：排行榜几乎从来不是用来排整个赛场的，它用在边缘上——这个模型对那个模型，只差一名——而一次修题让名次动了 {{num:ev_ranks_shift}}，动的正是这份基准存在的理由所指向的那个决定。一份有 {{num:ev_tasks_defective}} 缺陷题的基准、相关系数 {{num:ev_spearman}}，不是一份坏掉的基准；它就是一份基准：一件有版本、有 bug、有修 bug 提交的软件，它的分数是有日期的。
 
@@ -149,3 +149,6 @@ lab6: ok
 ## 和前后章的关系
 
 第 7 章接着本章数出来的余量问：分数里的波动属于谁——如果分数属于一个配置，它的方差就分解到模型、执行壳、任务和重复上，而饱和语料正是任务那一项消失的情形。从基线预测配对裁决的语料算术在第 23 章；一张平表的三种含义——看不见的语料、一致的模型、不是实验的运行——在第 27 章分开；效度对一个不是编程执行壳的 agent 该问什么，是第 31 章的主题。
+
+[^ai-agents-that-matter]: Kapoor, S., Stroebl, B., Siegel, Z. S., et al. (2024). AI Agents That Matter. arXiv:2407.01502. <https://arxiv.org/abs/2407.01502>
+[^benchmarks-as-software]: Buchanan, E. K., Zhou, C., & Linderman, S. W. (2026). Benchmarks as Software: Terminal-Bench and the Case for Continuous Benchmarks. arXiv:2611.08417. <https://arxiv.org/abs/2611.08417>

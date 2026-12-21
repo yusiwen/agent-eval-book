@@ -14,7 +14,7 @@ Every chapter before this one used a number to describe a configuration and then
 
 Evaluation and reinforcement learning (RL) share a kernel: a distribution of tasks and a grader that turns an attempt into a verdict. The shared kernel is why the arithmetic of this book applies to both, and it is also why the two get confused. An evaluation reports; an RL environment trains. One corpus can serve either, and a corpus that has served the second can no longer serve the first.
 
-Two sources carry the chapter. Kapoor et al. (2024), *AI Agents That Matter*, is where the holdout, the cost control, the weak baseline and the reproduction spread come from. Buchanan et al. (2026), *Benchmarks as Software*, is where the maintenance debt comes from, scoped to the benchmark they audited. Everything else here is this book's own bookkeeping.
+Two sources carry the chapter. Kapoor et al. (2024)[^ai-agents-that-matter], *AI Agents That Matter*, is where the holdout, the cost control, the weak baseline and the reproduction spread come from. Buchanan et al. (2026)[^benchmarks-as-software], *Benchmarks as Software*, is where the maintenance debt comes from, scoped to the benchmark they audited. Everything else here is this book's own bookkeeping.
 
 - [ ] Evaluation is read-only; RL changes the weights
 - [ ] A set that is also an RL environment must be held out
@@ -112,3 +112,6 @@ Appendix E is this book's own list of what was never measured — the rows it re
 ## How this chapter connects
 
 This is the last chapter, so the concept being handed off is the one the book ends on: the boundary of what was measured. Appendix E lists every number this book refused to claim; chapter 17 holds the polarity of cost that point 3 compressed into a paragraph; chapter 8 holds the interval machinery that point 4 only named; and chapter 31's other agent shapes are the populations any next benchmark must sample before an RL environment built from it can be honest.
+
+[^ai-agents-that-matter]: Kapoor, S., Stroebl, B., Siegel, Z. S., et al. (2024). AI Agents That Matter. arXiv:2407.01502. <https://arxiv.org/abs/2407.01502>
+[^benchmarks-as-software]: Buchanan, E. K., Zhou, C., & Linderman, S. W. (2026). Benchmarks as Software: Terminal-Bench and the Case for Continuous Benchmarks. arXiv:2611.08417. <https://arxiv.org/abs/2611.08417>

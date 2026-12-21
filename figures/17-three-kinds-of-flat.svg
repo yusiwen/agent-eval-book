@@ -1,0 +1,45 @@
+<svg viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{figure-title}}">
+  <defs><marker id="f17-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+
+  <rect class="fig-box-em" x="84" y="18" width="200" height="38"/>
+  <text class="fig-label" x="184" y="43" text-anchor="middle" data-en="A flat table" data-zh="一张平表">A flat table</text>
+  <line class="fig-line" x1="184" y1="56" x2="184" y2="78" marker-end="url(#f17-arrow)"/>
+
+  <rect class="fig-box" x="24" y="80" width="320" height="44"/>
+  <text class="fig-label" x="184" y="107" text-anchor="middle" data-en="Settings match the reference?" data-zh="设置与参考一致？">Settings match the reference?</text>
+  <line class="fig-line" x1="184" y1="124" x2="184" y2="148" marker-end="url(#f17-arrow)"/>
+  <text class="fig-small" x="196" y="142" data-en="yes" data-zh="是">yes</text>
+
+  <rect class="fig-box" x="24" y="150" width="320" height="44"/>
+  <text class="fig-label" x="184" y="177" text-anchor="middle" data-en="Discordant count below threshold?" data-zh="分歧数低于阈值？">Discordant count below threshold?</text>
+  <line class="fig-line" x1="184" y1="194" x2="184" y2="218" marker-end="url(#f17-arrow)"/>
+  <text class="fig-small" x="196" y="212" data-en="no" data-zh="否">no</text>
+
+  <rect class="fig-box" x="24" y="220" width="320" height="44"/>
+  <text class="fig-label" x="184" y="247" text-anchor="middle" data-en="Margin declared before the data?" data-zh="边距事先声明了吗？">Margin declared before the data?</text>
+
+  <line class="fig-line" x1="344" y1="102" x2="426" y2="102" marker-end="url(#f17-arrow)"/>
+  <text class="fig-small" x="385" y="94" text-anchor="middle" data-en="no" data-zh="否">no</text>
+  <line class="fig-line" x1="344" y1="172" x2="426" y2="172" marker-end="url(#f17-arrow)"/>
+  <text class="fig-small" x="385" y="164" text-anchor="middle" data-en="yes" data-zh="是">yes</text>
+  <line class="fig-line" x1="344" y1="242" x2="426" y2="242" marker-end="url(#f17-arrow)"/>
+  <text class="fig-small" x="385" y="234" text-anchor="middle" data-en="yes" data-zh="是">yes</text>
+  <polyline class="fig-line" points="300,264 300,312 426,312" marker-end="url(#f17-arrow)"/>
+  <text class="fig-small" x="310" y="306" data-en="no" data-zh="否">no</text>
+
+  <rect class="fig-box-em" x="430" y="76" width="346" height="52"/>
+  <text class="fig-label" x="603" y="98" text-anchor="middle" data-en="Configuration broken" data-zh="配置坏了">Configuration broken</text>
+  <text class="fig-small" x="603" y="118" text-anchor="middle" data-en="settings diff + stop class" data-zh="设置差异 + 结束分类">settings diff + stop class</text>
+
+  <rect class="fig-box-em" x="430" y="146" width="346" height="52"/>
+  <text class="fig-label" x="603" y="168" text-anchor="middle" data-en="Corpus could not have said" data-zh="语料本来就说不出别的话">Corpus could not have said</text>
+  <text class="fig-small" x="603" y="188" text-anchor="middle" data-en="count against threshold" data-zh="分歧数对阈值">count against threshold</text>
+
+  <rect class="fig-box-em" x="430" y="216" width="346" height="52"/>
+  <text class="fig-label" x="603" y="238" text-anchor="middle" data-en="No difference" data-zh="没有差别">No difference</text>
+  <text class="fig-small" x="603" y="258" text-anchor="middle" data-en="margin + equivalence test" data-zh="事先边距 + 等效性检验">margin + equivalence test</text>
+
+  <rect class="fig-box" x="430" y="286" width="346" height="52"/>
+  <text class="fig-label" x="603" y="308" text-anchor="middle" data-en="Not a reading yet" data-zh="还不能算读法">Not a reading yet</text>
+  <text class="fig-small" x="603" y="328" text-anchor="middle" data-en="no margin declared first" data-zh="边距没有事先声明">no margin declared first</text>
+</svg>

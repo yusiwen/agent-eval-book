@@ -52,7 +52,7 @@ The trouble is that the unknown p appears on the right-hand side, inside the sta
 
 p = [ p̂ + z²/(2n) ± z √(p̂(1 − p̂)/n + z²/(4n²)) ] / (1 + z²/n).
 
-The parabola in step 4 opens upward, so it is negative between its two roots; those roots are the interval. The result is Wilson's score interval — Wilson (1927) — and the move that produced it is called inverting the test: instead of asking "how far is this estimate from a fixed p", you ask "which p's are close enough to this estimate". That is why the interval is asymmetric near 0 and 1: there is more room above a high rate than below it, and the algebra knows.
+The parabola in step 4 opens upward, so it is negative between its two roots; those roots are the interval. The result is Wilson's score interval — Wilson (1927)[^wilson1927] — and the move that produced it is called inverting the test: instead of asking "how far is this estimate from a fixed p", you ask "which p's are close enough to this estimate". That is why the interval is asymmetric near 0 and 1: there is more room above a high rate than below it, and the algebra knows.
 
 Now the hand computation. Take n = 12 and z = 1.96, so z² = 3.84 and z²/n = 0.32. With k = 10 the observed proportion is p̂ = 0.8333; the centre is (0.8333 + 3.84/24)/1.32 = 0.7525, and the half-width is 1.96√(0.8333 · 0.1667/12 + 3.84/576)/1.32 = 0.2005. So the interval is [0.5520, 0.9530], printed as [{{num:wil_flash_lo}}, {{num:wil_flash_hi}}]. Redo it with k = 11: p̂ = 0.9167, the centre moves to 0.8156, the half-width shrinks to 0.1695, and the interval is [{{num:wil_local_lo}}, {{num:wil_local_hi}}].
 
@@ -67,7 +67,7 @@ Two things to notice. Even eleven solved out of twelve leaves an interval from {
 
 ### Point 3 · The bootstrap and its one decisive choice
 
-Wilson's formula is tied to a proportion with independent trials. Most statistics in an evaluation are not proportions, and even the pass rate here is a ratio over attempts grouped by task. The bootstrap, due to Efron (1979), gives an interval without a formula per statistic: treat the observed units as a stand-in for the population, draw a new sample of the same size from them with replacement, compute the statistic on the copy, repeat a few thousand times, and take the 2.5th and 97.5th percentiles of the resulting values.
+Wilson's formula is tied to a proportion with independent trials. Most statistics in an evaluation are not proportions, and even the pass rate here is a ratio over attempts grouped by task. The bootstrap, due to Efron (1979)[^efron1979], gives an interval without a formula per statistic: treat the observed units as a stand-in for the population, draw a new sample of the same size from them with replacement, compute the statistic on the copy, repeat a few thousand times, and take the 2.5th and 97.5th percentiles of the resulting values.
 
 The procedure has no algebra to get wrong and one decision that is easy to get wrong. That decision is the resampling unit: what counts as one observation. Everything else follows mechanically — same size, with replacement, same statistic, percentiles at 2.5 and 97.5. If the unit is right, the interval answers the question; if the unit is wrong, the code runs, prints a plausible range, and measures something nobody asked about. The bootstrap is not assumption-free. It assumes the units you resample are exchangeable draws from the population you care about.
 
@@ -92,7 +92,9 @@ The synthetic table makes the difference visible. Twelve tasks, two repetitions 
 | task | one of the 12 tasks, repetitions included | {{num:wil_synth_task_width}} |
 | attempt | one of the 24 attempts, chosen alone | {{num:wil_synth_attempt_width}} |
 
-The attempt-cluster width is about 1/√2 of the task-cluster width, which is what the arithmetic predicts: resampling attempts pretends the effective sample is 24 when the data has 12 independent units. The extra units are pure duplication.
+The attempt-cluster width is about 1/√2 of the task-cluster width, which is what the arithmetic predicts: resampling attempts pretends the effective sample is 24 when the data has 12 independent units. The extra units are pure duplication. Figure 4 sets the two units side by side with the widths they produce.
+
+{{figure:4}}
 
 On the real report the two widths print equal for each arm — look at the command output below, where both cluster lines carry the same interval. That is not a contradiction and not a rounding accident worth hiding: on this corpus, ten of `flash`'s twelve tasks pass both repetitions and two tasks split one for two (and `local` has one split task), so the within-task correlation is mild and the two resampling distributions nearly coincide. The synthetic line is where the correlation is maximal and the unit bites. A reader who only looks at the real report will conclude the choice of unit does not matter; the synthetic table shows the cost the moment repetitions agree.
 
@@ -148,3 +150,6 @@ Three pointers leave this chapter. Chapter 10 uses the width of an estimate to c
 ## How this chapter connects
 
 Chapter 9 takes the resampling unit and makes it a design decision: controls, pairing, randomisation, ablation — the things that decide which units are comparable before any interval is computed. Chapter 10 turns the width into the paired test and the power question. The concept handed off is the width: this chapter says where it comes from; the ones that follow say what to compare and what to test.
+
+[^wilson1927]: Wilson, E. B. (1927). Probable inference, the law of succession, and statistical inference. Journal of the American Statistical Association, 22(158), 209-212. <https://doi.org/10.1080/01621459.1927.10502953>
+[^efron1979]: Efron, B. (1979). Bootstrap methods: another look at the jackknife. The Annals of Statistics, 7(1), 1-26. <https://doi.org/10.1214/aos/1176344552>

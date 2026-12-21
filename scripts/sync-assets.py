@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
-"""Copy figures/ into both language trees, which is where mdBook can see them.
+"""Copy figures/assets/ into both language trees, which is where mdBook can see them.
 
-mdBook only copies files that live under a book's `src` directory, so a shared
-figure cannot be referenced from ../figures. Rather than keep two copies by hand,
-figures/ is the single source of truth and this script (idempotent) fans it out.
-`--check` reports drift without writing; scripts/gate.py has the same check.
+Only raster/asset files meant to be referenced as files belong there. Schematic
+figures are NOT files: they live in figures/manifest.toml + figures/NN-slug.svg
+and are expanded inline into the chapters by scripts/expand-numbers.py, so a
+single geometry serves both label editions and nothing is referenced through an
+external <img>.
+
+mdBook only copies files that live under a book's `src` directory, so shared
+assets are fanned out from figures/assets/ rather than kept by hand. `--check`
+reports drift without writing.
 """
 
 from __future__ import annotations
@@ -24,13 +29,12 @@ def sha(path: Path) -> str:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
 
-    src = ROOT / "figures"
+    src = ROOT / "figures" / "assets"
     if not src.is_dir():
-        print("sync-assets: no figures/ directory, nothing to do")
         return 0
 
     drift = 0

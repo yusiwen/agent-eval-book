@@ -60,6 +60,8 @@ assert "test \"\$(ls book/zh/*/index.html | wc -l)\" = \"\$(ls src/zh/*/index.md
 assert "grep -q '63.5' book/en/01-a-flat-result/index.html" "chapter 1 carries an expanded number"
 assert "test -f book/en/progress.html && test -f book/zh/progress.html" "progress page in both builds"
 assert "grep -q '01-a-flat-result' book/en/progress.html && grep -q '01-a-flat-result' book/zh/progress.html" "progress table links the pages"
+assert "grep -q 'id=\"fig-01\"' book/en/04-measurement/index.html && grep -q 'id=\"fig-01\"' book/zh/04-measurement/index.html" "figures expand to inline SVG in both editions"
+assert "grep -q 'doi.org/10.1007/BF02295996' book/en/10-testing-and-power/index.html && grep -q 'doi.org/10.1007/BF02295996' book/zh/10-testing-and-power/index.html" "footnotes render the full citation in both editions"
 
 echo
 if [ "$FAIL" -ne 0 ]; then

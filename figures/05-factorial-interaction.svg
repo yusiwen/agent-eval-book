@@ -1,0 +1,29 @@
+<svg viewBox="0 0 800 336" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{figure-title}}">
+  <text x="44" y="36" class="fig-label" data-en="Factor B: settings" data-zh="因子 B：设置">Factor B: settings</text>
+  <text x="232" y="36" class="fig-label" data-en="Factor A: model" data-zh="因子 A：模型">Factor A: model</text>
+  <text x="320" y="62" class="fig-mono" text-anchor="middle" data-en="flash" data-zh="flash">flash</text>
+  <text x="504" y="62" class="fig-mono" text-anchor="middle" data-en="local" data-zh="local">local</text>
+
+  <text x="212" y="117" class="fig-mono" text-anchor="end" data-en="max_steps: 40" data-zh="max_steps: 40">max_steps: 40</text>
+  <text x="212" y="203" class="fig-label" text-anchor="end" data-en="no step budget" data-zh="不设步数预算">no step budget</text>
+
+  <rect x="232" y="74" width="176" height="76" class="fig-box-em"/>
+  <text x="320" y="108" class="fig-label" text-anchor="middle" data-en="11/12" data-zh="11/12">11/12</text>
+  <text x="320" y="132" class="fig-small" text-anchor="middle" data-en="expr-eval: step_limit" data-zh="expr-eval：step_limit">expr-eval: step_limit</text>
+
+  <rect x="416" y="74" width="176" height="76" class="fig-box-em"/>
+  <text x="504" y="108" class="fig-label" text-anchor="middle" data-en="11/12" data-zh="11/12">11/12</text>
+  <text x="504" y="132" class="fig-small" text-anchor="middle" data-en="expr-eval: step_limit" data-zh="expr-eval：step_limit">expr-eval: step_limit</text>
+
+  <rect x="232" y="160" width="176" height="76" class="fig-box"/>
+  <text x="320" y="194" class="fig-label" text-anchor="middle" data-en="10/12" data-zh="10/12">10/12</text>
+  <text x="320" y="218" class="fig-small" text-anchor="middle" data-en="expr-eval: final" data-zh="expr-eval：final">expr-eval: final</text>
+
+  <rect x="416" y="160" width="176" height="76" class="fig-box"/>
+  <text x="504" y="194" class="fig-label" text-anchor="middle" data-en="11/12" data-zh="11/12">11/12</text>
+  <text x="504" y="218" class="fig-small" text-anchor="middle" data-en="expr-eval: final" data-zh="expr-eval：final">expr-eval: final</text>
+
+  <text x="44" y="262" class="fig-small" data-en="column difference: the model, read inside one row" data-zh="列上的差：在同一行里读模型">column difference: the model, read inside one row</text>
+  <text x="44" y="284" class="fig-small" data-en="row difference: the setting, read inside one model" data-zh="行上的差：在同一模型里读设置">row difference: the setting, read inside one model</text>
+  <text x="44" y="314" class="fig-label" data-en="interaction = how that column difference changes from one row to the next" data-zh="交互项 = 列上的差从一行到另一行变了多少">interaction = how that column difference changes from one row to the next</text>
+</svg>

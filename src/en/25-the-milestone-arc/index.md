@@ -39,7 +39,9 @@ The file opens with the table below, with the evidence written into the State ce
 | **M6** | corpus headroom: tasks that defeat the reference arm | 3 | **Done** — 2026-11-21; headroom above the floor, with wrong answers among the failures |
 | **M7** | a cross-vendor arm, on a corpus that is not TinyCode's | 2 | **Done** — 2026-11-24; `paired` returns a verdict, and the verdict is about the corpus |
 
-Read a row aloud and notice how much has to be true for it: "M1 — done on 2026-11-19, the alignment check prints 0 differences over {{num:ms_m1_attempts}} attempts." Ask what would flip it: one difference, and the row goes back to open, and the file is explicit that the project stops there. An abstraction that cannot reproduce a known number is wrong, and no later statistics milestone repairs an abstraction. A real state column is not a summary of effort; it is a switch with a condition attached.
+{{figure:15}}
+
+Figure 15 draws the nine milestones as one arc with their acceptance gates. Read a row aloud and notice how much has to be true for it: "M1 — done on 2026-11-19, the alignment check prints 0 differences over {{num:ms_m1_attempts}} attempts." Ask what would flip it: one difference, and the row goes back to open, and the file is explicit that the project stops there. An abstraction that cannot reproduce a known number is wrong, and no later statistics milestone repairs an abstraction. A real state column is not a summary of effort; it is a switch with a condition attached.
 
 The Days column says something different; the lab below sums it to {{num:ms_days}} d. Days are a plan, not a measurement: they record what a milestone was estimated to cost, and their sum is the shape of the calendar rather than the wall clock. M4's first pass alone ran {{num:m4_s1_minutes}} minutes and bought a failure class, not an axis. The matrix of chapter 22 is the part of this run where the measuring was hardest, and it produced a flat answer.
 

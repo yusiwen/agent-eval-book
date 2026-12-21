@@ -156,8 +156,44 @@ The English floor is tight on chapter 1 — a rewrite should aim 1,900 and up.
 
 ## 8. Figures
 
-Not yet used (planned in `figures/`, inline SVG painted from the page's CSS variables,
-one geometry with two label editions). Never an external SVG through `<img>`.
+Every figure is a schematic **inline SVG** expanded from one master — never an
+external SVG or raster through `<img>`.
+
+- `figures/manifest.toml` is the registry: one `[[figure]]` record per figure with
+  `num` (sequential 1..N), `slug` (the chapter directory it lives in, one figure
+  per chapter), `file` (the master), `title_en` and `title_zh`.
+- `figures/NN-slug.svg` is the master: one geometry, two label editions. Every
+  `<text>` element carries `data-en="..."` and `data-zh="..."` (inner text is the
+  English fallback); the root carries `aria-label="{{figure-title}}"`. No
+  `<image>`, no external `href`, no `<tspan>`, no `<style>`. Shapes use the
+  classes in `theme/figures.css` (`fig-box`, `fig-box-em`, `fig-box-fill`,
+  `fig-line`, `fig-dash`, `fig-label`, `fig-small`, `fig-title`, `fig-mono`), so
+  colour comes from the page's CSS variables and the figure works in both themes.
+- A chapter refers to its figure with one marker on its own line —
+  `{{figure:N}}` — and a prose sentence that names it (`Figure N` in English,
+  `图 N` in Chinese). `scripts/expand-numbers.py` swaps the marker for
+  `<figure id="fig-NN">` + inline SVG + `<figcaption>` in the staging tree;
+  figure numbers stay in English in both editions.
+- Numerals inside a master are literal and must match the chapter's own text
+  (resolve a `{{num:key}}` marker against `facts/numbers.toml` before writing it
+  into an SVG); the gate does not expand number markers inside figure masters.
+
+## 8b. Footnotes
+
+References land on the chapter page as footnotes, not only in Appendix D.
+
+- A footnote label is the source's id in `facts/refs.toml` (`mcnemar1947`,
+  `stevens1946`, `ai-agents-that-matter`, …). The first author-year mention of a
+  source on a page carries `[^id]`; later mentions on the same page stay plain
+  author-year.
+- The definition sits at the end of the page, one line per footnote:
+  `[^id]: <citation>` where `<citation>` is the record's `citation` string
+  verbatim, with URLs wrapped in angle brackets (`<https://doi.org/…>`) so they
+  render as links. `scripts/gate.py` compares the text against
+  `facts/refs.toml`. Scope and recheck dates stay on Appendix D.
+- Both editions carry the same footnote label set on each page, and every ref is
+  footnoted in at least one chapter in both editions. Footnote definitions and
+  `[^id]` markers are excluded from the prose word count.
 
 ## 9. What a writer may touch
 

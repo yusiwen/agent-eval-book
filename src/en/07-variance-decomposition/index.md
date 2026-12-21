@@ -125,7 +125,7 @@ The means make it concrete. The harness means run from {{num:var_h1_mean}} to {{
 
 ### Point 3 · A dependability coefficient is a ratio of components
 
-The step from components to a coefficient is one division, and generalizability theory is the name for doing it systematically (Briesch et al., 2014). The objects of measurement are what you want to compare — here, models. Every other factor that varies is a facet, and every facet contributes a variance component. A dependability coefficient, written `Eρ²`, is then a ratio:
+The step from components to a coefficient is one division, and generalizability theory is the name for doing it systematically (Briesch et al., 2014)[^briesch2014]. The objects of measurement are what you want to compare — here, models. Every other factor that varies is a facet, and every facet contributes a variance component. A dependability coefficient, written `Eρ²`, is then a ratio:
 
 `Eρ² = σ²_object / (σ²_object + σ²_relative error)`
 
@@ -151,7 +151,7 @@ Three observations, and the chapter needs all three. One facet can carry the unc
 
 ### Point 4 · The decomposition on 22 benchmarks
 
-Does this arithmetic describe anything real? The most direct published answer decomposes generalizability-theory variance components across 22 agentic benchmarks — the HAL and Harbor Index leaderboards, sparse and imbalanced, so the components come out of a Bayesian variance decomposition rather than out of the hand subtraction of Point 2 (Hardy et al., 2026, arXiv:2610.00651). The result is not a single reliability number, it is a table of them, one per claim.
+Does this arithmetic describe anything real? The most direct published answer decomposes generalizability-theory variance components across 22 agentic benchmarks — the HAL and Harbor Index leaderboards, sparse and imbalanced, so the components come out of a Bayesian variance decomposition rather than out of the hand subtraction of Point 2 (Hardy et al., 2026, arXiv:2610.00651)[^agent-evaluation-reliability]. The result is not a single reliability number, it is a table of them, one per claim.
 
 | Claim being made | Reliability `Eρ²` | What the object of measurement is |
 |---|---|---|
@@ -169,7 +169,9 @@ Scope matters here, and it belongs in the same breath rather than in a footnote.
 
 The two claims above leave an obvious plan: if the model ranking is the unreliable one, run more tasks. The decomposition says how far that plan can go. When the uncertainty in the model ranking is dominated by limited scaffold coverage — few scaffolds, and tasks of a similar build — then infinitely many more tasks of that kind raise model-ranking reliability by at most {{num:ev_more_tasks_cap}}.
 
-That is not a heuristic; it is Point 3's denominator. As `t` grows the term `σ²_e/(h·t)` vanishes and the coefficient stops at `σ²_m/(σ²_m + σ²_mh/h)`. The entire gain available from tasks is the size of the term they are dividing, so the cap is set by the interaction and by how few scaffolds there are. Tasks of the same build cannot rescue it because they are the same stimulus: they do not create new harness–model pairings, so they put no new levels on the axis that is binding.
+That is not a heuristic; it is Point 3's denominator. As `t` grows the term `σ²_e/(h·t)` vanishes and the coefficient stops at `σ²_m/(σ²_m + σ²_mh/h)`. The entire gain available from tasks is the size of the term they are dividing, so the cap is set by the interaction and by how few scaffolds there are. Tasks of the same build cannot rescue it because they are the same stimulus: they do not create new harness–model pairings, so they put no new levels on the axis that is binding. Figure 3 draws both: the component shares and the ceiling one scaffold sets.
+
+{{figure:3}}
 
 What does work, on the same 22 benchmarks, is pooling. At a fixed budget, combining heterogeneous benchmarks raises cross-task reliability from {{num:ev_pooling_low}} to {{num:ev_pooling_high}}, with projected cost down by up to {{num:ev_cost_drop}}. The mechanism is in the same formula. Pooling adds levels on the task facet instead of repeating the same items, and once tasks come from different families, the quirks of any single benchmark stop adding up and start averaging out. The fixed-budget condition is part of the claim, not a footnote: pooling buys reliability and lower spend at once, which is a different trade from simply spending more.
 
@@ -198,3 +200,6 @@ The procedure, in the order you should run it:
 ## How this chapter connects
 
 Chapter 8 takes these components as the thing to resample: an interval over tasks is what the task and residual terms look like once the resampling unit is the task rather than the attempt, and the reason a narrow interval can sit beside a disagreement between scaffolds is the term this chapter told you does not divide. Chapter 10 then turns "how many tasks" into arithmetic for the axis that actually divides, and chapter 12 makes the object of measurement explicit: a score belongs to a configuration.
+
+[^briesch2014]: Briesch, A. M., Swaminathan, H., Welsh, M., & Chafouleas, S. M. (2014). Generalizability theory: A practical guide to study design, implementation, and interpretation. Journal of School Psychology, 52(1), 13-35. <https://doi.org/10.1016/j.jsp.2013.11.008>
+[^agent-evaluation-reliability]: Hardy, M., Azam, R., & Reuel, A. (2026). Agent Evaluation Reliability: More Tasks Won't (Always) Fix An Agent Leaderboard. arXiv:2610.00651. <https://arxiv.org/abs/2610.00651>

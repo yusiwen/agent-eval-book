@@ -14,7 +14,7 @@
 
 评估（evaluation）与强化学习共享一个内核：一个任务分布，加一个把一次尝试变成裁决的判分器。内核相同，是这本书的算术对两边都适用的原因，也是两边容易被混为一谈的原因。评估负责报告，RL 环境负责训练。同一份语料能给其中任何一边用，而给第二边用过的语料，不能再给第一边用。
 
-本章由两份文献撑着。Kapoor 等人（2024）的《AI Agents That Matter》提供留出、成本控制、弱基线和复现离散度（reproduction spread）；Buchanan 等人（2026）的《Benchmarks as Software》提供维护债（maintenance debt），范围限于他们审计的那份基准。其余的都是本书自己的记账。
+本章由两份文献撑着。Kapoor 等人（2024）[^ai-agents-that-matter]的《AI Agents That Matter》提供留出、成本控制、弱基线和复现离散度（reproduction spread）；Buchanan 等人（2026）[^benchmarks-as-software]的《Benchmarks as Software》提供维护债（maintenance debt），范围限于他们审计的那份基准。其余的都是本书自己的记账。
 
 - [ ] 评估只读，RL 改权重
 - [ ] 同时是 RL 环境的集合必须留出
@@ -112,3 +112,6 @@ RL 评估需要守的纪律就是这三条；上面那张表正是它们在这�
 ## 和前后章的关系
 
 这是最后一章，所以交出去的概念就是全书收尾的那个：测到的边界在哪里。附录 E 列出本书拒绝声称的每一个数字；第 17 章装着要点 3 压成一段的成本与准确率那一对帕累托（Pareto）读法；第 8 章装着要点 4 只点了名的区间机器；第 31 章那些别的 agent 形状，则是任何一份下一版基准在用它搭 RL 环境之前必须先抽到的总体。
+
+[^ai-agents-that-matter]: Kapoor, S., Stroebl, B., Siegel, Z. S., et al. (2024). AI Agents That Matter. arXiv:2407.01502. <https://arxiv.org/abs/2407.01502>
+[^benchmarks-as-software]: Buchanan, E. K., Zhou, C., & Linderman, S. W. (2026). Benchmarks as Software: Terminal-Bench and the Case for Continuous Benchmarks. arXiv:2611.08417. <https://arxiv.org/abs/2611.08417>

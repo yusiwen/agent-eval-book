@@ -27,7 +27,7 @@ Two questions organise the chapter. How much does an attempt's outcome move when
 
 ### Point 1 · An attempt is one draw, not a value
 
-Spearman (1904) gave the idea its name: an observed measurement carries an error beside what it aims at. Written as a sum, observed = true + error. The "true" part is not mystical — it is the persistent part of an outcome, the part that would come back the same if you could repeat the attempt without resampling anything. For a pass/fail outcome the persistent part has two pieces: the task and what it asks, and the configuration attempting it. The error part is everything the design did not pin down: the model's sampling, the order tool calls landed in, a timing-dependent path, a test that flickers.
+Spearman (1904)[^spearman1904] gave the idea its name: an observed measurement carries an error beside what it aims at. Written as a sum, observed = true + error. The "true" part is not mystical — it is the persistent part of an outcome, the part that would come back the same if you could repeat the attempt without resampling anything. For a pass/fail outcome the persistent part has two pieces: the task and what it asks, and the configuration attempting it. The error part is everything the design did not pin down: the model's sampling, the order tool calls landed in, a timing-dependent path, a test that flickers.
 
 That gives one attempt a specific status. A single attempt is one draw from the outcome distribution of that (configuration, task) pair. It tells you what happened once, not what happens. On the committed report, the `flash` arm passed `expr-eval` in one repetition and failed it in the other, on the same task, the same model, the same harness and the same budget. Nothing about the pair changed between those two attempts except the draw. The report records both, which is what makes a column called agreement computable at all.
 
@@ -47,7 +47,7 @@ If observed = true + error, and the error is uncorrelated with the true part, th
 
 Var(observed) = Var(true) + Var(error).
 
-Divide and you get this book's definition: reliability is the ratio Var(true) / Var(observed), equivalently 1 − Var(error) / Var(observed). Cronbach (1951) is where the reliability coefficient is read as a ratio of variances; the book takes only that reading, not the alpha coefficient that came with it.
+Divide and you get this book's definition: reliability is the ratio Var(true) / Var(observed), equivalently 1 − Var(error) / Var(observed). Cronbach (1951)[^cronbach1951] is where the reliability coefficient is read as a ratio of variances; the book takes only that reading, not the alpha coefficient that came with it.
 
 Two things about this ratio matter more than its name. The numerator is never observed directly: you can compute the total variance from the rows, and — only if the design repeated each task — the error variance from the disagreements inside tasks, so true variance is what remains after you subtract. And the ratio is defined inside a population — the tasks in the corpus, the draws the design made. Change the corpus and it is a different quantity; change the number of repetitions and it is a different quantity again, because the error part shrinks with more draws while the true part does not. That asymmetry is the practical content of the ratio: more repetitions shrink the error part, only a wider or harder corpus shrinks the between-task part. Chapter 1's flat matrix is the same asymmetry from the other side, where raising repetitions bought no evidence.
 
@@ -73,7 +73,9 @@ The `local` column leaves between-task as a subtraction on purpose; the transcri
 
 Do the split once by hand, so that the table stops being a printout. Take `flash`. With two repetitions per task there are only two shapes a task can have: its two draws agree, in which case its own variance is zero, or they split one-and-one, in which case its own variance is (1/2)(1/2) = 1/4. So the within-task part is a quarter of the tasks that disagreed: (1 − {{num:m4_flash_agreed}}) × 1/4. Take the printed agreement as it stands and that product sits a hair above {{num:rel_flash_within}} — the gap is the rounding in an agreement printed as a whole percentage. The same arithmetic on `local` with the printed 92% gives (1 − 92%) × 1/4 = 0.0200 — a hair below 0.0208 for the same rounding reason; exact agreement 11/12 gives 0.0208. Then between is what is left: {{num:rel_flash_total_var}} − {{num:rel_flash_within}} = {{num:rel_flash_between}}. And the share is one division: {{num:rel_flash_within}} divided by {{num:rel_flash_total_var}} is {{num:rel_flash_within_share}}.
 
-The sentence to carry out of this section is the share. Slightly more than half of the pass/fail variance in both arms — {{num:rel_flash_within_share}} for `flash`, {{num:rel_local_within_share}} for `local` — is the repetition. If you re-ran every task twice and asked where the spread between 0 and 1 came from, more than half of it came from the urn, not from the tasks.
+The sentence to carry out of this section is the share. Slightly more than half of the pass/fail variance in both arms — {{num:rel_flash_within_share}} for `flash`, {{num:rel_local_within_share}} for `local` — is the repetition. Figure 2 draws that split as a bar, and more than half of it came from the urn, not from the tasks.
+
+{{figure:2}}
 
 **Named failure mode — total variance read as the noise.** Symptom: a report's variance is quoted as its noise, when nearly half of it here is the real difference in difficulty between tasks — and on a more mixed corpus the between-task part would be larger still. The fix is to split it before calling any part noise: the noise is the within-task part, and you need at least two draws per task before you can see it.
 
@@ -152,3 +154,6 @@ It exits non-zero if the four printed headlines move or if the two parts stop su
 ## How this chapter connects
 
 Chapter 6 takes the other half of the pair: validity, whether the number measures the attribute it is named for. Reliability is what makes a measurement repeatable; it does not make it right, and "reliable, therefore valid" is the sentence chapter 6 dismantles. The interval on a pass rate, built by resampling tasks, is chapter 8; the three rates — per attempt, per task, per repetition — are separated in chapter 16; and the three meanings of a flat or perfect table are pulled apart in chapter 27.
+
+[^spearman1904]: Spearman, C. (1904). The proof and measurement of association between two things. The American Journal of Psychology, 15(1), 72-101. <https://doi.org/10.2307/1412159>
+[^cronbach1951]: Cronbach, L. J. (1951). Coefficient alpha and the internal structure of tests. Psychometrika, 16(3), 297-334. <https://doi.org/10.1007/BF02310555>

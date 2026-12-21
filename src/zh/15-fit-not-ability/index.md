@@ -14,7 +14,7 @@
 
 这句话在抽象层面容易同意，在实践里难用，因为排名到手时条件已经被剥掉了：一张幻灯片写着「A 胜过 B」，一篇博客写着「这个执行壳得 X 分」，而产出的条件要么在附录里，要么哪里都不在。这一章讲这两句话之间的距离，以及补上它需要什么。
 
-本章的工作例子是 Li et al.（2026）的 *Finding the Right Fit*（arXiv:2610.00917）：它把多个执行壳与多个模型交叉在三份基准上，测量执行壳改变时顺序发生了什么。第二个来源是 Synopticon Research（2026）的 *The Harness Moves the Score*，它从公开排行榜收集同一模型、不同执行壳的配对，记录了同样的现象。两个来源都不是关于本书伴随项目的；它们说的都是各自检查过的基准，这是读到下面每个数字时首先要带上的范围。
+本章的工作例子是 Li et al.（2026）[^finding-the-right-fit]的 *Finding the Right Fit*（arXiv:2610.00917）：它把多个执行壳与多个模型交叉在三份基准上，测量执行壳改变时顺序发生了什么。第二个来源是 Synopticon Research（2026）的 *The Harness Moves the Score*[^synopticon-harness]，它从公开排行榜收集同一模型、不同执行壳的配对，记录了同样的现象。两个来源都不是关于本书伴随项目的；它们说的都是各自检查过的基准，这是读到下面每个数字时首先要带上的范围。
 
 - [ ] 三种主张，不是一种
 - [ ] 翻转：同一个配对，两个符号
@@ -45,7 +45,9 @@ Synopticon Research（2026）的 *The Harness Moves the Score* 用同模型排�
 
 排名的证据里最能说明它不是能力排名的，不是差距变小，而是符号翻转。在 Li et al.（2026）于 Terminal-Bench 4 上报告的对比里，同一对模型在两个执行壳 OpenHands 与 PI 下各测了一次。在一个执行壳里，这一对读出 {{num:ev_rank_up}}：第一个模型领先这么多。在另一个执行壳里，同一对读出 {{num:ev_rank_down}}：第一个模型落后这么多。同一份基准，同一对模型，同一个任务族；只有执行壳换了。
 
-符号属于这一对。抽象地问「第一个模型是不是比第二个好」，没有事实层面的答案；有答案的是这两个模型在 OpenHands 里或在 PI 里、在这份基准上的比较。换掉执行壳，这个事实就换了符号。这不是围绕真实顺序的噪声：噪声让差距的大小晃动，却让方向保持；符号翻转说的是，顺序本身就是条件的属性。
+符号属于这一对。抽象地问「第一个模型是不是比第二个好」，没有事实层面的答案；有答案的是这两个模型在 OpenHands 里或在 PI 里、在这份基准上的比较。换掉执行壳，这个事实就换了符号。这不是围绕真实顺序的噪声：噪声让差距的大小晃动，却让方向保持；符号翻转说的是，顺序本身就是条件的属性。图 10 画出这一对模型在两套执行壳下相反的符号。
+
+{{figure:10}}
 
 | 同一对模型的读数 | 数值 |
 |---|---|
@@ -121,3 +123,6 @@ Synopticon Research（2026）的 *The Harness Moves the Score* 用同模型排�
 ## 和前后章的关系
 
 第 11 章给了对象：一个 agent 是模型加执行壳。第 12 章给了归属规则：分数属于配置。这一章把后果拉给每个排名：顺序属于那一对模型与它所在的执行壳，主张必须带上三元组。第 22 章把它变成设计——让交互显形的「执行壳 × 模型」矩阵；第 26 章讲这些基准上的结果走出去多远才还算数。
+
+[^finding-the-right-fit]: Li, Y., Zhou, Y., & Teng, Y. L. (2026). Finding the Right Fit: Model-Harness Interactions across Agent Tasks. arXiv:2610.00917. <https://arxiv.org/abs/2610.00917>
+[^synopticon-harness]: Synopticon Research (2026, May 11). The Harness Moves the Score. <https://synopticonresearch.com/articles/harness-effect/>

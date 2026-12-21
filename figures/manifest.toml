@@ -1,0 +1,146 @@
+# The figure registry. One master geometry per figure lives next to this file as
+# `figures/NN-slug.svg`; the master carries both label editions (`data-en` /
+# `data-zh` on every <text>), and chapters refer to it with a single marker:
+#
+#     {{figure:1}}
+#
+# `scripts/expand-numbers.py` swaps the marker for inline <svg> + <figcaption> in
+# each edition's staging tree, so the two editions share one geometry and only the
+# labels differ. `scripts/gate.py` checks this manifest against both source trees:
+# numbers sequential, markers present in the declared chapter and nothing else,
+# both editions naming the figure in prose (`Figure N` / `图 N`).
+#
+# Titles are plain text; `&` is written `&amp;`-safe by the expander.
+
+[[figure]]
+num = 1
+slug = "04-measurement"
+file = "figures/01-measurement-chain.svg"
+title_en = "The measurement chain: attribute -> operational definition -> indicator -> score"
+title_zh = "测量链：属性 -> 操作定义 -> 指标 -> 分数"
+
+[[figure]]
+num = 2
+slug = "05-error-and-reliability"
+file = "figures/02-true-score-error.svg"
+title_en = "True score, error, and reliability as a variance share"
+title_zh = "真分数、误差与作为方差份额的信度"
+
+[[figure]]
+num = 3
+slug = "07-variance-decomposition"
+file = "figures/03-variance-components.svg"
+title_en = "Variance components and the cap that more tasks cannot cross"
+title_zh = "方差成分与加再多任务也跨不过的上限"
+
+[[figure]]
+num = 4
+slug = "08-sampling-and-uncertainty"
+file = "figures/04-resampling-unit.svg"
+title_en = "Resampling tasks vs resampling attempts: the interval width"
+title_zh = "重采样任务与重采样尝试：区间宽度"
+
+[[figure]]
+num = 5
+slug = "09-design-of-experiments"
+file = "figures/05-factorial-interaction.svg"
+title_en = "A 2x2 factorial design and its interaction term"
+title_zh = "2x2 因子设计及其交互项"
+
+[[figure]]
+num = 6
+slug = "10-testing-and-power"
+file = "figures/06-discordant-ladder.svg"
+title_en = "The discordant ladder: 6 of 12 one way reaches p = 0.031"
+title_zh = "分歧阶梯：十二道里六道同向才到 p = 0.031"
+
+[[figure]]
+num = 7
+slug = "11-model-plus-harness"
+file = "figures/07-harness-anatomy.svg"
+title_en = "The eight-part harness anatomy"
+title_zh = "执行壳的八个部件"
+
+[[figure]]
+num = 8
+slug = "12-a-score-belongs-to-a-configuration"
+file = "figures/08-score-is-a-function.svg"
+title_en = "score = f(Model, Harness, Task, Environment)"
+title_zh = "score = f(模型, 执行壳, 任务, 环境)"
+
+[[figure]]
+num = 9
+slug = "13-one-attempt"
+file = "figures/09-one-attempt.svg"
+title_en = "One attempt's shape: task -> attempt -> record -> report"
+title_zh = "一次尝试的形状：任务 -> 尝试 -> 记录 -> 报告"
+
+[[figure]]
+num = 10
+slug = "15-fit-not-ability"
+file = "figures/10-rank-reversal.svg"
+title_en = "A rank reversal: one pair of models, two harnesses, opposite order"
+title_zh = "排名反转：一对模型、两套执行壳、相反顺序"
+
+[[figure]]
+num = 11
+slug = "16-three-rates"
+file = "figures/11-pass-at-k.svg"
+title_en = "pass@k vs pass^k on a two-attempt task"
+title_zh = "pass@k 与 pass^k：两次尝试的同一道题"
+
+[[figure]]
+num = 12
+slug = "17-cost-and-pareto"
+file = "figures/12-cost-per-solved.svg"
+title_en = "Two definitions of cost per solved task, one tier"
+title_zh = "每解出一题成本的两种定义：同一档"
+
+[[figure]]
+num = 13
+slug = "19-graders"
+file = "figures/13-grading-tiers.svg"
+title_en = "Grading tiers T0-T4 as a descent"
+title_zh = "判分阶梯 T0-T4"
+
+[[figure]]
+num = 14
+slug = "23-the-corpus-arithmetic"
+file = "figures/14-corpus-ceiling.svg"
+title_en = "Corpus ceiling: tasks x discordance -> the p-value you can reach"
+title_zh = "语料上限：题数 x 分歧率 -> 能达到的 p 值"
+
+[[figure]]
+num = 15
+slug = "25-the-milestone-arc"
+file = "figures/15-milestone-arc.svg"
+title_en = "The M0-M7 arc with its acceptance gates"
+title_zh = "M0-M7 弧线与验收闸"
+
+[[figure]]
+num = 16
+slug = "26-a-second-harness"
+file = "figures/16-one-schema-two-harnesses.svg"
+title_en = "One schema, two harnesses, three assumptions"
+title_zh = "一套 schema、两个执行壳、三条假设"
+
+[[figure]]
+num = 17
+slug = "27-three-kinds-of-flat"
+file = "figures/17-three-kinds-of-flat.svg"
+title_en = "Three kinds of flat: a decision tree"
+title_zh = "三种平：一棵决策树"
+
+[[figure]]
+num = 18
+slug = "28-failure-classes"
+file = "figures/18-stop-classes.svg"
+title_en = "Stop classes vs pass: a 2x2"
+title_zh = "结束分类与通过：2x2"
+
+[[figure]]
+num = 19
+slug = "29-whose-latency"
+file = "figures/19-latency-by-outcome.svg"
+title_en = "Latency by call outcome class: the empty-response bar"
+title_zh = "按调用结果分类的延迟：空响应那一栏"

@@ -44,7 +44,7 @@
 
 ### 要点 2 · 移动限值对一个差距做了什么
 
-「预算是测量参数」最清楚的证据，来自一份动过这个参数的基准。Buchanan et al.（2026）在 *Benchmarks as Software* 里报告：放宽墙钟时限之后，某个模型上两个执行壳之间 {{num:ev_budget_gap}} 的差距被抹平了，而一个更小模型上 {{num:ev_budget_gap_wide}} 的差距缩到了 {{num:ev_budget_gap_small}}。这条发现的范围是那篇论文审计过的那些基准，不是本书的语料；这里没有一句话说同样的数字会在我们的语料上出现。
+「预算是测量参数」最清楚的证据，来自一份动过这个参数的基准。Buchanan et al.（2026）[^benchmarks-as-software]在 *Benchmarks as Software* 里报告：放宽墙钟时限之后，某个模型上两个执行壳之间 {{num:ev_budget_gap}} 的差距被抹平了，而一个更小模型上 {{num:ev_budget_gap_wide}} 的差距缩到了 {{num:ev_budget_gap_small}}。这条发现的范围是那篇论文审计过的那些基准，不是本书的语料；这里没有一句话说同样的数字会在我们的语料上出现。
 
 这里也不需要它出现。能迁移的是结果的长相：同样的模型、同样的题、同样的判分器，只因为给了 agent 更多时间，两个原本隔着一段清楚距离的执行壳走到了一起，第三段更大的距离被压到只剩一个零头。那个一直被读成执行壳排名的比较，在很大程度上是在给「每个执行壳怎么花掉一个它本来没被用来比较的时钟」排名。这么大的差距不是四舍五入的细节：它比这类评测通常要去探测的效应还大，也就是说，一张不写预算的表，连效应大小也没写出来。
 
@@ -149,3 +149,5 @@ Per **arm**: a task is stable when its step range is within 50% of its median, a
 ## 和前后章的关系
 
 第 20 章要把这条钉法变成模板：一份报告必须申报的六个维度，没有一个可选，而预算正是本章一直在钉的那个维度。第 22 章走最后一步，把结果读成一张设置矩阵而不是一个点，到那里预算这一列就不再是脚注，而是一根轴。
+
+[^benchmarks-as-software]: Buchanan, E. K., Zhou, C., & Linderman, S. W. (2026). Benchmarks as Software: Terminal-Bench and the Case for Continuous Benchmarks. arXiv:2611.08417. <https://arxiv.org/abs/2611.08417>

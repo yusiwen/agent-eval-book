@@ -14,7 +14,7 @@ Someone hands you a report with two arms and one column that differs: the model.
 
 Chapter 1 showed what happens when that construction is left to chance. Two arms of the m4 matrix came back flat — the same solved count, the same pass rate — and the flatness came from a step budget that nobody had chosen and both arm files carried. This chapter gives the moves that construction is made of: factors and levels, controls, pairing and blocking, randomisation, ablation, and the habit of recording every setting that reached the agent. It is a theory chapter, so it derives why pairing changes a contrast and where a paired test gets its resolution, works one number by hand, and ends with the counter-example the m4 matrix provides.
 
-The running example is the same m4 matrix. Its two passes differ by one removed field; its re-measured arms differ by a paired test that cannot separate them. Each is an ordinary design situation: a factor you meant to vary, a control you meant to hold, and a field you did not notice. Fisher (1935) is the reference for the moves themselves — randomisation, blocking, controls — and the agent setting adds one twist: some factors, like the step budget, live in a file rather than in the model.
+The running example is the same m4 matrix. Its two passes differ by one removed field; its re-measured arms differ by a paired test that cannot separate them. Each is an ordinary design situation: a factor you meant to vary, a control you meant to hold, and a field you did not notice. Fisher (1935)[^fisher1935] is the reference for the moves themselves — randomisation, blocking, controls — and the agent setting adds one twist: some factors, like the step budget, live in a file rather than in the model.
 
 - [ ] A comparison is designed before it runs
 - [ ] One field, one confound
@@ -39,7 +39,9 @@ Start with the object the book has used since the preface: score = f(Model, Harn
 
 Three of these are easy to skip and expensive to skip. A **control** is not "whatever the last run did"; it is the configuration named in the design, and the reference driver is what names it here. **Pairing** is a block of size one task: you do not compare the average task in one arm with the average task in the other, you compare each task with itself across arms. **Randomisation** is Fisher's (1935) answer to the factors you cannot hold: when tasks, runs or repetitions differ in ways you did not measure — cache warmth, provider load, the order a harness sees them — assigning conditions at random keeps those differences from lining up with the condition you want to read.
 
-Two design questions are decided before any run and cannot be recovered after. What is the unit of evidence? In this book it is the task: repetitions make a task's verdict sharper, but they are not additional tasks. And what will count as a confound? A confound is a second factor that moves with the factor under study, so the contrast you read belongs to the pair of factors, not to either alone. Writing down "the only thing that varies is the model" is a claim about every field that reaches the agent, and the next point is about how easily that claim is false.
+Two design questions are decided before any run and cannot be recovered after. What is the unit of evidence? In this book it is the task: repetitions make a task's verdict sharper, but they are not additional tasks. And what will count as a confound? A confound is a second factor that moves with the factor under study, so the contrast you read belongs to the pair of factors, not to either alone. Writing down "the only thing that varies is the model" is a claim about every field that reaches the agent, and the next point is about how easily that claim is false. Figure 5 sets the two factors of such a comparison out as a 2x2 and names the interaction term: the contrast on one factor read at each level of the other, and the difference between the two.
+
+{{figure:5}}
 
 **Named failure mode — designing after the data.** Symptom: the factor, the pairing or the rule for excluding a task is chosen after the report is on the screen, usually to make the comparison readable. The fix is to write the design down first — factor, levels, unit, control, pairing and stopping rule — and to treat any later change as a new experiment, which chapter 21's claim-first discipline makes explicit.
 
@@ -131,7 +133,7 @@ A control is the configuration you measure against, held fixed in every field ex
 | Retry policy | retries | retries bought nothing |
 | Weak baseline | all the agent machinery: one attempt, no tools, no retry, a direct prompt | the complexity bought nothing |
 
-The last row is not optional. A deliberately weak baseline is mandatory, and Kapoor et al. (2024), in *AI Agents That Matter*, make the case for it: evaluations that report an agent only against a strong or expensive baseline cannot show whether the agent's apparatus did anything, and reported gains can come from spending more rather than from the design. The weak baseline is the floor you have to clear. Build it as strong as a careful minimal configuration allows — one attempt, a clear prompt, no tools no retry — and report it beside the full system. If the weak baseline ties the full system, the complexity bought nothing; say so.
+The last row is not optional. A deliberately weak baseline is mandatory, and Kapoor et al. (2024)[^ai-agents-that-matter], in *AI Agents That Matter*, make the case for it: evaluations that report an agent only against a strong or expensive baseline cannot show whether the agent's apparatus did anything, and reported gains can come from spending more rather than from the design. The weak baseline is the floor you have to clear. Build it as strong as a careful minimal configuration allows — one attempt, a clear prompt, no tools no retry — and report it beside the full system. If the weak baseline ties the full system, the complexity bought nothing; say so.
 
 **Named failure mode — a baseline built to lose.** Symptom: every arm in the table beats the baseline by a wide margin, no run ever ties, and the baseline is a chat model asked to solve the task without even the directory. The fix is to make the weak baseline the best simple configuration you can write, and to report the gap over it honestly; a baseline chosen because it fails is decoration, not a control.
 
@@ -152,3 +154,7 @@ That is why the fix is procedural rather than statistical. Statistics can tell y
 ## How this chapter connects
 
 This chapter designed the comparison and diffed the settings; chapter 18 turns the budget — the setting that produced the confound here — into a specification, the part of the experiment that a variant file is not allowed to change silently.
+
+[^fisher1935]: Fisher, R. A. (1935). The Design of Experiments. Edinburgh: Oliver & Boyd. (First edition.)
+[^ai-agents-that-matter]: Kapoor, S., Stroebl, B., Siegel, Z. S., et al. (2024). AI Agents That Matter. arXiv:2407.01502. <https://arxiv.org/abs/2407.01502>
+

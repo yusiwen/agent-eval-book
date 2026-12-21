@@ -1,0 +1,32 @@
+<svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{figure-title}}">
+  <defs>
+    <marker id="f10-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <text x="400" y="32" text-anchor="middle" class="fig-small" data-en="Same model pair, same task family, same budget" data-zh="同一对模型、同一任务族、同一预算">Same model pair, same task family, same budget</text>
+
+  <rect x="24" y="48" width="176" height="64" rx="6" class="fig-box"/>
+  <text x="112" y="85" text-anchor="middle" class="fig-label" data-en="One harness" data-zh="一个执行壳">One harness</text>
+  <rect x="246" y="48" width="150" height="64" rx="6" class="fig-box-em"/>
+  <text x="321" y="85" text-anchor="middle" class="fig-label" data-en="Model A" data-zh="模型 A">Model A</text>
+  <rect x="436" y="48" width="150" height="64" rx="6" class="fig-box"/>
+  <text x="511" y="85" text-anchor="middle" class="fig-label" data-en="Model B" data-zh="模型 B">Model B</text>
+  <line x1="202" y1="80" x2="238" y2="80" class="fig-line" marker-end="url(#f10-arrow)"/>
+  <line x1="400" y1="80" x2="428" y2="80" class="fig-line" marker-end="url(#f10-arrow)"/>
+  <rect x="626" y="48" width="150" height="64" rx="6" class="fig-box-fill"/>
+  <text x="701" y="85" text-anchor="middle" class="fig-label" data-en="+7.94pp" data-zh="+7.94pp">+7.94pp</text>
+  <text x="400" y="134" text-anchor="middle" class="fig-small" data-en="Model A leads by +7.94pp" data-zh="模型 A 领先 +7.94pp">Model A leads by +7.94pp</text>
+
+  <rect x="24" y="160" width="176" height="64" rx="6" class="fig-box"/>
+  <text x="112" y="197" text-anchor="middle" class="fig-label" data-en="The other harness" data-zh="另一个执行壳">The other harness</text>
+  <rect x="246" y="160" width="150" height="64" rx="6" class="fig-box"/>
+  <text x="321" y="197" text-anchor="middle" class="fig-label" data-en="Model B" data-zh="模型 B">Model B</text>
+  <rect x="436" y="160" width="150" height="64" rx="6" class="fig-box-em"/>
+  <text x="511" y="197" text-anchor="middle" class="fig-label" data-en="Model A" data-zh="模型 A">Model A</text>
+  <line x1="202" y1="192" x2="238" y2="192" class="fig-line" marker-end="url(#f10-arrow)"/>
+  <line x1="400" y1="192" x2="428" y2="192" class="fig-line" marker-end="url(#f10-arrow)"/>
+  <rect x="626" y="160" width="150" height="64" rx="6" class="fig-box-fill"/>
+  <text x="701" y="197" text-anchor="middle" class="fig-label" data-en="−30.16pp" data-zh="−30.16pp">−30.16pp</text>
+  <text x="400" y="246" text-anchor="middle" class="fig-small" data-en="Model A trails by −30.16pp" data-zh="模型 A 落后 −30.16pp">Model A trails by −30.16pp</text>
+</svg>
