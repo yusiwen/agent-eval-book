@@ -1,0 +1,39 @@
+[book]
+title = "Agent Evaluation as Measurement"
+authors = ["Siwen Yu"]
+description = "Designing, grading and reading an agent evaluation you can trust — with one real project whose every number is recomputable"
+language = "en"
+src = "src/en"
+text-direction = "ltr"
+
+[build]
+build-dir = "book/en"
+create-missing = false
+extra-watch-dirs = ["figures", "theme"]
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"
+# The two editions carry code blocks byte-identical, and the Chinese edition quotes
+# ASCII markers on purpose; smart punctuation would rewrite them in code comments.
+smart-punctuation = false
+additional-css = ["theme/lang.css"]
+additional-js = ["theme/lang.js"]
+no-section-label = true
+
+# GitHub Pages project site: https://yusiwen.cn/agent-eval-book/ . The editions live
+# at /en/ and /zh/; scripts/build.sh overrides this per edition through
+# MDBOOK_OUTPUT__HTML__SITE_URL. This value is the English edition's, so a bare
+# `mdbook build` still produces working links.
+site-url = "/agent-eval-book/en/"
+
+[output.html.fold]
+enable = true
+level = 0
+
+[output.html.search]
+limit-results = 30
+expand = true
+
+[output.html.print]
+enable = true

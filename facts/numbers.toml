@@ -1,0 +1,298 @@
+# Every measured number the book quotes is written {{num:key}} in BOTH editions and
+# expanded at build time by scripts/expand-numbers.py. `scripts/check-numbers.py`
+# re-derives each record from the source it names:
+#
+#   kind = "companion"  -> substring + optional sha256 in ../agent-harness-eval/<source>
+#   kind = "command"    -> run <source> (cwd = book root, or the companion) and require
+#                          <value> in its stdout
+#   kind = "booklab"    -> run `python3 -m <source>` and require <value> in its stdout
+#   kind = "literature" -> requires scope + rechecked; nothing is run
+#
+# A value is the literal string that lands on the page. Ranges and phrases are allowed
+# when the page quotes them as a unit; the source check is a substring match plus, for
+# report files, a content hash that catches the file being edited under the number.
+
+# --- Chapter 1: the two passes of the M4 matrix --------------------------------
+[[number]]
+key = "m4_s1_solved"
+value = "11/12"
+kind = "companion"
+source = "PLAN.md"
+sha256 = "31a895335b2ae9051750d31a8e9f5b54a2c53b58c10e868760de74c6d9660fd3"
+note = "first M4 pass: each arm solved 11 of 12"
+
+[[number]]
+key = "m4_s1_rate"
+value = "92%"
+kind = "companion"
+source = "PLAN.md"
+sha256 = "31a895335b2ae9051750d31a8e9f5b54a2c53b58c10e868760de74c6d9660fd3"
+note = "first M4 pass, log row: both arms at 92%"
+
+[[number]]
+key = "m4_s1_tasks"
+value = "12"
+kind = "companion"
+source = "PLAN.md"
+sha256 = "31a895335b2ae9051750d31a8e9f5b54a2c53b58c10e868760de74c6d9660fd3"
+note = "the corpus is twelve module tasks"
+
+[[number]]
+key = "m4_s1_attempts"
+value = "48"
+kind = "companion"
+source = "PLAN.md"
+sha256 = "31a895335b2ae9051750d31a8e9f5b54a2c53b58c10e868760de74c6d9660fd3"
+note = "two arms x twelve tasks x two repetitions"
+
+[[number]]
+key = "m4_s1_minutes"
+value = "63.5"
+kind = "companion"
+source = "PLAN.md"
+sha256 = "31a895335b2ae9051750d31a8e9f5b54a2c53b58c10e868760de74c6d9660fd3"
+note = "wall clock of the first pass"
+
+# --- the re-measured report (committed rows) ----------------------------------
+[[number]]
+key = "m4_s2_flash_solved"
+value = "10/12"
+kind = "booklab"
+source = "booklab.recount reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "m4_s2_local_solved"
+value = "11/12"
+kind = "booklab"
+source = "booklab.recount reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "m4_flash_pass_rate"
+value = "92%"
+kind = "booklab"
+source = "booklab.recount reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "m4_local_pass_rate"
+value = "96%"
+kind = "booklab"
+source = "booklab.recount reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "m4_flash_agreed"
+value = "83%"
+kind = "booklab"
+source = "booklab.recount reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "m4_local_agreed"
+value = "92%"
+kind = "booklab"
+source = "booklab.recount reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "m4_paired_p"
+value = "1.000"
+kind = "booklab"
+source = "booklab.recount reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "m4_paired_diff"
+value = "-0.042"
+kind = "booklab"
+source = "booklab.recount reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "m4_paired_interval"
+value = "[-0.167, +0.083]"
+kind = "booklab"
+source = "booklab.recount reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "m4_discordant"
+value = "3"
+kind = "booklab"
+source = "booklab.recount reports/m4-2026-11-21/report.json"
+note = "unordered count; lab1 asserts the 3 = 1 + 2 split"
+
+[[number]]
+key = "m4_b"
+value = "1"
+kind = "booklab"
+source = "booklab.recount reports/m4-2026-11-21/report.json"
+note = "tasks solved by flash alone"
+
+[[number]]
+key = "m4_c"
+value = "2"
+kind = "booklab"
+source = "booklab.recount reports/m4-2026-11-21/report.json"
+note = "tasks solved by local alone"
+
+[[number]]
+key = "m4_flash_interval"
+value = "58%–100%"
+kind = "companion"
+source = "reports/m4-2026-11-21/report.md"
+sha256 = "4855264c59f9537a1479a4a466dc0a2591bd3d36df7bf7c251f9e2b1ba1231fb"
+
+[[number]]
+key = "m4_local_interval"
+value = "75%–100%"
+kind = "companion"
+source = "reports/m4-2026-11-21/report.md"
+sha256 = "4855264c59f9537a1479a4a466dc0a2591bd3d36df7bf7c251f9e2b1ba1231fb"
+
+# --- the override, the baseline, and the arithmetic ---------------------------
+[[number]]
+key = "m4_baseline_solved"
+value = "17"
+kind = "companion"
+source = "PLAN.md"
+sha256 = "31a895335b2ae9051750d31a8e9f5b54a2c53b58c10e868760de74c6d9660fd3"
+note = "baseline build solves 17 of 18 in every repetition"
+
+[[number]]
+key = "m4_baseline_total"
+value = "18"
+kind = "companion"
+source = "PLAN.md"
+sha256 = "31a895335b2ae9051750d31a8e9f5b54a2c53b58c10e868760de74c6d9660fd3"
+
+[[number]]
+key = "m4_clean_a"
+value = "15"
+kind = "companion"
+source = "PLAN.md"
+sha256 = "31a895335b2ae9051750d31a8e9f5b54a2c53b58c10e868760de74c6d9660fd3"
+note = "clean config rep0 steps for expr-eval"
+
+[[number]]
+key = "m4_clean_b"
+value = "11"
+kind = "companion"
+source = "PLAN.md"
+sha256 = "31a895335b2ae9051750d31a8e9f5b54a2c53b58c10e868760de74c6d9660fd3"
+note = "clean config rep1 steps for expr-eval"
+
+[[number]]
+key = "m4_burn_steps"
+value = "30"
+kind = "companion"
+source = "PLAN.md"
+sha256 = "31a895335b2ae9051750d31a8e9f5b54a2c53b58c10e868760de74c6d9660fd3"
+note = "40-step variant hit step_limit at 30 steps"
+
+[[number]]
+key = "m4_override_tokens"
+value = "890,487"
+kind = "companion"
+source = "PLAN.md"
+sha256 = "31a895335b2ae9051750d31a8e9f5b54a2c53b58c10e868760de74c6d9660fd3"
+
+[[number]]
+key = "m4_twenty_tasks"
+value = "20"
+kind = "companion"
+source = "PLAN.md"
+sha256 = "31a895335b2ae9051750d31a8e9f5b54a2c53b58c10e868760de74c6d9660fd3"
+note = "a realistic gap needs about 20 tasks"
+
+[[number]]
+key = "mcnemar_p3"
+value = "0.250"
+kind = "booklab"
+source = "booklab.mcnemar_table --n 12"
+
+[[number]]
+key = "mcnemar_p4"
+value = "0.125"
+kind = "booklab"
+source = "booklab.mcnemar_table --n 12"
+
+[[number]]
+key = "mcnemar_p5"
+value = "0.062"
+kind = "booklab"
+source = "booklab.mcnemar_table --n 12"
+
+[[number]]
+key = "mcnemar_p6"
+value = "0.031"
+kind = "booklab"
+source = "booklab.mcnemar_table --n 12"
+
+[[number]]
+key = "mcnemar_min_discordant"
+value = "6"
+kind = "booklab"
+source = "booklab.mcnemar_table --n 12"
+note = "the script prints 'min discordant for p < 0.05 at n=12: 6'"
+
+# --- Chapter 2: the offline commands ------------------------------------------
+[[number]]
+key = "companion_tests"
+value = "191 tests"
+kind = "command"
+source = "python3 -m unittest discover -s tests -t ."
+cwd = "companion"
+
+[[number]]
+key = "m7_flash_solved"
+value = "16/16"
+kind = "companion"
+source = "reports/m7-2026-11-24/report.md"
+sha256 = "fadca9ba8c87b6e7c24f2d4c12d1058b297c26e684435ea5748db2a85aed6611"
+
+[[number]]
+key = "m7_glm_solved"
+value = "13/16"
+kind = "companion"
+source = "reports/m7-2026-11-24/report.md"
+sha256 = "fadca9ba8c87b6e7c24f2d4c12d1058b297c26e684435ea5748db2a85aed6611"
+
+[[number]]
+key = "m7_p"
+value = "p = 0.250"
+kind = "companion"
+source = "reports/m7-2026-11-24/paired.md"
+sha256 = "f241fb96ee228d7bc994b3a82035413965fc870fe56e21b95d2c6b608295ae4e"
+
+[[number]]
+key = "m7_discordant"
+value = "3 task(s) disagreed"
+kind = "companion"
+source = "reports/m7-2026-11-24/paired.md"
+sha256 = "f241fb96ee228d7bc994b3a82035413965fc870fe56e21b95d2c6b608295ae4e"
+
+[[number]]
+key = "m7_needed"
+value = "exact McNemar needs 6"
+kind = "companion"
+source = "reports/m7-2026-11-24/paired.md"
+sha256 = "f241fb96ee228d7bc994b3a82035413965fc870fe56e21b95d2c6b608295ae4e"
+
+[[number]]
+key = "m7_diff_interval"
+value = "[+0.000, +0.375]"
+kind = "companion"
+source = "reports/m7-2026-11-24/paired.md"
+sha256 = "f241fb96ee228d7bc994b3a82035413965fc870fe56e21b95d2c6b608295ae4e"
+
+[[number]]
+key = "m7_headroom_flash"
+value = "0 of 16"
+kind = "booklab"
+source = "booklab.headroom reports/m7-2026-11-24/merged.json"
+
+[[number]]
+key = "m7_headroom_glm"
+value = "3 of 16"
+kind = "booklab"
+source = "booklab.headroom reports/m7-2026-11-24/merged.json"
+
+[[number]]
+key = "m7_headroom_tasks"
+value = "`bowling` (final), `connect` (timeout), `palindrome-products` (timeout)"
+kind = "booklab"
+source = "booklab.headroom reports/m7-2026-11-24/merged.json"

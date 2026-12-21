@@ -1,0 +1,5 @@
+# Pinned sources. `scripts/check-numbers.py` refuses to run when the companion is not
+# checked out, and refuses a companion whose HEAD does not start with this commit.
+[companion]
+path = "../agent-harness-eval"
+commit = "87c4dc8"

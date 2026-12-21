@@ -1,0 +1,167 @@
+# AUTHORING.md — how a chapter is written
+
+Contract between the book and `scripts/gate.py`. If a rule here is worth enforcing, it
+is a check in the gate; if the gate cannot check it, it is a line in `REVIEW.md`.
+Read this whole file before writing a chapter.
+
+## 1. What the book is
+
+A beginner-first book that teaches **how to measure an agent** — the theory of
+measurement behind it, the object, the unit, the metrics, the experiment design, the
+grading, and how to read a result — using `agent-harness-eval` (`../agent-harness-eval`,
+pinned at the commit in `facts/pins.toml`) as the single running example. Every measured
+number comes from a committed report of that repository, or from `booklab/` in this one.
+
+Thesis: an agent evaluation is a **measurement design** problem; a score belongs to a
+configuration (`score = f(Model, Harness, Task, Environment)`).
+
+Reader: has written a little Python, has never designed an evaluation. No statistics
+beyond what chapter 3 derives by hand.
+
+## 2. Two editions, one book
+
+- **English leads.** `src/en/NN-slug/index.md` is written first; `src/zh/NN-slug/index.md`
+  is an authored rewrite with the same claim set, the same tables, the same number
+  markers and byte-identical code blocks.
+- Same slug, same chapter number, same point numbering.
+- Code, commands, paths, figure numbers and slugs stay in English in both editions.
+- A Chinese term is the one in `data/terms.tsv`.
+
+## 3. Page skeleton — chapters
+
+Every chapter opens with two HTML comments, then the H1, then this order:
+
+````markdown
+<!-- status: draft -->
+<!-- evidence: M -->
+
+# Chapter N — Title
+
+> **Thesis**: one sentence, refutable. This is what the chapter proves.
+>
+> **Deliverable**: the concrete thing the reader leaves with.
+
+## What this chapter is about
+
+A few paragraphs from the reader's starting point. No table of contents in prose.
+Then the checklist: one `- [ ]` item per `### Point N` section below.
+
+- [ ] first point
+- [ ] second point
+
+### Point 1 · same opening words as its checkbox
+
+Prose, a table, a runnable block or an executable sequence, and at least one named
+failure mode with its symptom.
+
+### Point 2 · ...
+
+## Self-check
+
+2–3 questions whose answers are in the chapter.
+
+## How this chapter connects
+
+One forward pointer that names the concept being handed off.
+````
+
+Chinese headings, in the same order:
+
+```markdown
+# 第 N 章　标题
+
+> **论点**：一句话，可被反驳。
+>
+> **本章交付**：读者带走的具体东西。
+
+## 这一章讲什么
+- [ ] 第一个要点
+### 要点 1 · 与勾选项相同的开头
+## 自测
+## 和前后章的关系
+```
+
+Rules the gate checks (`skeleton`): thesis + deliverable blockquote lines present; the
+four block headings present and in order; section numbers `1..N` contiguous; checkbox
+count equals point-section count; no point section before the opening block. The
+preface is exempt from the skeleton.
+
+## 4. Front matter and evidence badge
+
+First two lines of every page:
+
+```
+<!-- status: outline | draft | review | done -->
+<!-- evidence: M | D | R | M/R | M/D | R/D | M/R/D | — -->
+```
+
+- `status`: only `draft` and beyond are measured against the length band.
+- `evidence`: `M` measured (a committed report number), `D` demo (a runnable command),
+  `R` route (literature only), `—` for a page that measures nothing (the preface).
+
+## 5. Length band — prose only
+
+Counted by `scripts/gate.py`: code blocks, tables, HTML comments and `>` meta lines are
+excluded.
+
+| Page | Chinese | English |
+|---|---|---|
+| chapter (`NN-`, 01–32) | 3,000–4,300 hanzi | 1,800–2,900 words |
+| preface (`00-preface`) | 900–2,600 hanzi | 600–1,800 words |
+| appendix (`appendix-`) | no band — reference pages, never padded | no band |
+
+Calibrated on chapter 1 of the pilot; `scripts/probe.py` prints the band label per page
+(`LOW / ok / deep / HIGH`). Measured at M1 with the gate's own counter: chapter 1 is
+1,865 English words / 3,462 hanzi, chapter 2 is 2,007 / 3,037, the preface is 884 / 1,319.
+The English floor is tight on chapter 1 — a rewrite should aim 1,900 and up.
+
+## 6. Numbers, facts, quoting
+
+- Every measured number is written `{{num:key}}` in **both** editions; the gate checks
+  that each key exists in `facts/numbers.toml` and that both editions carry the same
+  key set. Never type the literal value.
+- The value renders at build time (`scripts/expand-numbers.py`); the key and value stay
+  in the source.
+- Prefer the shortest value that reads correctly inline (`10/12`, `92%`, `p = 1.000`).
+  Ranges that the page quotes as a unit may be one value (`75%–100%`).
+- A literature number carries a `[[ref]]` record in `facts/refs.toml` with `scope` and
+  `rechecked`; an unverified source sits in `facts/pending.toml` and is **cited by name
+  only** — no bibliographic detail until verified.
+- A number that exists in prose but not in the facts file is a defect; a fact that no
+  page uses is allowed (it may be quoted later).
+- Pin the companion: numbers come from the commit in `facts/pins.toml`.
+
+## 7. Code blocks and labs
+
+- Code blocks are byte-identical across editions (gate `code`).
+- An output block is a transcript of a real run — paste what the command printed,
+  never an edited version.
+- A lab lives at `labs/NN-slug/labN_*.py`, runs with no arguments (or the one declared
+  in the chapter), prints the numbers its chapter claims, and exits non-zero on
+  mismatch. The exit code is the only verdict.
+- A paper exercise carries `labs/NN-slug/NO_CODE.md` instead of a script.
+- `scripts/verify.sh` runs every `labs/*/lab*.py`.
+
+## 8. Figures
+
+Not yet used (planned in `figures/`, inline SVG painted from the page's CSS variables,
+one geometry with two label editions). Never an external SVG through `<img>`.
+
+## 9. What a writer may touch
+
+- **Only** the two files `src/en/<slug>/index.md` and `src/zh/<slug>/index.md` of the
+  assigned chapter, plus `labs/<slug>/` when the brief says so.
+- **Never**: `SUMMARY.md`, `facts/*`, `data/terms.tsv`, `scripts/`, `booklab/`,
+  other chapters, `AUTHORING.md`, `REVIEW.md`.
+- A chapter that needs a fact edited reports it; it does not edit `facts/`.
+
+## 10. Acceptance
+
+```bash
+bash scripts/verify.sh          # gate selftest → numbers → gate → labs → build
+env -u PYTHONPATH python3 scripts/probe.py   # per-page counts and band labels
+```
+
+Green is the definition of done. On red, read the class: `structure`, `front`,
+`length`, `code`, `terms`, `skeleton`, `numbers`, `number markers`, `number sources`,
+`build`.

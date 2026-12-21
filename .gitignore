@@ -1,0 +1,13 @@
+book/
+book.staging/
+tmp/
+result
+.direnv
+.DS_Store
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+.venv/
+.ruff_cache/

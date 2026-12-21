@@ -1,0 +1,52 @@
+# Sources to verify against a primary source before a chapter cites them.
+# This is the M3 precondition from the plan: nothing in the theory part may gate green
+# on a citation that was written from memory.
+#
+# Format:
+#
+#   [[pending]]
+#   id = "shortname"
+#   what = "the claim it would support"
+#   why_pending = "what still has to be checked"
+#
+# Move an entry to facts/refs.toml (with scope + rechecked) when it is verified.
+
+[[pending]]
+id = "mcnemar1947"
+what = "exact McNemar test for paired binary outcomes (two-sided binomial tail)"
+why_pending = "cited by name in ch 1; bibliographic record not yet checked against a primary source"
+
+[[pending]]
+id = "stevens1946"
+what = "scales of measurement (nominal, ordinal, interval, ratio)"
+why_pending = "planned for ch 4; not yet verified"
+
+[[pending]]
+id = "classical-test-theory"
+what = "true score = observed score + error; reliability as a variance ratio"
+why_pending = "planned for ch 5; pick the textbook edition and page range before citing"
+
+[[pending]]
+id = "generalisability-theory"
+what = "variance components and reliability coefficients (Eρ²) across facets"
+why_pending = "planned for ch 7; the companion's evidence.md quotes the 22-benchmark study, not G-theory itself"
+
+[[pending]]
+id = "efron1979"
+what = "bootstrap resampling of a statistic"
+why_pending = "planned for ch 8; not yet verified"
+
+[[pending]]
+id = "wilson1927"
+what = "score interval for a binomial proportion"
+why_pending = "planned for ch 8 (booklab Wilson); not yet verified"
+
+[[pending]]
+id = "fisher-design"
+what = "randomisation, pairing, controls in experimental design"
+why_pending = "planned for ch 9; pick a citable chapter edition"
+
+[[pending]]
+id = "ai-agents-that-matter"
+what = "cost control, holdout sets, error bars, weak baselines"
+why_pending = "listed in the companion's OUTLINE reading map; verify the venue/version before quoting a number"

@@ -1,0 +1,16 @@
+# Literature records: a source the book cites with a number or a named test.
+# `scripts/check-numbers.py` does not run anything for these; it refuses a record
+# without `scope` and `rechecked`, because a literature number without its scope is
+# the failure this book is about.
+#
+# Format:
+#
+#   [[ref]]
+#   id = "shortname"
+#   citation = "Author (Year). Title. Venue."
+#   scope = "what the number is a statement about; where it must not be applied"
+#   rechecked = "YYYY-MM-DD"
+#
+# No entries yet: chapters 1 and 2 cite no literature numbers. The theory part's
+# sources are listed in facts/pending.toml until each is verified against a primary
+# source (plan §14, risk R10).
