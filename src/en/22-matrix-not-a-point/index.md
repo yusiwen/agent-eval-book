@@ -1,4 +1,4 @@
-<!-- status: review -->
+<!-- status: done -->
 <!-- evidence: M -->
 <!-- lab: labs/22-matrix-not-a-point/lab22_matrix.py -->
 

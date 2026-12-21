@@ -1,4 +1,4 @@
-<!-- status: review -->
+<!-- status: done -->
 <!-- evidence: M/D -->
 <!-- lab: labs/24-tasks-not-repetitions/lab24_resample.py -->
 

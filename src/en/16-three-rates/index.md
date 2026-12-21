@@ -1,4 +1,4 @@
-<!-- status: review -->
+<!-- status: done -->
 <!-- evidence: M -->
 <!-- lab: labs/16-three-rates/lab16_three_rates.py -->
 

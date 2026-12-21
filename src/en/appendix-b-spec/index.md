@@ -1,4 +1,4 @@
-<!-- status: review -->
+<!-- status: done -->
 <!-- evidence: D -->
 
 # Appendix B — The Three Contracts

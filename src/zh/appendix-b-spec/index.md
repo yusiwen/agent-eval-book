@@ -1,4 +1,4 @@
-<!-- status: review -->
+<!-- status: done -->
 <!-- evidence: D -->
 
 # 附录 B — 三个契约

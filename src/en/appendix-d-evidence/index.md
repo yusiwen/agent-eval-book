@@ -1,4 +1,4 @@
-<!-- status: review -->
+<!-- status: done -->
 <!-- evidence: R -->
 
 # Appendix D — Literature Provenance

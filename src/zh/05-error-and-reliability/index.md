@@ -1,4 +1,4 @@
-<!-- status: review -->
+<!-- status: done -->
 <!-- evidence: M/R -->
 <!-- lab: labs/05-error-and-reliability/lab5_reliability.py -->
 

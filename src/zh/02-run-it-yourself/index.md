@@ -1,4 +1,4 @@
-<!-- status: review -->
+<!-- status: done -->
 <!-- evidence: D -->
 <!-- lab: labs/02-run-it-yourself/lab2_run_it_yourself.py -->
 

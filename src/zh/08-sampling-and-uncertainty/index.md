@@ -1,4 +1,4 @@
-<!-- status: review -->
+<!-- status: done -->
 <!-- evidence: M/D -->
 <!-- lab: labs/08-sampling-and-uncertainty/lab8_intervals.py -->
 

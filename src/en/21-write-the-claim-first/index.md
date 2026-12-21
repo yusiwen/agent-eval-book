@@ -1,4 +1,4 @@
-<!-- status: review -->
+<!-- status: done -->
 <!-- evidence: M -->
 <!-- lab: labs/21-write-the-claim-first/NO_CODE.md -->
 

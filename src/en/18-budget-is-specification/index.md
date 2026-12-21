@@ -1,4 +1,4 @@
-<!-- status: review -->
+<!-- status: done -->
 <!-- evidence: M -->
 <!-- lab: labs/18-budget-is-specification/lab18_budget.py -->
 

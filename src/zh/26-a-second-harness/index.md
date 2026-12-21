@@ -1,4 +1,4 @@
-<!-- status: review -->
+<!-- status: done -->
 <!-- evidence: M -->
 <!-- lab: labs/26-a-second-harness/lab26_adapters.py -->
 

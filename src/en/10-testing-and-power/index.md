@@ -1,4 +1,4 @@
-<!-- status: review -->
+<!-- status: done -->
 <!-- evidence: M/D -->
 <!-- lab: labs/10-testing-and-power/lab10_mcnemar.py -->
 

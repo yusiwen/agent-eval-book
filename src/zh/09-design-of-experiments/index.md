@@ -1,4 +1,4 @@
-<!-- status: review -->
+<!-- status: done -->
 <!-- evidence: M/R -->
 <!-- lab: labs/09-design-of-experiments/lab9_confound.py -->
 

@@ -1,4 +1,4 @@
-<!-- status: review -->
+<!-- status: done -->
 <!-- evidence: R -->
 <!-- lab: labs/07-variance-decomposition/lab7_variance.py -->
 

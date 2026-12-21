@@ -11,11 +11,11 @@ every number is recomputable offline: no model, no key, no network.
 [English](https://yusiwen.cn/agent-eval-book/en/) ·
 [中文](https://yusiwen.cn/agent-eval-book/zh/)
 
-**Status: reviewed (M8 cold read done).** 38 pages per edition — the preface, 32 chapters
-in six parts, and Appendices A–E — all `status: review`, no `draft` left. The prose is about
-86,000 English words and 126,000 Chinese hanzi (counted by `scripts/probe.py`); the cold
-read and its per-page `WEAK` lines are in `REVIEW-LOG.md`. The book project plan lives in
-`agent-eval-book-plan/PLAN.md`.
+**Status: published.** 38 pages per edition — the preface, 32 chapters in six parts, and
+Appendices A–E — all `status: done`: written, cold-read (M8), and deployed. The prose is
+about 86,000 English words and 126,000 Chinese hanzi (counted by `scripts/probe.py`); the
+cold read and its per-page `WEAK` lines are in `REVIEW-LOG.md`. The book project plan lives
+in `agent-eval-book-plan/PLAN.md`.
 
 ## Read it locally
 

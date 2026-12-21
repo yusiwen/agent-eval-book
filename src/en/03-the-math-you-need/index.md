@@ -1,4 +1,4 @@
-<!-- status: review -->
+<!-- status: done -->
 <!-- evidence: D -->
 <!-- lab: labs/03-the-math-you-need/lab3_prob.py -->
 
