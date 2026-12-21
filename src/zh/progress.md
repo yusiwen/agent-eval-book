@@ -38,8 +38,15 @@
 | [第 28 章　解出数说不出原因：失败分类](28-failure-classes/index.md) | M | draft | 3879 | ok |
 | [第 29 章　延迟是谁的](29-whose-latency/index.md) | M | draft | 3436 | ok |
 | [第 30 章　审计一份评估：六个检查，三句话可以拒绝](30-audit-an-evaluation/index.md) | D | draft | 3543 | ok |
+| [第 31 章　换一种 Agent，哪些结论还站得住](31-other-agent-shapes/index.md) | R | outline | 13 | LOW |
+| [第 32 章　评估只读，RL 改权重](32-from-eval-to-rl/index.md) | R | outline | 9 | LOW |
+| [附录 A — 术语表](appendix-a-terms/index.md) | D | outline | 5 | n/a |
+| [附录 B — 三个契约](appendix-b-spec/index.md) | D | outline | 6 | n/a |
+| [附录 C — 命令参考](appendix-c-commands/index.md) | D | outline | 6 | n/a |
+| [附录 D — 文献来源](appendix-d-evidence/index.md) | R | outline | 6 | n/a |
+| [附录 E — 本书不测什么](appendix-e-not-measured/index.md) | M | outline | 8 | n/a |
 
-31 页 · 状态: draft 31 · 证据: D 6, M 14, M/D 2, M/R 3, R 4, R/M 1, — 1
+38 页 · 状态: draft 31, outline 7 · 证据: D 9, M 15, M/D 2, M/R 3, R 7, R/M 1, — 1
 <!-- progress:end -->
 
 证据一栏怎么读：`M` 测量（数字来自钉住的伴随仓库里提交过的报告），`D` 演示（能跑的命令），`R` 文献（纯路由），`—` 本页不测量任何东西。

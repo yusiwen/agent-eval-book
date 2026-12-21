@@ -1830,3 +1830,18 @@ kind = "companion"
 source = "PLAN.md"
 sha256 = "31a895335b2ae9051750d31a8e9f5b54a2c53b58c10e868760de74c6d9660fd3"
 cwd = "PLAN log: roman HOME/mise fix"
+[[number]]
+key = "ev_samples"
+value = "a few hundred samples"
+kind = "companion"
+source = "references/evidence.md"
+sha256 = "fb8a79eb078d40143fb3b3a947da1a2d4d49d8be3b9a0db0011b7d8fc6d2541d"
+note = "evidence.md §6"
+
+[[number]]
+key = "ev_repro_runs"
+value = "five"
+kind = "companion"
+source = "references/evidence.md"
+sha256 = "fb8a79eb078d40143fb3b3a947da1a2d4d49d8be3b9a0db0011b7d8fc6d2541d"
+note = "evidence.md §6"

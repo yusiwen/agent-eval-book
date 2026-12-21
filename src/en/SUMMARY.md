@@ -47,4 +47,15 @@
 - [Chapter 29 — Whose Latency Is It?](29-whose-latency/index.md)
 - [Chapter 30 — Audit an Evaluation, and Refuse Three Sentences](30-audit-an-evaluation/index.md)
 
+# Part VI — Outside this project
+- [Chapter 31 — When the Agent Is Not a Coding Agent](31-other-agent-shapes/index.md)
+- [Chapter 32 — Evaluation Is Read-Only; RL Changes the Weights](32-from-eval-to-rl/index.md)
+
+# Appendices
+- [Appendix A — Glossary](appendix-a-terms/index.md)
+- [Appendix B — The Three Contracts](appendix-b-spec/index.md)
+- [Appendix C — Command Reference](appendix-c-commands/index.md)
+- [Appendix D — Literature Provenance](appendix-d-evidence/index.md)
+- [Appendix E — What This Book Does Not Measure](appendix-e-not-measured/index.md)
+
 - [Progress](progress.md)

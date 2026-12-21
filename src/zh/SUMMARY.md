@@ -47,4 +47,15 @@
 - [第 29 章　延迟是谁的](29-whose-latency/index.md)
 - [第 30 章　审计一份评估：六个检查，三句话可以拒绝](30-audit-an-evaluation/index.md)
 
+# 第 VI 部分 — 这本书之外
+- [第 31 章　换一种 Agent，哪些结论还站得住](31-other-agent-shapes/index.md)
+- [第 32 章　评估只读，RL 改权重](32-from-eval-to-rl/index.md)
+
+# 附录
+- [附录 A — 术语表](appendix-a-terms/index.md)
+- [附录 B — 三个契约](appendix-b-spec/index.md)
+- [附录 C — 命令参考](appendix-c-commands/index.md)
+- [附录 D — 文献来源](appendix-d-evidence/index.md)
+- [附录 E — 本书不测什么](appendix-e-not-measured/index.md)
+
 - [进度](progress.md)
