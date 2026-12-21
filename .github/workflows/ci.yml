@@ -1,0 +1,46 @@
+name: CI
+
+# The whole gate, on every push to main and every pull request: gate selftest,
+# number selftest, number markers, number sources against the pinned companion,
+# gate, probe, every lab, and both mdBook builds. The companion is checked out
+# inside the workspace (actions/checkout cannot write outside it) and pointed
+# at through AGENT_HARNESS_EVAL, which booklab/companion.py and
+# scripts/check-numbers.py both honour.
+#
+# Nix supplies mdBook >= 0.5 (book.toml uses keys 0.4.x refuses to deserialize)
+# and the shell's python3, through the same `nix develop --command` a laptop
+# uses, so CI and the author's machine take one path.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: verify.sh (gate, labs, both builds)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the book
+        uses: actions/checkout@v5
+
+      - name: Check out the pinned companion
+        uses: actions/checkout@v5
+        with:
+          repository: yusiwen/agent-harness-eval
+          ref: 87c4dc8a77c9065e55917cd388f10f60d29d695f
+          path: .companion/agent-harness-eval
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31
+        with:
+          nix_path: nixpkgs=channel:nixos-unstable
+
+      - name: Verify
+        env:
+          AGENT_HARNESS_EVAL: ${{ github.workspace }}/.companion/agent-harness-eval
+        run: nix develop --command bash scripts/verify.sh

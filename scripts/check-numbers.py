@@ -33,7 +33,11 @@ def pins() -> tuple[Path, str]:
         return ROOT.parent / "agent-harness-eval", ""
     data = tomllib.loads(PIN_FILE.read_text(encoding="utf-8"))
     companion = data.get("companion", {})
-    path = (ROOT / companion.get("path", "../agent-harness-eval")).resolve()
+    override = os.environ.get("AGENT_HARNESS_EVAL", "").strip()
+    if override:
+        path = Path(override).expanduser().resolve()
+    else:
+        path = (ROOT / companion.get("path", "../agent-harness-eval")).resolve()
     return path, str(companion.get("commit", ""))
 
 

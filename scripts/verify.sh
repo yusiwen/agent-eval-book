@@ -25,11 +25,12 @@ run "gate selftest"   $PY scripts/gate.py --selftest
 run "numbers selftest" $PY scripts/check-numbers.py --selftest
 run "number markers"  $PY scripts/expand-numbers.py --check --quiet
 
-if [ -d ../agent-harness-eval ]; then
+COMPANION="${AGENT_HARNESS_EVAL:-../agent-harness-eval}"
+if [ -d "$COMPANION" ]; then
   run "number sources" $PY scripts/check-numbers.py --quiet
 else
   echo
-  echo "== number sources == [SKIP] ../agent-harness-eval not checked out"
+  echo "== number sources == [SKIP] ${COMPANION} not checked out"
 fi
 
 run "gate" $PY scripts/gate.py --quiet

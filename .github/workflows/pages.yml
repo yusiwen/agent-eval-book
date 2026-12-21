@@ -1,0 +1,68 @@
+name: Publish the book
+
+# One verify job and one deploy job. verify.sh already builds both editions
+# (and the landing page), so the artifact deployed is byte-for-byte the tree
+# that passed the gate; a separate build step would be a second chance to
+# differ. SITE_BASE is the project-site path, so every edition's site-url and
+# the lang switcher resolve under /agent-eval-book/.
+#
+# One-time setup: Settings -> Pages -> Source: GitHub Actions.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the book
+        uses: actions/checkout@v5
+
+      - name: Check out the pinned companion
+        uses: actions/checkout@v5
+        with:
+          repository: yusiwen/agent-harness-eval
+          ref: 87c4dc8a77c9065e55917cd388f10f60d29d695f
+          path: .companion/agent-harness-eval
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31
+        with:
+          nix_path: nixpkgs=channel:nixos-unstable
+
+      - name: Verify and build
+        env:
+          AGENT_HARNESS_EVAL: ${{ github.workspace }}/.companion/agent-harness-eval
+          SITE_BASE: /${{ github.event.repository.name }}
+        run: nix develop --command bash scripts/verify.sh
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: book
+
+  deploy:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
