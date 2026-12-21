@@ -2,7 +2,9 @@
 """Recompute the companion's milestone states from its own PLAN.md.
 
 The state column is not trusted to memory: the table is parsed, the counts are counted,
-and the log counts (`reports/` directories and JSON files) are read off the disk.
+and the log counts (`reports/` directories and JSON files) are read off the disk. Empty
+`reports/` directories are skipped: an empty directory is not tracked by git, so counting it
+would make a working copy and a fresh clone report different numbers.
 
     python3 -m booklab.milestones
 """
@@ -35,7 +37,7 @@ def main() -> int:
     print(f"M1 row: 0 differences over {attempt.group(1) if attempt else '?'} attempts")
 
     reports = root / "reports"
-    dirs = [p for p in reports.iterdir() if p.is_dir()]
+    dirs = [p for p in reports.iterdir() if p.is_dir() and any(p.iterdir())]
     jsons = list(reports.rglob("*.json"))
     print(f"reports/: {len(dirs)} directories, {len(jsons)} JSON files")
 

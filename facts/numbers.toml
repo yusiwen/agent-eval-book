@@ -1537,7 +1537,7 @@ source = "booklab.milestones"
 
 [[number]]
 key = "ms_reports_dirs"
-value = "9"
+value = "8"
 kind = "booklab"
 source = "booklab.milestones"
 

@@ -92,11 +92,11 @@ python3 -m booklab.milestones
 status table: 9 milestones, 9 done, 0 open
 days summed from the table: 30 d
 M1 row: 0 differences over 108 attempts
-reports/: 9 directories, 18 JSON files
+reports/: 8 directories, 18 JSON files
 grep -Ec '^\| \*\*M' -> 9 · '\| \*\*Done\*\*' -> 9
 ```
 
-Every line there is recomputed rather than quoted: the counts from matching the table's rows, the day total from the numeric column, the M1 line from the text of its row, the directory and file counts from the filesystem. On disk `reports/` holds {{num:ms_reports_dirs}} directories and {{num:ms_reports_json}} JSON files — four milestone runs (m4–m7), two diagnostic runs, three cross-vendor and fix-check runs — and inside them the per-batch reports (`b2`, `b3`, `b4`), the merged reports and the paired verdicts. A merged report whose parts are gone is not evidence, which is why the batch directories are kept. The lab exits non-zero if a recomputed count stops matching, so the last line is not a printout to read; the exit code decides.
+Every line there is recomputed rather than quoted: the counts from matching the table's rows, the day total from the numeric column, the M1 line from the text of its row, the directory and file counts from the filesystem. On disk `reports/` holds {{num:ms_reports_dirs}} directories and {{num:ms_reports_json}} JSON files — four milestone runs (m4–m7), two diagnostic runs, two cross-vendor and fix-check runs — and inside them the per-batch reports (`b2`, `b3`, `b4`), the merged reports and the paired verdicts. A merged report whose parts are gone is not evidence, which is why the batch directories are kept. The lab exits non-zero if a recomputed count stops matching, so the last line is not a printout to read; the exit code decides.
 
 The same discipline reaches the code below the reports. `python3 -m unittest discover -s tests -t .` runs {{num:companion_tests}} with no model and no network, in about a second and a half, and CI runs the same suite on every push. A **Done** for a statistics milestone is only interesting if the statistics re-execute with no provider key. The lab in `labs/25-the-milestone-arc/lab25_milestones.py` is the book's third opinion on the same file: the companion wrote the table, its tests check the code, and this lab counts the table from outside.
 

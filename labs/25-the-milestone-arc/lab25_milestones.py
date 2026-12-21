@@ -28,7 +28,7 @@ def main() -> int:
         "status table: 9 milestones, 9 done, 0 open",
         "days summed from the table: 30 d",
         "M1 row: 0 differences over 108 attempts",
-        "reports/: 9 directories, 18 JSON files",
+        "reports/: 8 directories, 18 JSON files",
     ):
         if needle not in out:
             print(f"FAIL: expected {needle!r}", file=sys.stderr)

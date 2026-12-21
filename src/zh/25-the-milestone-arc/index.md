@@ -92,11 +92,11 @@ python3 -m booklab.milestones
 status table: 9 milestones, 9 done, 0 open
 days summed from the table: 30 d
 M1 row: 0 differences over 108 attempts
-reports/: 9 directories, 18 JSON files
+reports/: 8 directories, 18 JSON files
 grep -Ec '^\| \*\*M' -> 9 · '\| \*\*Done\*\*' -> 9
 ```
 
-上面每一行都是重算出来的，不是抄来的：计数来自匹配表里的行，天数来自那一列数字，M1 那行来自它自己行的文字，目录数和文件数来自文件系统。磁盘上 `reports/` 里有 {{num:ms_reports_dirs}} 个目录、{{num:ms_reports_json}} 个 JSON 文件——四个里程碑运行（m4–m7）、两个诊断运行、三个跨厂商与修复检查运行——里面放着分批的报告（`b2`、`b3`、`b4`）、合并后的报告和配对裁决。合并报告的分批原件如果没了，就不是证据，所以那些分批目录留了下来。重算出来的计数一旦和它期待的行对不上，lab 就以非零码退出：最后那一行不是给人看的打印，说话的是退出码。
+上面每一行都是重算出来的，不是抄来的：计数来自匹配表里的行，天数来自那一列数字，M1 那行来自它自己行的文字，目录数和文件数来自文件系统。磁盘上 `reports/` 里有 {{num:ms_reports_dirs}} 个目录、{{num:ms_reports_json}} 个 JSON 文件——四个里程碑运行（m4–m7）、两个诊断运行、两个跨厂商与修复检查运行——里面放着分批的报告（`b2`、`b3`、`b4`）、合并后的报告和配对裁决。合并报告的分批原件如果没了，就不是证据，所以那些分批目录留了下来。重算出来的计数一旦和它期待的行对不上，lab 就以非零码退出：最后那一行不是给人看的打印，说话的是退出码。
 
 同一种纪律往下走到报告下面的代码。`python3 -m unittest discover -s tests -t .` 在没有模型、没有网络的情况下跑 {{num:companion_tests}}，用时大约一秒半，CI 每次推送都跑同一套。一个统计里程碑的 **Done**，只有在那些统计能在没有 provider 密钥的机器上重算时才有意思。`labs/25-the-milestone-arc/lab25_milestones.py` 里的 lab 是本书的第三种意见：伴随仓库写表，它的测试检查代码，这个 lab 从外面数表。
 
