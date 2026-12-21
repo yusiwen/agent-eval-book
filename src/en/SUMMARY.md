@@ -19,4 +19,18 @@
 
 ---
 
+# Part II — The object: what is being measured
+- [Chapter 11 — An Agent Is a Model Plus a Harness](11-model-plus-harness/index.md)
+- [Chapter 12 — A Score Belongs to a Configuration](12-a-score-belongs-to-a-configuration/index.md)
+- [Chapter 13 — One Attempt, Recorded in a Neutral Vocabulary](13-one-attempt/index.md)
+- [Chapter 14 — One Task, and the Corpus That Owns It](14-one-task/index.md)
+- [Chapter 15 — Why Rankings Reverse: Evaluation Is Fit, Not Ability](15-fit-not-ability/index.md)
+
+# Part III — Measuring
+- [Chapter 16 — Three Rates, Not One: pass@k, pass^k, Agreement](16-three-rates/index.md)
+- [Chapter 17 — Cost Is Part of the Score](17-cost-and-pareto/index.md)
+- [Chapter 18 — The Budget Is Specification](18-budget-is-specification/index.md)
+- [Chapter 19 — Grade by Tests First, Judges Last](19-graders/index.md)
+- [Chapter 20 — Six Dimensions, None Optional](20-six-dimensions/index.md)
+
 - [Progress](progress.md)

@@ -695,3 +695,586 @@ kind = "companion"
 source = "heval/paired.py"
 sha256 = "5db18f24e566e64a30666fe1648046c22fba869ec83094459573e3d1e88b70a3"
 note = "the threshold the tool prints beside its verdict"
+
+# --- Chapter 11: an agent is a model plus a harness (evidence.md §1) --------------
+
+[[number]]
+key = "ev_drift_median"
+value = "15.6pp"
+kind = "companion"
+source = "references/evidence.md"
+sha256 = "fb8a79eb078d40143fb3b3a947da1a2d4d49d8be3b9a0db0011b7d8fc6d2541d"
+note = "evidence.md \u00a71"
+
+[[number]]
+key = "ev_drift_max"
+value = "48pp"
+kind = "companion"
+source = "references/evidence.md"
+sha256 = "fb8a79eb078d40143fb3b3a947da1a2d4d49d8be3b9a0db0011b7d8fc6d2541d"
+note = "evidence.md \u00a71"
+
+[[number]]
+key = "ev_pairs"
+value = "64"
+kind = "companion"
+source = "references/evidence.md"
+sha256 = "fb8a79eb078d40143fb3b3a947da1a2d4d49d8be3b9a0db0011b7d8fc6d2541d"
+note = "evidence.md \u00a71"
+
+[[number]]
+key = "ev_extreme_low"
+value = "42%"
+kind = "companion"
+source = "references/evidence.md"
+sha256 = "fb8a79eb078d40143fb3b3a947da1a2d4d49d8be3b9a0db0011b7d8fc6d2541d"
+note = "evidence.md \u00a71"
+
+[[number]]
+key = "ev_extreme_high"
+value = "78%"
+kind = "companion"
+source = "references/evidence.md"
+sha256 = "fb8a79eb078d40143fb3b3a947da1a2d4d49d8be3b9a0db0011b7d8fc6d2541d"
+note = "evidence.md \u00a71"
+
+[[number]]
+key = "ev_share_range"
+value = "30\u201350%"
+kind = "companion"
+source = "references/evidence.md"
+sha256 = "fb8a79eb078d40143fb3b3a947da1a2d4d49d8be3b9a0db0011b7d8fc6d2541d"
+note = "evidence.md \u00a71"
+
+[[number]]
+key = "ev_specialist"
+value = "34/36"
+kind = "companion"
+source = "references/evidence.md"
+sha256 = "fb8a79eb078d40143fb3b3a947da1a2d4d49d8be3b9a0db0011b7d8fc6d2541d"
+note = "evidence.md \u00a71"
+
+# --- Chapter 12: a score belongs to a configuration (evidence.md §2) -------------
+
+[[number]]
+key = "ev_rank_up"
+value = "+7.94pp"
+kind = "companion"
+source = "references/evidence.md"
+sha256 = "fb8a79eb078d40143fb3b3a947da1a2d4d49d8be3b9a0db0011b7d8fc6d2541d"
+note = "evidence.md \u00a72"
+
+[[number]]
+key = "ev_rank_down"
+value = "\u221230.16pp"
+kind = "companion"
+source = "references/evidence.md"
+sha256 = "fb8a79eb078d40143fb3b3a947da1a2d4d49d8be3b9a0db0011b7d8fc6d2541d"
+note = "evidence.md \u00a72"
+
+[[number]]
+key = "ev_configs"
+value = "66"
+kind = "companion"
+source = "references/evidence.md"
+sha256 = "fb8a79eb078d40143fb3b3a947da1a2d4d49d8be3b9a0db0011b7d8fc6d2541d"
+note = "evidence.md \u00a72"
+
+[[number]]
+key = "ev_trajectories"
+value = "6,204"
+kind = "companion"
+source = "references/evidence.md"
+sha256 = "fb8a79eb078d40143fb3b3a947da1a2d4d49d8be3b9a0db0011b7d8fc6d2541d"
+note = "evidence.md \u00a72"
+
+[[number]]
+key = "ev_vendor_counter"
+value = "1.14\u20137.94pp"
+kind = "companion"
+source = "references/evidence.md"
+sha256 = "fb8a79eb078d40143fb3b3a947da1a2d4d49d8be3b9a0db0011b7d8fc6d2541d"
+note = "evidence.md \u00a72"
+
+# --- Chapter 13: one attempt (booklab.record over the committed fixture) --------
+
+[[number]]
+key = "rec_requested"
+value = "deepseek-flash/deepseek-v4-flash"
+kind = "booklab"
+source = "booklab.record"
+
+[[number]]
+key = "rec_served"
+value = "deepseek-flash, backup"
+kind = "booklab"
+source = "booklab.record"
+
+[[number]]
+key = "rec_steps"
+value = "steps=2"
+kind = "booklab"
+source = "booklab.record"
+
+[[number]]
+key = "rec_tokens"
+value = "tokens=2200"
+kind = "booklab"
+source = "booklab.record"
+
+[[number]]
+key = "rec_duration"
+value = "duration_s=5.0"
+kind = "booklab"
+source = "booklab.record"
+
+[[number]]
+key = "rec_ttft"
+value = "ttft_ms present on 1"
+kind = "booklab"
+source = "booklab.record"
+
+[[number]]
+key = "rec_status"
+value = "status ok, denied"
+kind = "booklab"
+source = "booklab.record"
+
+[[number]]
+key = "rec_reason"
+value = "rate_limit"
+kind = "booklab"
+source = "booklab.record"
+
+# --- Chapter 14: one task (lab14 + corpora README) -----------------------------
+
+[[number]]
+key = "corpora_polyglot"
+value = "39"
+kind = "companion"
+source = "corpora/README.md"
+sha256 = "4ea7f0d1990a291545f1ce0dcd3c285f8ca383d00ed792b0fcd039b39dd252f8"
+note = "corpora README: 39 Go exercises, verified after download"
+
+[[number]]
+key = "task14_corpus"
+value = "corpus tasks: 1 (demo)"
+kind = "command"
+source = "python3 labs/14-one-task/lab14_taskdir.py"
+
+[[number]]
+key = "task14_exclude"
+value = "exclude=PROMPT,TIER"
+kind = "command"
+source = "python3 labs/14-one-task/lab14_taskdir.py"
+
+[[number]]
+key = "task14_grade"
+value = "grade='go test ./...'"
+kind = "command"
+source = "python3 labs/14-one-task/lab14_taskdir.py"
+
+[[number]]
+key = "task14_refuse"
+value = "-> CorpusError"
+kind = "command"
+source = "python3 labs/14-one-task/lab14_taskdir.py"
+
+# --- Chapter 16: three rates (booklab.rates + companion README/PLAN) -----------
+
+[[number]]
+key = "rates_flash_solved"
+value = "83.3%"
+kind = "booklab"
+source = "booklab.rates"
+
+[[number]]
+key = "rates_flash_pass"
+value = "91.7%"
+kind = "booklab"
+source = "booklab.rates"
+
+[[number]]
+key = "rates_flash_agreed"
+value = "83.3%"
+kind = "booklab"
+source = "booklab.rates"
+
+[[number]]
+key = "rates_flash_pa2"
+value = "pass@2 100.0%"
+kind = "booklab"
+source = "booklab.rates"
+
+[[number]]
+key = "rates_flash_ph2"
+value = "pass^2 83.3%"
+kind = "booklab"
+source = "booklab.rates"
+
+[[number]]
+key = "rates_local_solved"
+value = "91.7%"
+kind = "booklab"
+source = "booklab.rates"
+
+[[number]]
+key = "rates_local_pass"
+value = "95.8%"
+kind = "booklab"
+source = "booklab.rates"
+
+[[number]]
+key = "rates_local_agreed"
+value = "91.7%"
+kind = "booklab"
+source = "booklab.rates"
+
+[[number]]
+key = "rates_local_ph2"
+value = "pass^2 91.7%"
+kind = "booklab"
+source = "booklab.rates"
+
+[[number]]
+key = "m2_build_rate"
+value = "97%"
+kind = "companion"
+source = "README.md"
+sha256 = "be00b7a4fa5372acebc1b0ad7ac0a7329b9d544706659d786d4dd3b2f3542021"
+note = "README M2 row"
+
+[[number]]
+key = "m2_build_hat"
+value = "94%"
+kind = "companion"
+source = "README.md"
+sha256 = "be00b7a4fa5372acebc1b0ad7ac0a7329b9d544706659d786d4dd3b2f3542021"
+note = "README M2 row"
+
+[[number]]
+key = "m2_limited_rate"
+value = "61%"
+kind = "companion"
+source = "README.md"
+sha256 = "be00b7a4fa5372acebc1b0ad7ac0a7329b9d544706659d786d4dd3b2f3542021"
+note = "README M2 row"
+
+[[number]]
+key = "m2_limited_hat"
+value = "56%"
+kind = "companion"
+source = "README.md"
+sha256 = "be00b7a4fa5372acebc1b0ad7ac0a7329b9d544706659d786d4dd3b2f3542021"
+note = "README M2 row"
+
+[[number]]
+key = "m2_solved"
+value = "17/18"
+kind = "companion"
+source = "PLAN.md"
+sha256 = "31a895335b2ae9051750d31a8e9f5b54a2c53b58c10e868760de74c6d9660fd3"
+note = "companion PLAN: 17/18 solved"
+
+# --- Chapter 17: cost is part of the score (booklab.cost) ----------------------
+
+[[number]]
+key = "cost_m5_tc_median"
+value = "328274"
+kind = "booklab"
+source = "booklab.cost reports/m5-2026-11-22/merged.json reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "cost_m5_oc_median"
+value = "5941"
+kind = "booklab"
+source = "booklab.cost reports/m5-2026-11-22/merged.json reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "cost_ratio"
+value = "55.3x"
+kind = "booklab"
+source = "booklab.cost reports/m5-2026-11-22/merged.json reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "cost_m5_tc_tps"
+value = "185863"
+kind = "booklab"
+source = "booklab.cost reports/m5-2026-11-22/merged.json reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "cost_m5_oc_tps"
+value = "5709"
+kind = "booklab"
+source = "booklab.cost reports/m5-2026-11-22/merged.json reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "cost_m4_flash_tps"
+value = "141174"
+kind = "booklab"
+source = "booklab.cost reports/m5-2026-11-22/merged.json reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "cost_m4_flash_t3"
+value = "225386"
+kind = "booklab"
+source = "booklab.cost reports/m5-2026-11-22/merged.json reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "cost_m4_flash_t2"
+value = "75652"
+kind = "booklab"
+source = "booklab.cost reports/m5-2026-11-22/merged.json reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "cost_gap_t3"
+value = "37.4%"
+kind = "booklab"
+source = "booklab.cost reports/m5-2026-11-22/merged.json reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "cost_gap_t2"
+value = "86.6%"
+kind = "booklab"
+source = "booklab.cost reports/m5-2026-11-22/merged.json reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "cost_plan_gap"
+value = "38%"
+kind = "companion"
+source = "PLAN.md"
+sha256 = "31a895335b2ae9051750d31a8e9f5b54a2c53b58c10e868760de74c6d9660fd3"
+note = "companion PLAN M1: two definitions differ by 38% on build's tier 3"
+
+# --- Chapter 18: the budget is specification -----------------------------------
+
+[[number]]
+key = "ev_budget_gap"
+value = "~20pp"
+kind = "companion"
+source = "references/evidence.md"
+sha256 = "fb8a79eb078d40143fb3b3a947da1a2d4d49d8be3b9a0db0011b7d8fc6d2541d"
+note = "evidence.md \u00a74"
+
+[[number]]
+key = "ev_budget_gap_wide"
+value = "~30pp"
+kind = "companion"
+source = "references/evidence.md"
+sha256 = "fb8a79eb078d40143fb3b3a947da1a2d4d49d8be3b9a0db0011b7d8fc6d2541d"
+note = "evidence.md \u00a74"
+
+[[number]]
+key = "ev_budget_gap_small"
+value = "~5pp"
+kind = "companion"
+source = "references/evidence.md"
+sha256 = "fb8a79eb078d40143fb3b3a947da1a2d4d49d8be3b9a0db0011b7d8fc6d2541d"
+note = "evidence.md \u00a74"
+
+[[number]]
+key = "budget_flash_unstable"
+value = "8/12"
+kind = "command"
+source = "python3 -m heval repro reports/m4-2026-11-21/report.json"
+cwd = "companion"
+allow_exit = 1
+note = "exit 1 is the verdict: at least one arm is unstable"
+
+[[number]]
+key = "budget_local_unstable"
+value = "9/12"
+kind = "command"
+source = "python3 -m heval repro reports/m4-2026-11-21/report.json"
+cwd = "companion"
+allow_exit = 1
+note = "exit 1 is the verdict: at least one arm is unstable"
+
+[[number]]
+key = "budget_spread"
+value = "[12, 21]"
+kind = "command"
+source = "python3 -m heval repro reports/m4-2026-11-21/report.json"
+cwd = "companion"
+allow_exit = 1
+note = "exit 1 is the verdict: at least one arm is unstable"
+
+[[number]]
+key = "budget_no_drift"
+value = "No setting differs from the reference."
+kind = "command"
+source = "python3 -m heval repro reports/m4-2026-11-21/report.json"
+cwd = "companion"
+allow_exit = 1
+note = "exit 1 is the verdict: at least one arm is unstable"
+
+# --- Chapter 19: graders (evidence.md §5 + command.py + lab19) -----------------
+
+[[number]]
+key = "ev_judge_llm"
+value = "~70%"
+kind = "companion"
+source = "references/evidence.md"
+sha256 = "fb8a79eb078d40143fb3b3a947da1a2d4d49d8be3b9a0db0011b7d8fc6d2541d"
+note = "evidence.md \u00a75"
+
+[[number]]
+key = "ev_judge_agent"
+value = "~90%"
+kind = "companion"
+source = "references/evidence.md"
+sha256 = "fb8a79eb078d40143fb3b3a947da1a2d4d49d8be3b9a0db0011b7d8fc6d2541d"
+note = "evidence.md \u00a75"
+
+[[number]]
+key = "ev_judge_cost_agent"
+value = "~$31"
+kind = "companion"
+source = "references/evidence.md"
+sha256 = "fb8a79eb078d40143fb3b3a947da1a2d4d49d8be3b9a0db0011b7d8fc6d2541d"
+note = "evidence.md \u00a75"
+
+[[number]]
+key = "ev_judge_cost_human"
+value = "~$1,297"
+kind = "companion"
+source = "references/evidence.md"
+sha256 = "fb8a79eb078d40143fb3b3a947da1a2d4d49d8be3b9a0db0011b7d8fc6d2541d"
+note = "evidence.md \u00a75"
+
+[[number]]
+key = "grader_solved_rule"
+value = '"solved": proc.returncode == 0'
+kind = "companion"
+source = "heval/graders/command.py"
+sha256 = "31cd54bd74745d94244df8faec35fa8877a2182a2ba6f052fbaddd240fb56aa2"
+
+[[number]]
+key = "grader_tampered_field"
+value = '"tampered": None'
+kind = "companion"
+source = "heval/graders/command.py"
+sha256 = "31cd54bd74745d94244df8faec35fa8877a2182a2ba6f052fbaddd240fb56aa2"
+
+[[number]]
+key = "grader_patterns"
+value = '"*_test.go", "test_*.py", "*_test.py"'
+kind = "companion"
+source = "heval/graders/command.py"
+sha256 = "31cd54bd74745d94244df8faec35fa8877a2182a2ba6f052fbaddd240fb56aa2"
+
+[[number]]
+key = "tamper_verdict"
+value = "verdict after tamper check: solved False"
+kind = "command"
+source = "python3 labs/19-graders/lab19_tamper.py"
+
+[[number]]
+key = "tamper_grade_true"
+value = "grade(true): exit 0 solved True"
+kind = "command"
+source = "python3 labs/19-graders/lab19_tamper.py"
+
+[[number]]
+key = "tamper_grade_false"
+value = "grade(false): exit 1 solved False"
+kind = "command"
+source = "python3 labs/19-graders/lab19_tamper.py"
+
+# --- Chapter 20: six dimensions (booklab.sixdim on m4) -------------------------
+
+[[number]]
+key = "six_flash_pass"
+value = "pass rate 91.7%"
+kind = "booklab"
+source = "booklab.sixdim reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "six_flash_hat2"
+value = "pass^2 83.3%"
+kind = "booklab"
+source = "booklab.sixdim reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "six_flash_median"
+value = "median 37889 tokens"
+kind = "booklab"
+source = "booklab.sixdim reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "six_flash_tps"
+value = "141174"
+kind = "booklab"
+source = "booklab.sixdim reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "six_flash_p50"
+value = "p50 18.7s"
+kind = "booklab"
+source = "booklab.sixdim reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "six_flash_p95"
+value = "p95 58.5s"
+kind = "booklab"
+source = "booklab.sixdim reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "six_flash_stable"
+value = "stable tasks 8/12"
+kind = "booklab"
+source = "booklab.sixdim reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "six_tampered"
+value = "tampered 0/24"
+kind = "booklab"
+source = "booklab.sixdim reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "six_flash_stops"
+value = "error 2, final 22"
+kind = "booklab"
+source = "booklab.sixdim reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "six_local_pass"
+value = "pass rate 95.8%"
+kind = "booklab"
+source = "booklab.sixdim reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "six_local_hat2"
+value = "pass^2 91.7%"
+kind = "booklab"
+source = "booklab.sixdim reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "six_local_p50"
+value = "p50 70.4s"
+kind = "booklab"
+source = "booklab.sixdim reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "six_local_p95"
+value = "p95 330.5s"
+kind = "booklab"
+source = "booklab.sixdim reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "six_local_stable"
+value = "stable tasks 9/12"
+kind = "booklab"
+source = "booklab.sixdim reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "six_local_stops"
+value = "error 1, final 23"
+kind = "booklab"
+source = "booklab.sixdim reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "six_robustness"
+value = "robustness     not measured"
+kind = "booklab"
+source = "booklab.sixdim reports/m4-2026-11-21/report.json"

@@ -19,4 +19,18 @@
 
 ---
 
+# 第 II 部分 — 对象：测的是什么
+- [第 11 章　Agent = 模型 + Harness](11-model-plus-harness/index.md)
+- [第 12 章　分数属于配置，不属于某个变量](12-a-score-belongs-to-a-configuration/index.md)
+- [第 13 章　一次尝试：中立记录的最小字段](13-one-attempt/index.md)
+- [第 14 章　一道任务，和它所属的语料](14-one-task/index.md)
+- [第 15 章　排名为什么会翻转：评估是适配，不是能力](15-fit-not-ability/index.md)
+
+# 第 III 部分 — 测量
+- [第 16 章　三个通过率，不是一个](16-three-rates/index.md)
+- [第 17 章　成本是分数的一部分](17-cost-and-pareto/index.md)
+- [第 18 章　预算即规格](18-budget-is-specification/index.md)
+- [第 19 章　先让测试判，最后才请裁判](19-graders/index.md)
+- [第 20 章　六个维度，一个都不能省](20-six-dimensions/index.md)
+
 - [进度](progress.md)

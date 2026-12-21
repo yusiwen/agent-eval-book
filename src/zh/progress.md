@@ -18,8 +18,18 @@
 | [第 8 章　抽样与不确定度：区间从哪来](08-sampling-and-uncertainty/index.md) | M/D | draft | 3407 | ok |
 | [第 9 章　实验设计：对照、配对、随机化与消融](09-design-of-experiments/index.md) | M/R | draft | 3591 | ok |
 | [第 10 章　假设检验：p 值、精确 McNemar 与把握度](10-testing-and-power/index.md) | M/D | draft | 3685 | ok |
+| [第 11 章　Agent = 模型 + Harness](11-model-plus-harness/index.md) | R | outline | 4 | LOW |
+| [第 12 章　分数属于配置，不属于某个变量](12-a-score-belongs-to-a-configuration/index.md) | R | outline | 15 | LOW |
+| [第 13 章　一次尝试：中立记录的最小字段](13-one-attempt/index.md) | D | outline | 15 | LOW |
+| [第 14 章　一道任务，和它所属的语料](14-one-task/index.md) | D | outline | 13 | LOW |
+| [第 15 章　排名为什么会翻转：评估是适配，不是能力](15-fit-not-ability/index.md) | R | outline | 19 | LOW |
+| [第 16 章　三个通过率，不是一个](16-three-rates/index.md) | M | outline | 11 | LOW |
+| [第 17 章　成本是分数的一部分](17-cost-and-pareto/index.md) | M | outline | 11 | LOW |
+| [第 18 章　预算即规格](18-budget-is-specification/index.md) | M | outline | 7 | LOW |
+| [第 19 章　先让测试判，最后才请裁判](19-graders/index.md) | M | outline | 13 | LOW |
+| [第 20 章　六个维度，一个都不能省](20-six-dimensions/index.md) | M | outline | 12 | LOW |
 
-11 页 · 状态: draft 11 · 证据: D 2, M 1, M/D 2, M/R 3, R 1, R/M 1, — 1
+21 页 · 状态: draft 11, outline 10 · 证据: D 4, M 6, M/D 2, M/R 3, R 4, R/M 1, — 1
 <!-- progress:end -->
 
 证据一栏怎么读：`M` 测量（数字来自钉住的伴随仓库里提交过的报告），`D` 演示（能跑的命令），`R` 文献（纯路由），`—` 本页不测量任何东西。

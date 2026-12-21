@@ -78,3 +78,15 @@ id = "finding-the-right-fit"
 citation = "Li, Y., Zhou, Y., & Teng, Y. L. (2026). Finding the Right Fit: Model-Harness Interactions across Agent Tasks. arXiv:2610.00917. https://arxiv.org/abs/2610.00917"
 scope = "evidence of harness effects and rank reversals (Part II-III); 66 configurations and 6,204 trajectories; arXiv record checked"
 rechecked = "2026-12-21"
+
+[[ref]]
+id = "synopticon-harness"
+citation = "Synopticon Research (2026, May 11). The Harness Moves the Score. https://synopticonresearch.com/articles/harness-effect/"
+scope = "64 same-model pairs across 9 agentic benchmarks: median drift 15.6pp, max 48pp, specialist scaffold 34/36, harness share 30-50% (ch 11); magnitudes are statements about those leaderboards; article checked 2026-12-21"
+rechecked = "2026-12-21"
+
+[[ref]]
+id = "agent-as-a-judge"
+citation = "Zhuge, M., Zhao, C., Ashley, D., et al. (2024). Agent-as-a-Judge: Evaluate Agents with Agents. arXiv:2410.10934. https://arxiv.org/abs/2410.10934"
+scope = "LLM judge ~70% vs Agent-as-a-Judge ~90% agreement with human experts on DevAI (55 tasks, 365 hierarchical requirements); cost ~$31 vs ~$1,297 (ch 19); task-family specific, re-measure on your data; arXiv record checked"
+rechecked = "2026-12-21"
