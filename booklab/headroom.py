@@ -49,6 +49,9 @@ def main(argv: list[str] | None = None) -> int:
             names = ", ".join(f"`{t}` ({s})" for t, s in row["detail"])
             print(f"  {row['arm']} headroom tasks: {names}")
 
+    if arms:
+        print("summary: " + " · ".join(f"{r['arm']} {r['headroom']}/{r['tasks']}" for r in arms))
+
     declared = {c["name"]: c for c in report.get("configurations", [])}
     failures = 0
     for row in arms:

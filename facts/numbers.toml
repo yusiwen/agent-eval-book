@@ -260,14 +260,14 @@ sha256 = "f241fb96ee228d7bc994b3a82035413965fc870fe56e21b95d2c6b608295ae4e"
 
 [[number]]
 key = "m7_discordant"
-value = "3 task(s) disagreed"
+value = "3"
 kind = "companion"
 source = "reports/m7-2026-11-24/paired.md"
 sha256 = "f241fb96ee228d7bc994b3a82035413965fc870fe56e21b95d2c6b608295ae4e"
 
 [[number]]
 key = "m7_needed"
-value = "exact McNemar needs 6"
+value = "6"
 kind = "companion"
 source = "reports/m7-2026-11-24/paired.md"
 sha256 = "f241fb96ee228d7bc994b3a82035413965fc870fe56e21b95d2c6b608295ae4e"
@@ -281,13 +281,13 @@ sha256 = "f241fb96ee228d7bc994b3a82035413965fc870fe56e21b95d2c6b608295ae4e"
 
 [[number]]
 key = "m7_headroom_flash"
-value = "0 of 16"
+value = "0/16"
 kind = "booklab"
 source = "booklab.headroom reports/m7-2026-11-24/merged.json"
 
 [[number]]
 key = "m7_headroom_glm"
-value = "3 of 16"
+value = "3/16"
 kind = "booklab"
 source = "booklab.headroom reports/m7-2026-11-24/merged.json"
 
@@ -646,7 +646,7 @@ sha256 = "4855264c59f9537a1479a4a466dc0a2591bd3d36df7bf7c251f9e2b1ba1231fb"
 
 [[number]]
 key = "repro_drift_count"
-value = "6 setting(s) differ"
+value = "6"
 kind = "command"
 source = "python3 -m heval repro reports/m7-2026-11-24/merged.json --reference reports/m4-2026-11-21/report.json"
 cwd = "companion"
