@@ -196,7 +196,10 @@ def main() -> int:
                 continue
             cwd = companion if rec.get("cwd") == "companion" else ROOT
             code, out = run(source, cwd)
-            if code != 0:
+            allowed = {0}
+            if rec.get("allow_exit") is not None:
+                allowed.add(int(rec["allow_exit"]))
+            if code not in allowed:
                 errors.append(f"{key}: command failed ({code}): {source}")
             elif value not in out:
                 errors.append(f"{key}: value {value!r} not in the output of {source}")

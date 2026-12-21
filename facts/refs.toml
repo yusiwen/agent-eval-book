@@ -1,16 +1,80 @@
-# Literature records: a source the book cites with a number or a named test.
-# `scripts/check-numbers.py` does not run anything for these; it refuses a record
-# without `scope` and `rechecked`, because a literature number without its scope is
-# the failure this book is about.
+# Literature records: a source the book cites, with its scope and the date the
+# bibliographic record was checked. `scripts/check-numbers.py` refuses a record without
+# `scope` or `rechecked`; nothing here is quoted without a `{{num:key}}` entry in
+# numbers.toml whose source is ../agent-harness-eval/references/evidence.md or the
+# companion's own text.
 #
-# Format:
-#
-#   [[ref]]
-#   id = "shortname"
-#   citation = "Author (Year). Title. Venue."
-#   scope = "what the number is a statement about; where it must not be applied"
-#   rechecked = "YYYY-MM-DD"
-#
-# No entries yet: chapters 1 and 2 cite no literature numbers. The theory part's
-# sources are listed in facts/pending.toml until each is verified against a primary
-# source (plan §14, risk R10).
+# Every entry below was checked against Crossref, the arXiv API or the Open Library
+# catalogue on 2026-12-21 (see each record's scope line).
+
+[[ref]]
+id = "mcnemar1947"
+citation = "McNemar, Q. (1947). Note on the sampling error of the difference between correlated proportions or percentages. Psychometrika, 12(2), 153-157. https://doi.org/10.1007/BF02295996"
+scope = "the exact test for paired binary outcomes and its two-sided binomial tail (books ch 1, 10); Crossref record checked"
+rechecked = "2026-12-21"
+
+[[ref]]
+id = "stevens1946"
+citation = "Stevens, S. S. (1946). On the theory of scales of measurement. Science, 103(2684), 677-680. https://doi.org/10.1126/science.103.2684.677"
+scope = "nominal/ordinal/interval/ratio scales (ch 4); a classification of how a number is used, not a law of nature; Crossref record checked"
+rechecked = "2026-12-21"
+
+[[ref]]
+id = "spearman1904"
+citation = "Spearman, C. (1904). The proof and measurement of association between two things. The American Journal of Psychology, 15(1), 72-101. https://doi.org/10.2307/1412159"
+scope = "the true-score idea: an observed measurement carries an error beside what it aims at (ch 5); Crossref record checked"
+rechecked = "2026-12-21"
+
+[[ref]]
+id = "cronbach1951"
+citation = "Cronbach, L. J. (1951). Coefficient alpha and the internal structure of tests. Psychometrika, 16(3), 297-334. https://doi.org/10.1007/BF02310555"
+scope = "internal-consistency reliability; the book cites only the variance-ratio reading, not alpha itself (ch 5); Crossref record checked"
+rechecked = "2026-12-21"
+
+[[ref]]
+id = "briesch2014"
+citation = "Briesch, A. M., Swaminathan, H., Welsh, M., & Chafouleas, S. M. (2014). Generalizability theory: A practical guide to study design, implementation, and interpretation. Journal of School Psychology, 52(1), 13-35. https://doi.org/10.1016/j.jsp.2013.11.008"
+scope = "variance components and dependability coefficients in generalizability theory (ch 7); a practical guide, not the source of the 22-benchmark magnitudes; Crossref record checked"
+rechecked = "2026-12-21"
+
+[[ref]]
+id = "efron1979"
+citation = "Efron, B. (1979). Bootstrap methods: another look at the jackknife. The Annals of Statistics, 7(1), 1-26. https://doi.org/10.1214/aos/1176344552"
+scope = "the bootstrap (ch 8); the choice of resampling unit is the book's addition, not Efron's; Crossref record checked"
+rechecked = "2026-12-21"
+
+[[ref]]
+id = "wilson1927"
+citation = "Wilson, E. B. (1927). Probable inference, the law of succession, and statistical inference. Journal of the American Statistical Association, 22(158), 209-212. https://doi.org/10.1080/01621459.1927.10502953"
+scope = "the score interval for a binomial proportion implemented in booklab/wilson.py (ch 8); Crossref record checked"
+rechecked = "2026-12-21"
+
+[[ref]]
+id = "fisher1935"
+citation = "Fisher, R. A. (1935). The Design of Experiments. Edinburgh: Oliver & Boyd. (First edition.)"
+scope = "randomisation, pairing, blocking, controls (ch 9); the book cites the design ideas, not a page; first-publish year and publisher checked against the Open Library catalogue record"
+rechecked = "2026-12-21"
+
+[[ref]]
+id = "ai-agents-that-matter"
+citation = "Kapoor, S., Stroebl, B., Siegel, Z. S., et al. (2024). AI Agents That Matter. arXiv:2407.01502. https://arxiv.org/abs/2407.01502"
+scope = "cost control, holdout sets, error bars and weak baselines (ch 6, ch 9); arXiv v1 record checked"
+rechecked = "2026-12-21"
+
+[[ref]]
+id = "agent-evaluation-reliability"
+citation = "Hardy, M., Azam, R., & Reuel, A. (2026). Agent Evaluation Reliability: More Tasks Won't (Always) Fix An Agent Leaderboard. arXiv:2610.00651. https://arxiv.org/abs/2610.00651"
+scope = "generalizability-theory and Bayesian variance decomposition over 22 benchmarks (ch 7); the magnitudes are statements about those benchmarks, not a baseline for the reader's system; arXiv record checked"
+rechecked = "2026-12-21"
+
+[[ref]]
+id = "benchmarks-as-software"
+citation = "Buchanan, E. K., Zhou, C., & Linderman, S. W. (2026). Benchmarks as Software: Terminal-Bench and the Case for Continuous Benchmarks. arXiv:2611.08417. https://arxiv.org/abs/2611.08417"
+scope = "benchmark maintenance debt: tasks defective on later audit, accuracy shifts and rank movements (ch 6); scoped to the benchmarks audited there; arXiv record checked"
+rechecked = "2026-12-21"
+
+[[ref]]
+id = "finding-the-right-fit"
+citation = "Li, Y., Zhou, Y., & Teng, Y. L. (2026). Finding the Right Fit: Model-Harness Interactions across Agent Tasks. arXiv:2610.00917. https://arxiv.org/abs/2610.00917"
+scope = "evidence of harness effects and rank reversals (Part II-III); 66 configurations and 6,204 trajectories; arXiv record checked"
+rechecked = "2026-12-21"

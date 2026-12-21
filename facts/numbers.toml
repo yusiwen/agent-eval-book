@@ -296,3 +296,402 @@ key = "m7_headroom_tasks"
 value = "`bowling` (final), `connect` (timeout), `palindrome-products` (timeout)"
 kind = "booklab"
 source = "booklab.headroom reports/m7-2026-11-24/merged.json"
+
+# --- Chapter 3: the probability toolkit (booklab.prob) --------------------------
+
+[[number]]
+key = "prob_p0"
+value = "0.0256"
+kind = "booklab"
+source = "booklab.prob"
+
+[[number]]
+key = "prob_p1"
+value = "0.1536"
+kind = "booklab"
+source = "booklab.prob"
+
+[[number]]
+key = "prob_p2"
+value = "0.3456"
+kind = "booklab"
+source = "booklab.prob"
+
+[[number]]
+key = "prob_p3"
+value = "0.3456"
+kind = "booklab"
+source = "booklab.prob"
+
+[[number]]
+key = "prob_p4"
+value = "0.1296"
+kind = "booklab"
+source = "booklab.prob"
+
+[[number]]
+key = "prob_e"
+value = "2.4000"
+kind = "booklab"
+source = "booklab.prob"
+
+[[number]]
+key = "prob_var"
+value = "0.9600"
+kind = "booklab"
+source = "booklab.prob"
+
+[[number]]
+key = "prob_sd"
+value = "0.9798"
+kind = "booklab"
+source = "booklab.prob"
+
+[[number]]
+key = "prob_ge1"
+value = "0.9744"
+kind = "booklab"
+source = "booklab.prob"
+
+[[number]]
+key = "prob_se"
+value = "0.1414"
+kind = "booklab"
+source = "booklab.prob"
+
+# --- Chapter 5: error and reliability (booklab.reliability) ---------------------
+
+[[number]]
+key = "rel_flash_pass"
+value = "0.917"
+kind = "booklab"
+source = "booklab.reliability reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "rel_local_pass"
+value = "0.958"
+kind = "booklab"
+source = "booklab.reliability reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "rel_flash_total_var"
+value = "0.0764"
+kind = "booklab"
+source = "booklab.reliability reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "rel_flash_between"
+value = "0.0347"
+kind = "booklab"
+source = "booklab.reliability reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "rel_flash_within"
+value = "0.0417"
+kind = "booklab"
+source = "booklab.reliability reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "rel_local_total_var"
+value = "0.0399"
+kind = "booklab"
+source = "booklab.reliability reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "rel_local_within"
+value = "0.0208"
+kind = "booklab"
+source = "booklab.reliability reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "rel_flash_agreement"
+value = "83%"
+kind = "booklab"
+source = "booklab.reliability reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "rel_local_agreement"
+value = "92%"
+kind = "booklab"
+source = "booklab.reliability reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "rel_flash_within_share"
+value = "54.5%"
+kind = "booklab"
+source = "booklab.reliability reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "rel_local_within_share"
+value = "52.2%"
+kind = "booklab"
+source = "booklab.reliability reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "m7_flash_agreed"
+value = "100%"
+kind = "companion"
+source = "reports/m7-2026-11-24/report.md"
+sha256 = "fadca9ba8c87b6e7c24f2d4c12d1058b297c26e684435ea5748db2a85aed6611"
+note = "m7 report row: flash 16/16, pass rate 100%, reps agreed 100%"
+
+# --- Chapter 6: validity (companion evidence registry) --------------------------
+
+[[number]]
+key = "ev_tasks_defective"
+value = "~30%"
+kind = "companion"
+source = "references/evidence.md"
+sha256 = "fb8a79eb078d40143fb3b3a947da1a2d4d49d8be3b9a0db0011b7d8fc6d2541d"
+note = "quoted in evidence.md §4"
+
+[[number]]
+key = "ev_accuracy_shift"
+value = "10pp+"
+kind = "companion"
+source = "references/evidence.md"
+sha256 = "fb8a79eb078d40143fb3b3a947da1a2d4d49d8be3b9a0db0011b7d8fc6d2541d"
+note = "quoted in evidence.md §4"
+
+[[number]]
+key = "ev_ranks_shift"
+value = "3 ranks"
+kind = "companion"
+source = "references/evidence.md"
+sha256 = "fb8a79eb078d40143fb3b3a947da1a2d4d49d8be3b9a0db0011b7d8fc6d2541d"
+note = "quoted in evidence.md §4"
+
+[[number]]
+key = "ev_spearman"
+value = "0.958"
+kind = "companion"
+source = "references/evidence.md"
+sha256 = "fb8a79eb078d40143fb3b3a947da1a2d4d49d8be3b9a0db0011b7d8fc6d2541d"
+note = "quoted in evidence.md §4"
+
+# --- Chapter 7: variance decomposition (evidence + booklab.variance) ------------
+
+[[number]]
+key = "ev_erho_system"
+value = "0.935–0.994"
+kind = "companion"
+source = "references/evidence.md"
+sha256 = "fb8a79eb078d40143fb3b3a947da1a2d4d49d8be3b9a0db0011b7d8fc6d2541d"
+note = "evidence.md §3"
+
+[[number]]
+key = "ev_erho_model"
+value = "0.148–0.841"
+kind = "companion"
+source = "references/evidence.md"
+sha256 = "fb8a79eb078d40143fb3b3a947da1a2d4d49d8be3b9a0db0011b7d8fc6d2541d"
+note = "evidence.md §3"
+
+[[number]]
+key = "ev_inter_scaffold_low"
+value = "0.151"
+kind = "companion"
+source = "references/evidence.md"
+sha256 = "fb8a79eb078d40143fb3b3a947da1a2d4d49d8be3b9a0db0011b7d8fc6d2541d"
+note = "evidence.md §3"
+
+[[number]]
+key = "ev_inter_scaffold_high"
+value = "0.852"
+kind = "companion"
+source = "references/evidence.md"
+sha256 = "fb8a79eb078d40143fb3b3a947da1a2d4d49d8be3b9a0db0011b7d8fc6d2541d"
+note = "evidence.md §3"
+
+[[number]]
+key = "ev_more_tasks_cap"
+value = "0.097"
+kind = "companion"
+source = "references/evidence.md"
+sha256 = "fb8a79eb078d40143fb3b3a947da1a2d4d49d8be3b9a0db0011b7d8fc6d2541d"
+note = "evidence.md §3"
+
+[[number]]
+key = "ev_pooling_low"
+value = "0.44"
+kind = "companion"
+source = "references/evidence.md"
+sha256 = "fb8a79eb078d40143fb3b3a947da1a2d4d49d8be3b9a0db0011b7d8fc6d2541d"
+note = "evidence.md §3"
+
+[[number]]
+key = "ev_pooling_high"
+value = "0.75"
+kind = "companion"
+source = "references/evidence.md"
+sha256 = "fb8a79eb078d40143fb3b3a947da1a2d4d49d8be3b9a0db0011b7d8fc6d2541d"
+note = "evidence.md §3"
+
+[[number]]
+key = "ev_cost_drop"
+value = "83%"
+kind = "companion"
+source = "references/evidence.md"
+sha256 = "fb8a79eb078d40143fb3b3a947da1a2d4d49d8be3b9a0db0011b7d8fc6d2541d"
+note = "evidence.md §3"
+
+[[number]]
+key = "var_model_share"
+value = "0.7%"
+kind = "booklab"
+source = "booklab.variance"
+
+[[number]]
+key = "var_harness_share"
+value = "56.7%"
+kind = "booklab"
+source = "booklab.variance"
+
+[[number]]
+key = "var_interaction_share"
+value = "1.5%"
+kind = "booklab"
+source = "booklab.variance"
+
+[[number]]
+key = "var_task_share"
+value = "39.1%"
+kind = "booklab"
+source = "booklab.variance"
+
+[[number]]
+key = "var_residual_share"
+value = "2.0%"
+kind = "booklab"
+source = "booklab.variance"
+
+[[number]]
+key = "var_h1_mean"
+value = "68.8"
+kind = "booklab"
+source = "booklab.variance"
+
+[[number]]
+key = "var_h3_mean"
+value = "99.0"
+kind = "booklab"
+source = "booklab.variance"
+
+[[number]]
+key = "var_m1_mean"
+value = "82.4"
+kind = "booklab"
+source = "booklab.variance"
+
+[[number]]
+key = "var_m2_mean"
+value = "85.7"
+kind = "booklab"
+source = "booklab.variance"
+
+# --- Chapter 8: sampling and uncertainty (booklab.wilson + report) --------------
+
+[[number]]
+key = "wil_flash_lo"
+value = "55.2%"
+kind = "booklab"
+source = "booklab.wilson reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "wil_flash_hi"
+value = "95.3%"
+kind = "booklab"
+source = "booklab.wilson reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "wil_local_lo"
+value = "64.6%"
+kind = "booklab"
+source = "booklab.wilson reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "wil_local_hi"
+value = "98.5%"
+kind = "booklab"
+source = "booklab.wilson reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "wil_synth_task_width"
+value = "0.417"
+kind = "booklab"
+source = "booklab.wilson reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "wil_synth_attempt_width"
+value = "0.292"
+kind = "booklab"
+source = "booklab.wilson reports/m4-2026-11-21/report.json"
+
+[[number]]
+key = "m4_resamples"
+value = "2000"
+kind = "companion"
+source = "reports/m4-2026-11-21/report.md"
+sha256 = "4855264c59f9537a1479a4a466dc0a2591bd3d36df7bf7c251f9e2b1ba1231fb"
+note = "report.md: the seed is 0 with 2000 resamples"
+
+[[number]]
+key = "stats_seed"
+value = "seed is 0"
+kind = "companion"
+source = "reports/m4-2026-11-21/report.md"
+sha256 = "4855264c59f9537a1479a4a466dc0a2591bd3d36df7bf7c251f9e2b1ba1231fb"
+
+# --- Chapter 9: design of experiments (heval repro drift) ----------------------
+
+[[number]]
+key = "repro_drift_count"
+value = "6 setting(s) differ"
+kind = "command"
+source = "python3 -m heval repro reports/m7-2026-11-24/merged.json --reference reports/m4-2026-11-21/report.json"
+cwd = "companion"
+allow_exit = 1
+note = "exit 1 is the verdict: the settings differ from the reference"
+
+[[number]]
+key = "repro_fields"
+value = "model, reps, route, timeout_s"
+kind = "command"
+source = "python3 -m heval repro reports/m7-2026-11-24/merged.json --reference reports/m4-2026-11-21/report.json"
+cwd = "companion"
+allow_exit = 1
+note = "exit 1 is the verdict: the settings differ from the reference"
+
+[[number]]
+key = "repro_timeout_this"
+value = "420"
+kind = "command"
+source = "python3 -m heval repro reports/m7-2026-11-24/merged.json --reference reports/m4-2026-11-21/report.json"
+cwd = "companion"
+allow_exit = 1
+note = "exit 1 is the verdict: the settings differ from the reference"
+
+[[number]]
+key = "repro_timeout_ref"
+value = "900"
+kind = "command"
+source = "python3 -m heval repro reports/m7-2026-11-24/merged.json --reference reports/m4-2026-11-21/report.json"
+cwd = "companion"
+allow_exit = 1
+note = "exit 1 is the verdict: the settings differ from the reference"
+
+# --- Chapter 10: testing and power -------------------------------------------
+
+[[number]]
+key = "mcnemar_b1c2"
+value = "1.000"
+kind = "booklab"
+source = "booklab.mcnemar_table --b 1 --c 2"
+
+[[number]]
+key = "min_discordant_code"
+value = "MIN_DISCORDANT = 6"
+kind = "companion"
+source = "heval/paired.py"
+sha256 = "5db18f24e566e64a30666fe1648046c22fba869ec83094459573e3d1e88b70a3"
+note = "the threshold the tool prints beside its verdict"

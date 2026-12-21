@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LANGS = ("zh", "en")
 STATUSES = {"outline", "draft", "review", "done"}
-EVIDENCE = {"M", "D", "R", "M/R", "M/D", "R/D", "M/R/D", "—", "-"}
+EVIDENCE = {"M", "D", "R", "M/R", "R/M", "M/D", "R/D", "M/R/D", "—", "-"}
 SLUG_RE = re.compile(r"^(?:\d{2}|appendix)-[a-z0-9]+(?:-[a-z0-9]+)*$")
 LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
 MARKER_RE = re.compile(r"\{\{num:([A-Za-z0-9_.\-]+)\}\}")
@@ -36,7 +36,7 @@ BANDS = {
 }
 HANZI = re.compile(r"[\u4e00-\u9fff]")
 CODE_RE = re.compile(r"```.*?```", re.S)
-LAB_RE = re.compile(r"^labs/[0-9]{2}-[a-z0-9]+(?:-[a-z0-9]+)*/lab[0-9]+_[a-z0-9_]+\.py$")
+LAB_RE = re.compile(r"^labs/[0-9]{2}-[a-z0-9]+(?:-[a-z0-9]+)*/(?:lab[0-9]+_[a-z0-9_]+\.py|NO_CODE\.md)$")
 DEEP_FACTOR = 1.15
 HIGH_FACTOR = 1.35
 PROGRESS_START = "<!-- progress:start -->"

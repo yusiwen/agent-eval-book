@@ -146,7 +146,8 @@ The English floor is tight on chapter 1 — a rewrite should aim 1,900 and up.
   in the chapter), prints the numbers its chapter claims, and exits non-zero on
   mismatch. The exit code is the only verdict.
 - A paper exercise carries `labs/NN-slug/NO_CODE.md` instead of a script, and the
-  chapter's header line says `<!-- lab: none -->`.
+  chapter's header line points at that file:
+  `<!-- lab: labs/NN-slug/NO_CODE.md -->`.
 - The chapter header declares the lab (`<!-- lab: labs/<slug>/labN_name.py -->`);
   gate check `labs` enforces declared == existing in both editions.
 - `scripts/verify.sh` runs every `labs/*/lab*.py`.
